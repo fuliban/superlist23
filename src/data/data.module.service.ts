@@ -18,6 +18,7 @@ import { PurchaseProductUsecase } from 'src/domain/usecases/purchase-product.use
 import { RemoveProductFromListUsecase } from 'src/domain/usecases/remove-product-from-list.usecase';
 import { UserLogin } from 'src/domain/usecases/user-login';
 import { UserLogoutUsecase } from 'src/domain/usecases/user-logout.usecase';
+import { SaveSectionsOrderUsecase } from 'src/domain/usecases/save-sections-order.usecase';
 
 @Injectable({
   providedIn: 'root'
@@ -43,6 +44,8 @@ export class DataModuleService {
                      itemsRecentlyPurchased:ItemsRecentlyPurchased) => new UserLogoutUsecase(activeUser,activeList,activeSections,itemsInActiveList,itemsNotInActiveList,itemsRecentlyPurchased)
 
   addProductToListFactory=(listRepo:ListRepository, activeUser:ActiveUser)=>new AddProductToListUsecase(listRepo,activeUser)
+
+  saveSectionsOrderFactory=(listRepo:ListRepository, activeUser:ActiveUser)=>new SaveSectionsOrderUsecase(listRepo,activeUser)
 
   removeProductFromListFactory=(listRepo:ListRepository)=>new RemoveProductFromListUsecase(listRepo)
   

@@ -3,7 +3,11 @@ import { SectionModel } from "../models/section-model";
 import { ItemModel } from "../models/item-model";
 
 export abstract class ListRepository {
+    // Sections sorted by `order`.
     abstract getSections(params:{useruid: string, listname: string}): Observable<SectionModel[]>
+
+    // Persists the `order` of each section.
+    abstract saveSectionsOrder(params:{useruid: string, sections: SectionModel[]}): Observable<boolean>
 
     abstract getItemsInList(params:{useruid:string, listname:string}):Observable<ItemModel[]>
 

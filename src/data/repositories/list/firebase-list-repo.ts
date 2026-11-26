@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { FirebaseApp, initializeApp } from "firebase/app";
-import { collection, doc, DocumentData, DocumentReference, Firestore, getDoc, getFirestore, onSnapshot, query, updateDoc, where } from "firebase/firestore";
+import { collection, doc, DocumentData, DocumentReference, Firestore, getDoc, getDocs, getFirestore, onSnapshot, query, updateDoc, where, writeBatch } from "firebase/firestore";
 import { map, Observable, of, timestamp } from "rxjs";
 import { Mapper } from "src/base/utils/mapper";
 import { SectionModel } from "src/domain/models/section-model";
@@ -162,8 +162,25 @@ export class FirebaseListRepo implements ListRepository {
         return new Observable<SectionModel[]> ((observer)=>{
             const q = query(collection(this.db, `users/${params.useruid}/sections`));
             return onSnapshot(q, (querySnapshot) => {
-                observer.next(querySnapshot.docs.map(doc=>this.fromFireBaseToSection(doc.data(),params.useruid)));
+                const sections=querySnapshot.docs.map(doc=>this.fromFireBaseToSection(doc.data(),params.useruid));
+                observer.next(sections.sort((a,b)=>(a.order ?? 0)-(b.order ?? 0)));
             }, error=>observer.error(error));
+        })
+    }
+
+    saveSectionsOrder(params: { useruid: string; sections: SectionModel[]; }): Observable<boolean> {
+        return new Observable(observer=>{
+            // Section documents are identified by name (the id is not part of SectionModel).
+            getDocs(collection(this.db, `users/${params.useruid}/sections`)).then(snapshot=>{
+                const orderByName=new Map(params.sections.map(section=>[section.name, section.order]));
+                const batch=writeBatch(this.db);
+                snapshot.docs.forEach(doc=>{
+                    const order=orderByName.get(doc.data()['name']);
+                    if (order!==undefined) batch.update(doc.ref, {order});
+                });
+                return batch.commit();
+            }).then(()=>observer.next(true))
+              .catch(()=>observer.next(false));
         })
     }
     
