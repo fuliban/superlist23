@@ -86,7 +86,7 @@ const AuthInfrFactory = (loginProvider:LoginProvider,
 export const authInfrProvider = {
     provide: AuthInfrService,
     useFactory: AuthInfrFactory,
-    deps: [LoginProvider,DataModuleService,UserRepository,ListRepository,AppService,ActiveUser, ActiveList,ActiveSections,ItemsInActiveList,ItemsNotInActiveList],ItemsRecentlyPurchased,
+    deps: [LoginProvider,DataModuleService,UserRepository,ListRepository,AppService,ActiveUser,ActiveList,ActiveSections,ItemsInActiveList,ItemsNotInActiveList,ItemsRecentlyPurchased],
 };
 /*
 const AppServiceFactory = 
