@@ -1,4 +1,4 @@
-import { Observable } from "rxjs";
+import { Observable, Subscription } from "rxjs";
 import { UseCase } from "../base/use-case";
 import { AppService } from "../app.service";
 import { ListRepository } from "../repositories/list.repository";
@@ -27,9 +27,11 @@ export class ChangeListUsecase implements UseCase<{listname:string}, string> {
     }
 
     execute(params: { listname: string; }): Observable<string> {
-        return new Observable(observer=> {            
-            
-            this.listRepo.getSections({useruid:this.activeUser.getUser().id,listname:params.listname}).subscribe((sections)=>{                
+        return new Observable(observer=> {
+            // Unsubscribing from this use case closes every listener opened below.
+            const subscriptions=new Subscription();
+
+            subscriptions.add(this.listRepo.getSections({useruid:this.activeUser.getUser().id,listname:params.listname}).subscribe((sections)=>{                
                 this.activeSections.setSections(sections);
 
                 this.activeList.setList({
@@ -38,25 +40,23 @@ export class ChangeListUsecase implements UseCase<{listname:string}, string> {
                     sectionsName: sections.map(x=>x.listName)
                 })
             }
-            )
+            ))
 
-            //this.appService.itemsInActiveList=[{useruid:'',listName:'main',product:<ProductModel>{description:'favedefuca',sectionName:'Charcuteria',useruid:'',uid:'',code:'',photo:''},quantity:1,order:0}]
-            this.listRepo.getItemsInList({useruid:this.activeUser.getUser().id,listname:params.listname}).subscribe(items=>{                                                                
+            subscriptions.add(this.listRepo.getItemsInList({useruid:this.activeUser.getUser().id,listname:params.listname}).subscribe(items=>{
                 this.itemsInActiveList.setItemsInActiveList(items)
+            }))
 
-            })
-
-            this.listRepo.getItemsNotInList({useruid:this.activeUser.getUser().id,listname:params.listname}).subscribe(items=>{                
+            subscriptions.add(this.listRepo.getItemsNotInList({useruid:this.activeUser.getUser().id,listname:params.listname}).subscribe(items=>{
                 this.itemsNotInActiveList.setItemsNotInActiveList(items)
-            })
+            }))
 
-            this.listRepo.getItemsRecentlyPurchased({useruid:this.activeUser.getUser().id,listname:params.listname,minutes:RECENTLY_PURCHASED_MINUTES}).subscribe(items=>{
+            subscriptions.add(this.listRepo.getItemsRecentlyPurchased({useruid:this.activeUser.getUser().id,listname:params.listname,minutes:RECENTLY_PURCHASED_MINUTES}).subscribe(items=>{
                 this.itemsRecentlyPurchased.setItemsRecentlyPurchased(items)
-            })
+            }))
 
             observer.next(params.listname) //todo llamar a observer.next cuando se hayan obtenido los datos de todos los repositorios
 
-            return {unsubscribe(){}}
+            return ()=>subscriptions.unsubscribe()
         })
     }
     

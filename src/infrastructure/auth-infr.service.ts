@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, concatMap, map, of, tap } from 'rxjs';
+import { Observable, Subscription, concatMap, map, of, tap } from 'rxjs';
 import { UserEntity } from 'src/data/repositories/user/entities/user-entity';
 import { LoginProvider } from './base/login-provider';
 import { UserModel } from 'src/domain/models/user-model';
@@ -20,7 +20,10 @@ import { ItemsRecentlyPurchased } from 'src/domain/entities/items-recently-purch
 })
 
 export class AuthInfrService {  
-  authInfrActiveUser:Observable<UserModel>  
+  authInfrActiveUser:Observable<UserModel>
+
+  // Subscription to the UserLogin use case; it owns every Firestore listener of the session.
+  private sessionSubscription?:Subscription
 
   constructor(
     private loginProvider:LoginProvider,
@@ -38,19 +41,33 @@ export class AuthInfrService {
     //this.userModel=of ({id:'1',email:'3',photo:'sas',name:'dax'})
 
     this.authInfrActiveUser= new Observable(observer=>{
-      loginProvider.onSignIn().subscribe((user)=>{        
-        if (user.email) {                          
+      loginProvider.onSignIn().subscribe((user)=>{
+        if (user.email) {
           const usecase=dataModule.userLoginFactory(appService, userRepo,listRepo,activeUser,activeList,activeSections, itemsInActiveList,itemsNotInActiveList,itemsRecentlyPurchased)
-  
-          usecase.execute({uid:user.uid,email:user.email ||'',photoURL:user.photoURL || '',displayName:user.displayName || ''}).subscribe((userModel )=> {            
 
-            observer.next(userModel)     
-          })          
+          this.sessionSubscription?.unsubscribe();
+          this.sessionSubscription=usecase.execute({uid:user.uid,email:user.email ||'',photoURL:user.photoURL || '',displayName:user.displayName || ''}).subscribe((userModel )=> {
+            observer.next(userModel)
+          })
         } else {
-          //appService.activeUser=<UserModel>{} //debería llamar a un usecase para que la infraestructura no cambie el dominio
+          this.endSession();
+          observer.next(<UserModel>{});
         }
-      }) 
+      })
       return {unsubscribe(){}}
-    })    
-  }  
+    })
+  }
+
+  // Firestore listeners must be closed before signing out; otherwise they fail with permission-denied.
+  async signOut(): Promise<void> {
+    this.endSession();
+    await this.loginProvider.signOut();
+  }
+
+  private endSession() {
+    this.sessionSubscription?.unsubscribe();
+    this.sessionSubscription=undefined;
+
+    this.dataModule.userLogoutFactory(this.activeUser,this.activeList,this.activeSections,this.itemsInActiveList,this.itemsNotInActiveList,this.itemsRecentlyPurchased).execute();
+  }
 }

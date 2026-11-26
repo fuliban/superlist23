@@ -44,6 +44,7 @@ class FakeContextProductRepository extends ContextProductRepository {
 
 class FakeLoginProvider extends LoginProvider {
   onSignIn(): Observable<never> { return NEVER; }
+  signOut(): Promise<void> { return Promise.resolve(); }
 }
 
 // Sample item for components with a required `item` @Input.

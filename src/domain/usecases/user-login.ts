@@ -4,7 +4,7 @@ import { UserModel } from "../models/user-model";
 
 import { UseCase } from "../base/use-case";
 
-import { Observable } from "rxjs";
+import { Observable, Subscription } from "rxjs";
 
 import { AppService } from "../app.service";
 import { ListRepository } from "../repositories/list.repository";
@@ -35,24 +35,25 @@ export class UserLogin implements UseCase<{uid:string,email:string,photoURL:stri
         
 
         return new Observable<UserModel>((observer)=>  {
+            // Unsubscribing from the login closes the active list and all its Firestore listeners.
+            const subscriptions=new Subscription();
+
             if (params.email) {
-                this.userRepo.createUser(params).subscribe(userModel=>{
-                    
-                    if (userModel && this.activeUser) {                        
-                        this.activeUser.setUser(<UserModel>userModel);                          
-                    }                                        
-                    
+                subscriptions.add(this.userRepo.createUser(params).subscribe(userModel=>{
+
+                    if (userModel && this.activeUser) {
+                        this.activeUser.setUser(<UserModel>userModel);
+                    }
+
                     const changelistusecase=new ChangeListUsecase(this.appService,this.listRepo,this.activeUser,this.activeList,this.activeSections,this.itemsInActiveList,this.itemsNotInActiveList,this.itemsRecenltyPurchased);
-                    changelistusecase.execute({listname:'main'}).subscribe(value=>{
+                    subscriptions.add(changelistusecase.execute({listname:'main'}).subscribe(value=>{
                         observer.next(userModel);
-                    })
-                    
-                })
+                    }))
+
+                }))
             }
 
-                  
-            return {unsubscribe(){}}
-            
+            return ()=>subscriptions.unsubscribe()
         })
         
     }

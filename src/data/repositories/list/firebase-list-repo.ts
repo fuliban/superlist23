@@ -114,19 +114,9 @@ export class FirebaseListRepo implements ListRepository {
         return new Observable<ItemModel[]> ( observer=> {
              
             const q = query(collection(this.db, `users/${params.useruid}/products`), where("status", "==", 'P'));
-            onSnapshot(q, (querySnapshot) => {
-                const items:ItemModel[] = [];
-                querySnapshot.forEach((doc) => {
-                    const item=<ItemModel>{
-
-                    }
-                    items.push(this.fromFireBaseToProduct(doc.data(),doc.id,params.useruid, params.listname));              
-            });
-                    
-            observer.next(items);
-            });
-
-            return {unsubscribe(){}}
+            return onSnapshot(q, (querySnapshot) => {
+                observer.next(querySnapshot.docs.map(doc=>this.fromFireBaseToProduct(doc.data(),doc.id,params.useruid, params.listname)));
+            }, error=>observer.error(error));
         })
     }
 
@@ -134,19 +124,9 @@ export class FirebaseListRepo implements ListRepository {
         return new Observable<ItemModel[]> ( observer=> {
              
             const q = query(collection(this.db, `users/${params.useruid}/products`), where("status", "!=", 'P'));
-            onSnapshot(q, (querySnapshot) => {
-                const items:ItemModel[] = [];
-                querySnapshot.forEach((doc) => {
-                    const item=<ItemModel>{
-
-                    }
-                    items.push(this.fromFireBaseToProduct(doc.data(),doc.id,params.useruid, params.listname));              
-            });
-                    
-            observer.next(items);
-            });
-
-            return {unsubscribe(){}}
+            return onSnapshot(q, (querySnapshot) => {
+                observer.next(querySnapshot.docs.map(doc=>this.fromFireBaseToProduct(doc.data(),doc.id,params.useruid, params.listname)));
+            }, error=>observer.error(error));
         })
     }
 
@@ -181,22 +161,11 @@ export class FirebaseListRepo implements ListRepository {
     getSections(params:{useruid: string, listname: string}): Observable<SectionModel[]> {
         return new Observable<SectionModel[]> ((observer)=>{
             const q = query(collection(this.db, `users/${params.useruid}/sections`));
-            onSnapshot(q, (querySnapshot) => {
-                const sections:SectionModel[] = [];
-                querySnapshot.forEach((doc) => {                    
-                    const sec:SectionModel=this.fromFireBaseToSection(doc.data(),params.useruid)
-                    sections.push(sec);
-                });
-                          
-                observer.next(sections);
-              });
-
-            return {unsubscribe(){}}
-        }
-
-        )
-              
-    }       
+            return onSnapshot(q, (querySnapshot) => {
+                observer.next(querySnapshot.docs.map(doc=>this.fromFireBaseToSection(doc.data(),params.useruid)));
+            }, error=>observer.error(error));
+        })
+    }
     
     fromFireBaseToSection=(data:DocumentData, useruid:string): SectionModel => {
         return <SectionModel> {name:data['name'],order:data['order'],useruid:useruid} ;

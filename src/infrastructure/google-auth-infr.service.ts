@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { AuthInfrService } from './auth-infr.service';
 import { Observable } from 'rxjs';
 import { UserEntity } from 'src/data/repositories/user/entities/user-entity';
-import { User, getAuth, onAuthStateChanged } from 'firebase/auth';
+import { User, getAuth, onAuthStateChanged, signOut } from 'firebase/auth';
 import { initializeApp } from 'firebase/app';
 import { environment } from 'src/environments/environment';
 import { collectionGroup, getFirestore } from 'firebase/firestore';
@@ -37,5 +37,9 @@ export class GoogleAuthInfrService implements LoginProvider {
 
 
 
+  }
+
+  signOut(): Promise<void> {
+    return signOut(this.auth);
   }
 }

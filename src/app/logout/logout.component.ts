@@ -1,8 +1,6 @@
 import { Component } from '@angular/core';
-import { User } from '../models/user.model';
-import { AuthService } from '../services/auth.service';
-import { TranslateService } from '../services/translate.service';
-import { UserModel } from 'src/domain/models/user-model';
+import { Router } from '@angular/router';
+import { AuthInfrService } from 'src/infrastructure/auth-infr.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 @Component({
@@ -11,18 +9,17 @@ import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter
   styleUrls: ['./logout.component.css']
 })
 export class LogoutComponent {
-  public user:UserModel=<UserModel>{};
 
   constructor(
-    public authService:AuthService,
+    private authInfrService:AuthInfrService,
+    private router:Router,
     public presenter: AngularPresenter
   ) {
-      
   }
 
-   ngOnInit(): void {
-    this.authService.userModel.subscribe((user)=>{      
-      this.user=user
-    })
-   }
+  async signOut() {
+    await this.authInfrService.signOut();
+    this.presenter.setListMode();
+    this.router.navigate(['/']);
+  }
 }

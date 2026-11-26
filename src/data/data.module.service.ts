@@ -17,6 +17,7 @@ import { IncreaseQuantityUsecase } from 'src/domain/usecases/increase-quantity.u
 import { PurchaseProductUsecase } from 'src/domain/usecases/purchase-product.usecase';
 import { RemoveProductFromListUsecase } from 'src/domain/usecases/remove-product-from-list.usecase';
 import { UserLogin } from 'src/domain/usecases/user-login';
+import { UserLogoutUsecase } from 'src/domain/usecases/user-logout.usecase';
 
 @Injectable({
   providedIn: 'root'
@@ -33,6 +34,13 @@ export class DataModuleService {
                     itemsInActiveList:ItemsInActiveList,
                     itemsNotInActiveList:ItemsNotInActiveList,
                     itemsRecenltyPurchased:ItemsRecentlyPurchased) => new UserLogin(appService, userRepo,listRepo,activeUser,activeList,activeSections,itemsInActiveList,itemsNotInActiveList,itemsRecenltyPurchased)
+
+  userLogoutFactory=(activeUser:ActiveUser,
+                     activeList:ActiveList,
+                     activeSections:ActiveSections,
+                     itemsInActiveList:ItemsInActiveList,
+                     itemsNotInActiveList:ItemsNotInActiveList,
+                     itemsRecentlyPurchased:ItemsRecentlyPurchased) => new UserLogoutUsecase(activeUser,activeList,activeSections,itemsInActiveList,itemsNotInActiveList,itemsRecentlyPurchased)
 
   addProductToListFactory=(listRepo:ListRepository, activeUser:ActiveUser)=>new AddProductToListUsecase(listRepo,activeUser)
 
