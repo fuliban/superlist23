@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { TEST_PROVIDERS } from 'src/testing/test-providers';
 
 import { LogoutComponent } from './logout.component';
 
@@ -8,7 +9,8 @@ describe('LogoutComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ LogoutComponent ]
+      declarations: [ LogoutComponent ],
+      providers: TEST_PROVIDERS
     })
     .compileComponents();
 

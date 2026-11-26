@@ -14,7 +14,7 @@ export class GetProductUsecase implements UseCase<{productid:string},ProductMode
     execute(params: { productid: string }): Observable<ProductModel> {
         return new Observable(observer=>{
             if (this.activeUser) {                
-                this.productRepo.getProduct({productid:params.productid,userid:this.activeUser.user.id}).subscribe(value=>{
+                this.productRepo.getProduct({productid:params.productid,userid:this.activeUser.getUser().id}).subscribe(value=>{
                     observer.next(value);
                 })    
             }

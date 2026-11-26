@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
+import { TEST_PROVIDERS } from 'src/testing/test-providers';
 
 import { SectionDetailComponent } from './section-detail.component';
 
@@ -8,7 +10,9 @@ describe('SectionDetailComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ SectionDetailComponent ]
+      declarations: [ SectionDetailComponent ],
+      imports: [ FormsModule ],
+      providers: TEST_PROVIDERS
     })
     .compileComponents();
 

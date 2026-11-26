@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { TEST_PROVIDERS } from 'src/testing/test-providers';
 
 import { ProductService } from './product.service';
 
@@ -6,7 +7,7 @@ describe('ProductService', () => {
   let service: ProductService;
 
   beforeEach(() => {
-    TestBed.configureTestingModule({});
+    TestBed.configureTestingModule({ providers: TEST_PROVIDERS });
     service = TestBed.inject(ProductService);
   });
 
