@@ -1,11 +1,14 @@
 import { Component,Input } from '@angular/core';
-import { AuthService } from 'src/app/services/auth.service';
+
 import { TranslateService } from 'src/app/services/translate.service';
 
-import { Product } from 'src/app/models/product.model';
-import { User } from 'src/app/models/user.model';
-import { ProductService } from 'src/app/services/product.service';
-import { ProductPurchasedService } from 'src/app/aplication/product-purchased.service';
+import { ItemModel } from 'src/domain/models/item-model';
+import { ProductModel } from 'src/domain/models/product-model';
+
+import { DataModuleService } from 'src/data/data.module.service';
+import { ListRepository } from 'src/domain/repositories/list.repository';
+import { HistoricRepository } from 'src/domain/repositories/historic.repository';
+import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 @Component({
   selector: 'app-product-box',
@@ -13,29 +16,26 @@ import { ProductPurchasedService } from 'src/app/aplication/product-purchased.se
   styleUrls: ['./product-box.component.css']
 })
 export class ProductBoxComponent {
-  @Input() product: Product=<Product>{};
-
-  currentUser:User=<User>{};
+  @Input() item: ItemModel=<ItemModel>{};
 
   constructor(
-    private productPurchasedService: ProductPurchasedService,
-    private authService:AuthService,
-    public translateService:TranslateService
+    public presenter:AngularPresenter,
+    private dataService:DataModuleService,
+    private listRepo:ListRepository,
+    private historicRepo:HistoricRepository    
   ) {      
-   }
-
-  ngOnInit(): void {
-    this.authService.user$.subscribe(user=>this.currentUser=user)
   }
 
-	imgProduct(prod: Product): string {
-		if (!prod.urlImg || prod.urlImg=='') 
+	imgProduct(prod: ProductModel): string {
+		if (!prod.photo || prod.photo=='') 
 			return '';
 		else
-			return prod.urlImg;		
+			return prod.photo;		
   }
   
-  onProductClick(oProd:Product){         
-    this.productPurchasedService.usecaseProductPurchased(this.currentUser,oProd);  
+  onItemClick(item:ItemModel){  
+    const usecase=this.dataService.purchaseProductFactory(this.listRepo,this.historicRepo)
+    usecase.execute({item:this.item}).subscribe(value=>{            
+    })    
   }  
 }

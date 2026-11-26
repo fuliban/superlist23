@@ -1,6 +1,9 @@
-import { User } from "./user";
-import { ProductListItem } from "./product-list-item";
-export interface ProductList {
-    user:User;
-    listItem: ProductListItem[];
+import { UserModel } from "./user-model";
+import { ItemModel } from "./item-model";
+
+export interface ProductList {    
+    id: String;
+    userid:String;
+    name: String;
+    listItem: ItemModel[];
 }

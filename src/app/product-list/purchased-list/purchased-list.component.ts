@@ -8,6 +8,9 @@ import { User } from 'src/app/models/user.model';
 import { AuthService } from 'src/app/services/auth.service';
 import { ProductService } from 'src/app/services/product.service';
 import { TranslateService } from 'src/app/services/translate.service';
+import { ItemModel } from 'src/domain/models/item-model';
+import { UserModel } from 'src/domain/models/user-model';
+import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 @Component({
   selector: 'app-purchased-list',
@@ -15,20 +18,22 @@ import { TranslateService } from 'src/app/services/translate.service';
   styleUrls: ['./purchased-list.component.css']
 })
 export class PurchasedListComponent {
-  purchasedProducts: Product[]=<Product[]>[];
-  currentUser:User=<User>{};
+  //purchasedProducts: Product[]=<Product[]>[];
+  
 
   constructor(  
     private productService:ProductService,  
     private productPurchasedService:ProductPurchasedService,
     private addProductToBuyListService:AddProductToBuyListService,
-    public translateService:TranslateService,
+    public presenter:AngularPresenter,
     private authService:AuthService
-  ) { }
+  ) { 
 
-  ngOnInit(): void {    
-    this.authService.user$.subscribe(user=> {
-      this.currentUser=user;
+  }
+
+  ngOnInit(): void {  
+    /*  
+    this.authService.userModel.subscribe(user=> {      
       
       this.productService.getPurchasedList(user).subscribe(data => {
         this.purchasedProducts = data;
@@ -40,7 +45,7 @@ export class PurchasedListComponent {
               var time = ((new Date()).valueOf() - prod.lastBuy.valueOf())/60000;
               
               if (time>30) {            
-                this.productService.removeProductFromLists(prod,user);
+                //todo this.productService.removeProductFromLists(prod,user);
               }
             }
           })
@@ -48,28 +53,32 @@ export class PurchasedListComponent {
       });
       
     })
-    
+    */
   }
 
-  productsSortedByLastBuy(prod:Product[]) {
-		return prod?.sort((a, b) =>{
-      if (!a['lastBuy']) return 1;
-      if (!b['lastBuy']) return -1;        
-      return (a['lastBuy'] > b['lastBuy'] ? -1 : a['lastBuy'] === b['lastBuy'] ? 0 : 1)
+  productsSortedByLastBuy(item:ItemModel[]) {
+		return item?.sort((a, b) =>{
+      if (!a.product.lastBuy) return 1;
+      if (!b.product.lastBuy) return -1;        
+      return (a.product.lastBuy > b.product.lastBuy ? -1 : a.product.lastBuy === b.product.lastBuy ? 0 : 1)
     });
   } 
  
-  isPurchased(oProd: Product): boolean {				
-    if (!oProd) {
+  isPurchased(item: ItemModel): boolean {				
+    /*todo
+    if (!item.product) {
       return false;
     }
     else
     {
-      if (oProd.status=='C') return true; else return false;
+      if (item.product.status=='C') return true; else return false;
     }
+    */
+   return true
   }
 
-  onBuy(oProd:Product, e:Event){   
+  onBuy(item:ItemModel, e:Event){  
+    /*todo 
     if (e!==null && e.target!==null) {
       if ((e.target as HTMLInputElement).checked) {       
         this.productPurchasedService.usecaseProductPurchased(this.currentUser,oProd);			
@@ -77,5 +86,6 @@ export class PurchasedListComponent {
         this.addProductToBuyListService.usecaseAddProductToBuyList(this.currentUser,oProd);
       }   
     }    
+    */
   }
 }

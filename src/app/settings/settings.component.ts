@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../services/auth.service';
-import { ConfigUIService } from '../services/config-ui.service';
+
 import { TranslateService } from '../services/translate.service';
+import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 @Component({
   selector: 'app-settings',
@@ -14,7 +15,7 @@ export class SettingsComponent {
     private router: Router,
     public auth:AuthService,
     public translateService: TranslateService,
-    public globals: ConfigUIService
+    public presenter: AngularPresenter
   ) { }
 
 
@@ -23,7 +24,7 @@ export class SettingsComponent {
   }
   
 	onChangeLanguage() {
-		if (this.globals.stLanguage=='EN') this.globals.stLanguage='ES'; else this.globals.stLanguage='EN';
+		this.presenter.alternateLanguage()
   }
 
   onAdminSections() {
@@ -35,6 +36,6 @@ export class SettingsComponent {
   }
 
 	language():string {
-		return this.globals.stLanguage;
+		return this.presenter.getLanguage(); 
 	}  
 }

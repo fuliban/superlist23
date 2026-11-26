@@ -1,0 +1,47 @@
+export interface Translator {
+    getLanguageCode():string
+    getLIST():string
+    getADDMOREFAV():string
+    getADDPROD():string
+    getADDSEC():string
+    getALL():string
+    getADMINSEC():string
+    getBUY():string
+    getCOMPLETED():string
+    getCREPROD():string
+    getDESCRIPTION():string
+    getEDITPROD():string
+    getEMPADDCL():string
+    getERROR():string
+    getFAVOURITE():string
+    getFAVOURITES():string
+    getFINDPROD():string
+    getGOBACK():string
+    getHOME():string
+    getIMAGEURL():string
+    getLOADINGPROD():string
+    getLOGINGOO():string
+    getLANGUA():string
+    getLOGINFOR():string
+    getLOGOUT():string
+    getMARKFAV():string
+    getMARKNOFAV():string
+    getMOREPRODUCTS():string
+    getNEWPRODUCT():string
+    getNEWSECTION():string
+    getNOFAV():string
+    getNOMOREPROD():string
+    getONLYFAV():string
+    getORDERSEC():string
+    getPROWOUTC():string
+    getRECENPURC():string
+    getREMOVLIST():string
+    getSAVE():string
+    getSECTION():string
+    getSECNONAME():string
+    getSECEXISTS():string
+    getUNITS():string
+    getUPDPROD():string
+    getUPDSEC():string
+      
+}

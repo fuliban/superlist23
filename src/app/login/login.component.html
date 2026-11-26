@@ -1,6 +1,6 @@
 <div class="nav-wrapper">    
   <div class="spaceAroundDiv">
-        <p>{{translateService.translate('LOGINFOR')}}</p>
+        <p>{{presenter.translator.getLOGINFOR()}}</p>
   </div>
 
   <!--<div class="g-signin2" (data-onsuccess)="authService.googleSignin"></div>-->
@@ -8,7 +8,7 @@
   <div class="spaceAroundDiv">
     <a class="ripple1 btn-color1 btn-small" (click)="authService.googleSignin()">
       <i class="material-icons left">person</i>
-      {{translateService.translate('LOGINGOO')}}
+      {{presenter.translator.getLOGINGOO()}}
     </a>  
   </div>
 

@@ -5,6 +5,7 @@ import { environment } from 'src/environments/environment';
 
 import { Product } from '../models/product.model';
 import { User } from '../models/user.model';
+import { UserModel } from 'src/domain/models/user-model';
 
 @Injectable({
   providedIn: 'root'
@@ -19,7 +20,7 @@ export class HistoricalService {
 
 
   //USE CASES
-  createHistorical(product:Product,user:User,date:Date) {
+  createHistorical(product:Product,user:UserModel,date:Date) {
 
 /*    
     return new Promise((resolve, reject) => {      
@@ -35,7 +36,7 @@ export class HistoricalService {
       })    
     })
     */
-
+/*todo
       return new Promise(resolve => {
   
         const fbHistorical=this.toFSHistorical (product,user,date);
@@ -44,6 +45,7 @@ export class HistoricalService {
         setDoc(fbCollection,fbHistorical);
       }
       )    
+*/
 
   }
 

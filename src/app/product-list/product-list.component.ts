@@ -1,14 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
-import { AuthService } from '../services/auth.service';
-import { ProductService } from '../services/product.service';
-import { ConfigUIService } from '../services/config-ui.service';
 import { TranslateService } from '../services/translate.service';
+import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
-import { User } from '../models/user.model';
-import { Section } from '../models/section.model';
-
-import { map,concatMap, Observer } from 'rxjs';
+import { SectionModel } from 'src/domain/models/section-model';
 
 
 @Component({
@@ -17,71 +12,54 @@ import { map,concatMap, Observer } from 'rxjs';
   styleUrls: ['./product-list.component.css']
 })
 
-export class ProductListComponent implements OnInit {
-  	sections: Section[]=[];	
-	
-	expandedSection:Section=<Section>{};
-	currentUser:User|null=null;
-	bLoading:boolean;
+export class ProductListComponent {	
+	expandedSection:SectionModel=<SectionModel>{};
+
 	bLoadDatabase:boolean=false;
 
-	numberOfProducts:number=0;	
+  constructor (    
+	public translateService: TranslateService,	// meter en presenter
+	
+	public presenter:AngularPresenter
 
-  constructor (
-    public authService:AuthService,
-	private productService: ProductService,
-	public configUIService: ConfigUIService,
-	public translateService: TranslateService
-	) {
-		this.bLoading=true;
+	) {		
+		
 	}
 
-	ngOnInit(): void {    	
-		const observer:Observer<User> = {
-			next: (user: User) => { 
-				this.bLoading=false;
-				if (user.email!==undefined) {
-					this.currentUser=user;				
-					
-					this.productService.getUserSections(user).subscribe(
-						(data:Section[])=> {						
-							if (data.length==0) {
-								//console.log(`load sections `+ (this.currentUser.displayName));
-								//todo this.productService.loadDatabaseSections(this.currentUser);
-								//console.log(`load products `+this.currentUser.displayName);
-								//todo this.productService.loadDatabaseProducts(this.currentUser);
-							}
-							else {
-								this.sections = data;	
-								if (this.currentUser) {
-									this.productService.numberOfProductsToBuy(this.currentUser).subscribe(total=>{this.numberOfProducts=total})
-								}						
-							}
-						}
-					)	
-				}
-			 },
-			error:this.onError,
-			complete: function (): void {console.log('ngOnInit completed')}
-		};
+	numberOfItemsInList=():number=>{return this.presenter.itemsInList.length || 0}
 
-		this.authService.user$.subscribe(observer);			  
+	userLogged():boolean {
+		try {
+			if (this.presenter.user.email!=undefined && this.presenter.user.email!='') {
+				return true;
+			}
+			return false;
+		} catch (error) {
+			return false;
+		}
 	}
 
-	onError(error:any):void {
-		this.bLoading=false;
+	isLoading(): boolean {
+		try {
+			if (this.presenter.user.email=='') return true;	
+		} catch (error) {			
+		}		
+		return false;
+	}
+
+	onError(error:any):void {		
 		console.log(`ngOnInit ${error}`);
 	}
 
 	onListMode() {
-		this.configUIService.bListViewMode=true;		
+		this.presenter.setListMode();		
 	}
 
 	onBuyMode() {
-		this.configUIService.bListViewMode=false;
+		this.presenter.setBuyMode();
 	}
 
-	onSectionExpanded($event: Section) {		
+	onSectionExpanded($event: SectionModel) {		
 		this.expandedSection=$event;
 	} 
 }

@@ -1,10 +1,10 @@
 <div class="row | topBox">
     <div class="col s1 l3"></div>
     <div class="col s5 l4">
-        <a class="ripple1 btn-color1 btn-small" (click)="onCreateSection()"><i class="material-icons left">playlist_add</i>{{translateService.translate('NEWSECTION')}}</a>        		          			
+        <a class="ripple1 btn-color1 btn-small" (click)="onCreateSection()"><i class="material-icons left">playlist_add</i>{{presenter.translator.getNEWSECTION()}}</a>        		          			
     </div>    
     <div class="col s5 l2">
-        <a class="ripple1 btn-color1 btn-small" (click)="save()"><i class="material-icons left">save</i>{{translateService.translate('SAVE')}}</a>        		          			
+        <a class="ripple1 btn-color1 btn-small" (click)="save()"><i class="material-icons left">save</i>{{presenter.translator.getSAVE()}}</a>        		          			
     </div>    
     <div class="col s1 l3"></div>
 </div>

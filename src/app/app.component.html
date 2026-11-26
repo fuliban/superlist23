@@ -7,7 +7,7 @@
       {{title | uppercase}} <i class="material-icons">add_shopping_cart</i>    
     </div>
     
-    <div class="col s1"  *ngIf="auth.user$ | async;" >
+    <div class="col s1"  *ngIf="activeUser;" >
       <i class="tiny material-icons" (click)="onViewSettings()">dehaze</i> 
     </div>
   </div>    

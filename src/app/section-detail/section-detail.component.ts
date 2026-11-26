@@ -4,12 +4,14 @@ import { Section } from '../models/section.model';
 import { User } from '../models/user.model';
 
 import { AuthService } from '../services/auth.service';
-import { ConfigUIService } from '../services/config-ui.service';
+
 import { ProductService } from '../services/product.service';
 import { TranslateService } from '../services/translate.service';
 import { Location } from '@angular/common';
 import { CreateSectionService } from '../aplication/create-section.service';
 import { RenameSectionService } from '../aplication/rename-section.service';
+import { UserModel } from 'src/domain/models/user-model';
+import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 declare var M:any;
 
@@ -22,32 +24,31 @@ declare var M:any;
 export class SectionDetailComponent {
   @Input() section: Section = <Section>{};	
 
-  globals:  ConfigUIService=<ConfigUIService>{};
+  
   bEditMode: boolean=false;	
-  currentUser:User=<User>{};
+  currentUser:UserModel=<UserModel>{};
   stOriginalName: string="";
 
   constructor(private route: ActivatedRoute,
 	private location: Location,
-	globals: ConfigUIService,
-	public translateService:TranslateService,
+	public presenter:AngularPresenter,
 	public authService:AuthService,
 	private productService:ProductService,
 	private createSectionService:CreateSectionService,
 	private renameSectionService:RenameSectionService
   ) { 
-    this.globals=globals;
+    
   }  
 
 
 	ngOnInit(): void {
-		this.authService.user$.subscribe(user=>{
+		this.authService.userModel.subscribe(user=>{
 			this.currentUser=user;
 			this.getSection(user);
 		})
 	  }
 
-	getSection(user:User) {
+	getSection(user:UserModel) {
     
 		const name = this.route.snapshot.paramMap.get('sectionName');
 		console.log('getSection.init code:'+name);
@@ -87,20 +88,20 @@ export class SectionDetailComponent {
 		
 		if (!this.section.name || this.section.name=='')
 		{            
-			M.toast({html: `${this.translateService.translate('SECNONAME')}`});		
+			M.toast({html: `${this.presenter.translator.getSECNONAME()}`});		
 		}
 		else {
 			if (this.bEditMode==true) {                							
 				if (this.section.name != this.stOriginalName) {
 					this.renameSectionService.usecaseRenameSection(this.currentUser,this.stOriginalName,this.section).then(()=>{
 						this.stOriginalName=this.section.name;
-						M.toast({html: `${this.translateService.translate('UPDSEC')}`});		
+						M.toast({html: `${this.presenter.translator.getUPDSEC()}`});		
 					});
 				}											
 			}
 			else {				
 				this.createSectionService.usecaseCreateSection(this.currentUser,this.section).then(()=>{
-					M.toast({html: `${this.translateService.translate('ADDSEC')}`});
+					M.toast({html: `${this.presenter.translator.getADDSEC()}`});
 				}).catch((error:any)=>{
 					M.toast({html: `${error}`});
 				});		

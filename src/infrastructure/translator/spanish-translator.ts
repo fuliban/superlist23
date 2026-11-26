@@ -1,0 +1,137 @@
+import { Translator } from "./translator";
+
+export class SpanishTranslator implements Translator {
+    getERROR(): string {
+        return "ERROR"
+    }
+    getLanguageCode(): string {
+        return "ES"
+    }
+
+    getIMAGEURL(): string {
+        return "URL Imagen";	
+    }
+    getLOADINGPROD(): string {
+        return "Cargando lista de productos";    
+    }
+    getLOGINGOO(): string {
+        return "Iniciar sesión con Google";     
+    }
+    getLANGUA(): string {
+        return "Idioma";	
+    }
+    getLOGINFOR(): string {
+        return "Inicie sesión para poder añadir productos";
+    }
+    getLOGOUT(): string {
+        return "Cerrar sesión";
+    }
+    getMARKFAV(): string {
+        return "Marcar como favorito";		
+    }
+    getMARKNOFAV(): string {
+        return "Marcar como no favorito";		
+    }
+    getMOREPRODUCTS(): string {
+        return "Más Productos";			
+    }
+    getNEWPRODUCT(): string {
+        return "Crear Producto";		
+    }
+    getNEWSECTION(): string {
+        return "CREAR SECCIÓN";		
+    }
+    getNOFAV(): string {
+        return "No hay favoritos";											
+    }
+    getNOMOREPROD(): string {
+        return "No hay más productos";											
+    }
+    getONLYFAV(): string {
+        return "Solo Favoritos";											
+    }
+    getORDERSEC(): string {
+        return "ORDENAR SECCIONES";											
+    }
+    getPROWOUTC(): string {
+        return "¡¡Producto sin código!!";											
+    }
+    getRECENPURC(): string {
+        return "COMPRADOS RECIENTEMENTE";											
+    }
+    getREMOVLIST(): string {
+        return "Quitar de la lista";											
+    }
+    getSAVE(): string {
+        return "Grabar";											
+    }
+    getSECTION(): string {
+        return "Sección";											
+    }
+    getSECNONAME(): string {
+        return "¡Sección sin nombre!";											
+    }
+    getSECEXISTS(): string {
+        return "¡Ya existe esta sección!";											
+    }
+    getUNITS(): string {
+        return "Uds.";											
+    }
+    getUPDPROD(): string {
+        return "Producto actualizado";											
+    }
+    getUPDSEC(): string {
+        return "Sección actualizada";											
+    }
+    getHOME(): string {
+        return "Menú principal";											
+    }
+    getGOBACK(): string {
+        return "Volver";											 
+    }
+    getFINDPROD(): string {
+        return "Buscar un producto";											
+    }
+    getFAVOURITE(): string {
+        return "Favorito";											
+    }
+    getFAVOURITES(): string {
+        return "Favoritos";											
+    }
+    getEMPADDCL(): string {
+        return "(vacío) Pulse en un producto para añadirlo"
+    }
+    getEDITPROD(): string {
+        return "Editar producto";											
+    }
+    getDESCRIPTION(): string {
+        return "Descripción";											
+    }
+    getCREPROD(): string {
+        return "Producto creado";											
+    }
+    getCOMPLETED(): string {
+        return "COMPLETADO";														
+    }
+    getBUY(): string {
+        return "COMPRAR";											
+    }
+    getADMINSEC(): string {
+        return "Administrar Secciones";											
+    }
+    getALL(): string {
+        return "Todos";		
+    }
+    getADDSEC(): string {
+        return "Sección creada";											
+    }
+    getADDPROD(): string {        
+        return "Producto añadido a la lista";											
+    }
+    getADDMOREFAV(): string {
+        return "(añadir más productos favoritos a la sección)";											
+    }
+    getLIST(): string {
+        return "LISTA"
+    }
+}

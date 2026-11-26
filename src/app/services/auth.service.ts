@@ -8,6 +8,15 @@ import {getFirestore,doc, DocumentData, DocumentReference} from 'firebase/firest
 import { getAuth,signInWithPopup, GoogleAuthProvider, onAuthStateChanged, User as FirebaseUser, NextOrObserver, NextFn } from 'firebase/auth';
 import { convertToParamMap, Router } from '@angular/router';
 import { environment } from 'src/environments/environment';
+import { DataModuleService } from 'src/data/data.module.service';
+import { UserRepository } from 'src/domain/repositories/user.repository';
+import { UserEntity } from 'src/data/repositories/user/entities/user-entity';
+import { Mapper } from 'src/base/utils/mapper';
+import { UserRepoMapper } from 'src/data/repositories/user/mapper/user-repo-mapper';
+import { UserModel } from 'src/domain/models/user-model';
+import { AppService } from 'src/domain/app.service';
+import { ListRepository } from 'src/domain/repositories/list.repository';
+
 
 @Injectable({
   providedIn: 'root'
@@ -27,10 +36,10 @@ export class AuthService {
   sequence = new Observable(this.sequenceSubscriber);
 */
  
-  
-  //user$: Observable<User>=of(<User>{});    
-  user$:Observable<User>;
+  userModel:Observable<UserModel>=of(<UserModel>{})  
 
+  //user$: Observable<User>=of(<User>{});    
+  
 
   firebaseApp = initializeApp (environment.firebaseConfig);
   auth = getAuth(this.firebaseApp);
@@ -39,26 +48,31 @@ export class AuthService {
   provider = new GoogleAuthProvider();
 
   constructor(
-    private router: Router
-  ) {
-    console.log('prod:' + environment.production)    
-    
-    this.user$=new Observable<User>((observer)=>{               
+    private router: Router,
+    private dataModule:DataModuleService,
+    private userRepo:UserRepository,
+    private listRepo:ListRepository,
+    private appService:AppService,
+    private repoMapper:UserRepoMapper
+  ) {    
+    /*
+    this.userModel=new Observable<UserModel>((observer)=>{               
       onAuthStateChanged(this.auth, (user) => {      
         if (user) {                  
-          this.updateUserData(user);
-          console.log('onstatechanged'+ user.email);
           
-          observer.next(this.firebaseUserConverter.fromFireBase(user));
+          const usecase=dataModule.userLoginFactory(appService, userRepo,listRepo)
+          usecase.execute({uid:user.uid,email:user.email ||'',photoURL:user.photoURL || '',displayName:user.displayName || ''}).subscribe((userModel )=> {            
+            observer.next(userModel)
+          })
           
         } else {
-          observer.next(<User>{});
+          observer.next(<UserModel>{});
         }
       });
       
       return {unsubscribe(){}}
     })
-    
+    */
 /*
     onAuthStateChanged(this.auth, (user) => {      
       if (user) {        

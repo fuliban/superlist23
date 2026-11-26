@@ -4,6 +4,7 @@ import { User } from '../models/user.model';
 import { Product } from '../models/product.model';
 import { ProductService } from '../services/product.service';
 import { HistoricalService } from '../services/historical.service';
+import { UserModel } from 'src/domain/models/user-model';
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +16,8 @@ export class ProductPurchasedService {
     private historicalService:HistoricalService
   ) { }
 
-  usecaseProductPurchased(user:User,product: Product) {
+  usecaseProductPurchased(user:UserModel,product: Product) {
+    /*todo
     this.productService.getIdProductByCode(user,product.code).then((idProduct)=> {
 
       const PromiseProduct=this.productService.updateProductPurchased(user,idProduct);
@@ -31,5 +33,6 @@ export class ProductPurchasedService {
         );
     }) 
     })
+    */
   }  
 }

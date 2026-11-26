@@ -14,6 +14,9 @@ import { environment } from 'src/environments/environment';
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { ProductDetailComponent } from '../product-detail/product-detail.component';
+import { ProductModel } from 'src/domain/models/product-model';
+import { UserModel } from 'src/domain/models/user-model';
+import { ItemModel } from 'src/domain/models/item-model';
 
 @Injectable({
   providedIn: 'root'
@@ -33,18 +36,23 @@ export class ProductService {
   //USE CASES
   
 
-  updateProductPurchased(user:User,idProduct:string) {
+  updateProductPurchased(user:UserModel,idProduct:string) {
+    /*todo
     const product=doc(this.db, `users/${user.uid}/products/${idProduct}`);
     return updateDoc(product, {status:'C',lastBuy:new Date}).then(()=>{return true});
+    */
   }
 
 
-  updateProductAddedToList(user:User,idProduct:string):Promise<boolean>  {
+  updateProductAddedToList(user:UserModel,idProduct:string):Promise<boolean>  {
+    /*todo
     const product=doc(this.db, `users/${user.uid}/products/${idProduct}`);
     return updateDoc(product, {status:'P'}).then(()=>{return true});
+    */
+   return new Promise(()=>true) ;
   }
 
-  removeProductFromLists(oProd:Product,user:User) {
+  removeProductFromLists(oProd:ProductModel,user:UserModel) {
     
       return new Promise((resolve)=>{
           this.setStatusProduct(oProd,'',user).then(function() {resolve(true)});
@@ -54,7 +62,7 @@ export class ProductService {
 
 
 
-  getPurchasedList(user:User):Observable<Product[]> {
+  getPurchasedList(user:UserModel):Observable<Product[]> {
       return this.userProductsByStatus(user,'C');
   }
   
@@ -69,8 +77,8 @@ export class ProductService {
      return of ([]);
   }
 
-  getAllProducts(user:User):Observable<Product[]> {        
-
+  getAllProducts(user:UserModel):Observable<Product[]> {        
+/*todo
      return new Observable<Product[]>((observer)=>{   
       const q = query(collection(this.db, `users/${user.uid}/products`));
       
@@ -85,10 +93,13 @@ export class ProductService {
 
       return {unsubscribe(){}}
     })     
+    */
+   return of (<Product[]>[]);
   }
 
 
-  userProductsByStatus(user:User,status:string): Observable<Product[]>{
+  userProductsByStatus(user:UserModel,status:string): Observable<Product[]>{
+    /*todo
     return new Observable<Product[]>((observer)=>{   
         //const q = query(collection(this.db, `users/${user.uid}/products`));
         const q = query(collection(this.db, `users/${user.uid}/products`), where("status", "==", status));
@@ -103,6 +114,8 @@ export class ProductService {
 
         return {unsubscribe(){}}
       })
+      */
+     return of ([])
   }
 
 
@@ -140,7 +153,8 @@ export class ProductService {
   }
 
 
-  getUserSectionProducts(user:User,section:Section): Observable<Product[]>{
+  getUserSectionProducts(user:UserModel,section:Section): Observable<Product[]>{
+    /*todo
     return new Observable<Product[]>((observer)=>{   
         const q = query(collection(this.db, `users/${user.uid}/products`), where("section", "==", section.name));
         onSnapshot(q, (querySnapshot) => {
@@ -154,6 +168,8 @@ export class ProductService {
 
         return {unsubscribe(){}}
       })
+      */
+     return of ([])
   }
 
   getIdProductByCodeNO(user:User,code: string): Observable<string> {       
@@ -171,7 +187,9 @@ export class ProductService {
   }
 
 
-  async userProductByCodePromise(user:User,code: string): Promise <Product | null>  {
+  async userProductByCodePromise(user:UserModel,code: string): Promise <Product | null>  {
+    return null;
+    /*todo
     const q = query(collection(this.db, `users/${user.uid}/products`), where("code", "==", code));
     
     let rs=await getDocs(q);
@@ -186,10 +204,12 @@ export class ProductService {
     })
     console.log('exit');
     return p;
+    */
   }
 
   //GET PRODUCT BY CODE (VALUECHANGES)
-  userProductByCode(user:User,code: string): Observable<Product> {       
+  userProductByCode(user:UserModel,code: string): Observable<Product> {    
+    /*todo   
     return new Observable<Product>((observer)=>{   
 
       const q = query(collection(this.db, `users/${user.uid}/products`), where("code", "==", code));
@@ -205,6 +225,8 @@ export class ProductService {
       return {unsubscribe(){}}
     }        
     )  
+    */
+   return of(<Product>{});
   }
 
 getBaseProductByCode(stCode: string): Observable<Product> {   
@@ -225,7 +247,8 @@ getBaseProductByCode(stCode: string): Observable<Product> {
 
   //GET PRODUCT BY DESC
 
-  async getProductByDesc(user:User,stDesc: string): Promise<Product> {                 
+  async getProductByDesc(user:UserModel,stDesc: string): Promise<Product> {     
+    /*todo            
     const os=new Observable<Product>((observer)=>{   
 
       const q = query(collection(this.db, `users/${user.uid}/products`), where("desc", "==", stDesc));
@@ -240,12 +263,15 @@ getBaseProductByCode(stCode: string): Observable<Product> {
 
     const doc= await firstValueFrom(os) ;
     return doc;
+    */
+   return <Product>{};
 }
 
  
 
   //CREATE PRODUCT
-  createProduct(product: Product,user:User){
+  createProduct(product: Product,user:UserModel){
+    /*todo
     return new Promise(resolve => {
 
       const fbProduct=this.firebaseProductConverter.toFirebase (product);
@@ -254,6 +280,7 @@ getBaseProductByCode(stCode: string): Observable<Product> {
       setDoc(fbCollection,fbProduct);
     }
     )    
+    */
   }
 
   
@@ -292,28 +319,32 @@ getBaseProductByCode(stCode: string): Observable<Product> {
   }
   
   
-  private async setStatusProduct(product:Product, stStatus: string,user:User) {    
+  private async setStatusProduct(product:ProductModel, stStatus: string,user:UserModel) {    
+    /*todo
     const idProduct=await this.getIdProductByCode(user,product.code)
-    console.log('setStatusProduct' + product.id)
+    console.log('setStatusProduct' + product.uid)
     const fbProduct=doc(this.db, `users/${user.uid}/products/${idProduct}`);
     updateDoc(fbProduct, {status:stStatus});
+    */
   }
 
   //UPDATE PRODUCT
-  updateProduct(product: Product,user:User){    
+  updateProduct(product: Product,user:UserModel){    
     return new Promise(resolve => {
-
+/*todo
         this.getIdProductByCode(user,product.code).then((id)=>{
           const fbProduct=doc(this.db, `users/${user.uid}/products/${id}`);
           updateDoc(fbProduct,this.firebaseProductConverter.toFirebase (product))
         })
+        */
     }
     )      
   }
   
 
   //CREATE SECTION	
-  createSection( user:User,section: Section){      
+  createSection( user:UserModel,section: Section){     
+    /*todo 
       return new Promise(resolve => {
 
         const fbSection=this.firebaseSectionConverter.toFirebase (section);
@@ -322,7 +353,7 @@ getBaseProductByCode(stCode: string): Observable<Product> {
         setDoc(fbCollection,fbSection);
       }
       )  
-
+*/
   }
 
 
@@ -331,15 +362,18 @@ getBaseProductByCode(stCode: string): Observable<Product> {
 
   //UPDATE SECTION
 
-  async updateSectionById(user:User,section: Section,id:string){
+  async updateSectionById(user:UserModel,section: Section,id:string){
+    /*todo
     return new Promise(resolve => {      
       const fbDocument=doc(this.db, `users/${user.uid}/sections/${id}`);
       updateDoc(fbDocument,this.firebaseSectionConverter.toFirebase (section))     
     }
     )  
+    */
   }
 
-  async updateSection(user:User,section: Section){
+  async updateSection(user:UserModel,section: Section){
+    /*
     console.log(`updatesection ${section.name}`)
     let id=await this.getIdSectionByName(user,section.name)
     console.log(`updatesection ${id}`)
@@ -350,13 +384,14 @@ getBaseProductByCode(stCode: string): Observable<Product> {
     
     }
     )  
-
+*/
   }
 
 
 
     
-  async getIdSectionByName(user:User,name: string): Promise<string> {                 
+  async getIdSectionByName(user:UserModel,name: string): Promise<string> {  
+    /*todo              
     const os=new Observable<string>((observer)=>{   
 
       const q = query(collection(this.db, `users/${user.uid}/sections`), where("name", "==", name));
@@ -371,10 +406,13 @@ getBaseProductByCode(stCode: string): Observable<Product> {
 
     const doc= await firstValueFrom(os) ;
     return doc;
+    */
+   return new Promise(()=>'sss')
   }
 
   
-async getIdProductByCode(user:User,code: string): Promise<string> {                 
+async getIdProductByCode(user:UserModel,code: string): Promise<string> {      
+  /*todo           
   const os=new Observable<string>((observer)=>{   
 
     const q = query(collection(this.db, `users/${user.uid}/products`), where("code", "==", code));
@@ -389,9 +427,12 @@ async getIdProductByCode(user:User,code: string): Promise<string> {
 
   const doc= await firstValueFrom(os) ;
   return doc;
+  */
+ return new Promise(()=>'');
 }
 
-async userSectionByNamePromise(user:User,name: string): Promise <Section | null>  {
+async userSectionByNamePromise(user:UserModel,name: string): Promise <Section | null>  {
+  /*todo
   const q = query(collection(this.db, `users/${user.uid}/sections`), where("name", "==", name));
   
   let rs=await getDocs(q);
@@ -405,13 +446,16 @@ async userSectionByNamePromise(user:User,name: string): Promise <Section | null>
   })
   console.log('exit');
   return sec;
+  */
+ return null;
 }
 
 
 
 //GET SECTIONS NAME
-getSectionsName(user:User): Observable<string[]> {  
-  return new Observable<string[]>((observer)=>{   
+getSectionsName(user:UserModel): Observable<string[]> {
+  /*todo  
+  return new Observable<string[]>((observer)=>{       
     const q = query(collection(this.db, `users/${user.uid}/products`));
     onSnapshot(q, (querySnapshot) => {
       const aSec:string[] = [];
@@ -427,6 +471,8 @@ getSectionsName(user:User): Observable<string[]> {
 
     return {unsubscribe(){}}
   })
+  */
+ return of ([]);
 }
 
 
@@ -435,7 +481,7 @@ getSectionsName(user:User): Observable<string[]> {
   
   
 //GET SECTION BY NAME (VALUECHANGES)
-async getSectionByName(stName: string, user:User): Promise<Section> {   
+async getSectionByName(stName: string, user:UserModel): Promise<Section> {   
   /*      
       if (user && user.uid) {
           var lista$: Observable<any>;
@@ -449,7 +495,9 @@ async getSectionByName(stName: string, user:User): Promise<Section> {
           )
       }          
       else return of(null) 
-      */                             
+      */                       
+     
+      /*todo
     const os=new Observable<Section>((observer)=>{   
   
       const q = query(collection(this.db, `users/${user.uid}/sections`), where("name", "==", stName));
@@ -464,11 +512,13 @@ async getSectionByName(stName: string, user:User): Promise<Section> {
   
     const doc= await firstValueFrom(os) ;
     return doc;
-  
+  */
+    return new Promise(()=>'sssfs')
   }
-  
 
-  getUserSections(user:User): Observable<Section[]>{
+
+  getUserSections(user:UserModel): Observable<Section[]>{
+    /*todo
     return new Observable<Section[]>((observer)=>{   
         const q = query(collection(this.db, `users/${user.uid}/sections`));
         onSnapshot(q, (querySnapshot) => {
@@ -482,6 +532,8 @@ async getSectionByName(stName: string, user:User): Promise<Section> {
 
         return {unsubscribe(){}}
       })
+      */
+     return of (<Section[]>[])
   }
   
   
@@ -524,38 +576,42 @@ async getSectionByName(stName: string, user:User): Promise<Section> {
     }
   }
   
-  numberOfProductsToBuy(user:User): Observable<number> {    
+  numberOfProductsToBuy(user:UserModel): Observable<number> {    
     return this.userProductsByStatus(user,'P').pipe(map(prod=> prod? prod.length: 0))       
   }
 
        
 
 
-increaseQuantity(prod:Product, user:User) {  
-  if ((prod.quantity || 0)>0) prod.quantity=(prod.quantity || 0) +1; else prod.quantity=2; 
-  this.updateQuantity(prod.code,prod.quantity,user)  
+increaseQuantity(item:ItemModel, user:User) {  
+  if ((item.quantity || 0)>0) item.quantity=(item.quantity || 0) +1; else item.quantity=2; 
+  //todo this.updateQuantity(item.productuid,item.quantity,user)  
 }  
 
-decreaseQuantity(prod:Product, user:User) {  
-  if ((prod.quantity || 0)>1) {
-      prod.quantity=(prod.quantity || 0) -1;
-      this.updateQuantity(prod.code,prod.quantity,user)
+decreaseQuantity(item:ItemModel, user:User) {  
+  if ((item.quantity || 0)>1) {
+      item.quantity=(item.quantity || 0) -1;
+      //todo this.updateQuantity(item.productuid,prod.quantity,user)
   } 
 }
 
 
-async updateFavourite(code: string, favorite: boolean,user:User) {
+async updateFavourite(code: string, favorite: boolean,user:UserModel) {
+  /*todo
   const idProduct=await this.getIdProductByCode(user,code)
 
   const product=doc(this.db, `users/${user.uid}/products/${idProduct}`);
   updateDoc(product, {favorite:favorite});
+  */
 }
 
-async updateQuantity(code: string, quantity: number,user:User) {
+async updateQuantity(code: string, quantity: number,user:UserModel) {
+  /*todo
   const idProduct=await this.getIdProductByCode(user,code)
 
   const product=doc(this.db, `users/${user.uid}/products/${idProduct}`);
   updateDoc(product, {quantity:quantity});
+  */
 }
 
 //CONVERT

@@ -1,9 +1,13 @@
-<div *ngIf="numberOfVisibleProducts()>0">
-    <h5>{{section.name}}</h5>  
+
+<div *ngIf="sectionFilter(presenter.itemsInList).length>0">
+    <h5>{{sectionModel.name}}</h5>  
 </div>
 
+
 <div class="sectionBox">    
-<ng-container *ngFor="let product of (productsSortedByStatus(products) | visibleproducts:'')">
-    <app-product-box [product]=product></app-product-box>
+  
+<ng-container *ngFor="let item of sectionFilter(presenter.itemsInList)">
+    <app-product-box [item]=item></app-product-box>
   </ng-container>               
+
 </div>

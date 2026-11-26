@@ -7,5 +7,5 @@ export interface Product {
 	lastBuy?: Date;
 	favourite?: boolean;
 	urlImg?: string;
-	quantity?:number;
+	quantity?:number;	
 }

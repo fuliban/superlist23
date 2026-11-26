@@ -6,6 +6,8 @@ import { AuthService } from '../services/auth.service';
 import { TranslateService } from '../services/translate.service';
 import { ProductService } from '../services/product.service';
 import { Location } from '@angular/common';
+import { UserModel } from 'src/domain/models/user-model';
+import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 @Component({
   selector: 'app-admin-sections',
@@ -14,19 +16,19 @@ import { Location } from '@angular/common';
 })
 export class AdminSectionsComponent {
   sections:Section[]=<Section[]>[];
-  currentUser:User=<User>{};
+  currentUser:UserModel=<UserModel>{};
 
   constructor(  
     private productService: ProductService,  
     private location:Location,
     private router:Router,
-    public translateService:TranslateService,
+    public presenter:AngularPresenter,
     private authService:AuthService,    
   ) { }
 
   
   ngOnInit(): void {
-    this.authService.user$.subscribe(user=> {
+    this.authService.userModel.subscribe(user=> {
       this.currentUser=user;
       this.productService.getUserSections(user).subscribe((sec:Section[])=>{if(sec) this.sections=sec});
     }

@@ -1,7 +1,13 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService } from './services/auth.service';
-import { ConfigUIService } from './services/config-ui.service';
+
+import { AppService } from 'src/domain/app.service';
+import { UserModel } from 'src/domain/models/user-model';
+
+
+import { AuthInfrService } from 'src/infrastructure/auth-infr.service';
+import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
+
 
 @Component({
   selector: 'app-root',
@@ -9,21 +15,25 @@ import { ConfigUIService } from './services/config-ui.service';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = "Superlist '23";
-  configUI: ConfigUIService;
+  title = "Superlist '26";
+  
+  activeUser:UserModel=<UserModel>{}
 
   constructor(        
-		globals: ConfigUIService,
-		private router:Router,
-		public auth:AuthService
+		
+		private router:Router,		    
+    public appService:AppService,
+    public authInfrService:AuthInfrService,
+    private presenter:AngularPresenter
     ) { 		
-		this.configUI=globals;			
+      this.authInfrService.authInfrActiveUser.subscribe(user=>
+        this.activeUser=user
+      )
+		    
 	}
 
   onViewSettings() {    
-    
-		if (this.configUI.bSettingsMode) this.router.navigate(['/']); else this.router.navigate(['/settings']);
-		this.configUI.bSettingsMode=!this.configUI.bSettingsMode;
-    
+    if (this.presenter.getIsSettingsMode()) this.router.navigate(['/']); else this.router.navigate(['/settings']);
+    this.presenter.alternateSettingsMode();    
 	}
 }

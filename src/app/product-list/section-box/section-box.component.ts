@@ -1,37 +1,24 @@
 import { Component, Input } from '@angular/core';
-import { Section } from 'src/app/models/section.model';
-import { Product } from 'src/app/models/product.model';
 
-import { AuthService } from 'src/app/services/auth.service';
-import { ProductService } from 'src/app/services/product.service';
+import { SectionModel } from 'src/domain/models/section-model';
+import { ItemModel } from 'src/domain/models/item-model';
+
+import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 @Component({
   selector: 'app-section-box',
   templateUrl: './section-box.component.html',
   styleUrls: ['./section-box.component.css']
 })
+
 export class SectionBoxComponent {
-  @Input() section:Section=<Section>{};
-  products:Product[]=<Product[]>[];
+  @Input() sectionModel:SectionModel=<SectionModel>{};
+
+  sectionFilter=(items:ItemModel[]):ItemModel[]=>items.filter(item=>item.product.sectionName==this.sectionModel.name);
 
   constructor(
-    private productService:ProductService,
-    private authService:AuthService
-  ) { }
-
-  ngOnInit(): void {
-    if (this.section) {
-      this.authService.user$.subscribe(user=>{
-        this.productService.getUserSectionProducts(user,this.section).subscribe(prod=>this.products=prod)
-      })    
-    }
+    public presenter:AngularPresenter
+  ) { 
   }
 
-  numberOfVisibleProducts():number {     
-		return this.products?.filter(product=>product.status=='P').length;
-  }   
-
-	productsSortedByStatus(prod:Product[]) {
-		return prod?.sort((a, b) => (a['status'] || '') > (b['status'] || '') ? -1 : a['status'] === b['status'] ? 0 : 1);
-  }  
 }

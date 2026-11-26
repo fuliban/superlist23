@@ -1,14 +1,14 @@
 
 <div class="verticalDiv | logoutBox">
     <div>
-        <img class="imgRowBox" [src]="user.photoURL">
+        <img class="imgRowBox" [src]="user.photo">
     </div>
 
     <div class="username">
-        {{ user.displayName }}
+        {{ user.name }}
     </div>
 
     <div>
-        <a class="ripple1 btn-color1 btn-small" (click)="authService.signOut()">{{translateService.translate('LOGOUT')}}</a>
+        <a class="ripple1 btn-color1 btn-small" (click)="authService.signOut()">{{presenter.translator.getLOGOUT()}}</a>
     </div>
 </div>

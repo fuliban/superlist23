@@ -8,13 +8,13 @@
     </div>
     <div class="col s8 l2 | {{CSSisFav()}} | outInnerRow sectionProduct noPadding" (click)="onProductClick()" > 
         <div class="italic bold">
-            {{product.desc}}
+            {{item.product.description}}
         </div>
     </div>
     
     <div class="col s1 l1 | {{CSSisFav()}} outInnerRow sectionProduct | rightBorder | rightDiv" >
-        <div class="{{CSSisFav()}}" (click)="onExpandProduct()">
-            <i class="tiny material-icons">{{expandProductIcon()}}</i>
+        <div class="{{CSSisFav()}}" (click)="onExpandItem()">
+            <i class="tiny material-icons">{{expandItemIcon()}}</i>
         </div>
     </div>
 
@@ -30,15 +30,15 @@
         </div>        
         <div class="col s2 l1 outInnerRow sectionProduct | leftBorder | rightDiv">
             <div class="centeredDiv">							
-                <i class="tiny material-icons fgColor2">{{product.favourite | changefavourite:product.favourite}}</i>
+                <i class="tiny material-icons fgColor2">{{item.product.favourite | changefavourite:item.product.favourite}}</i>
             </div>					    
         </div>
         <div class="col s7 l2 outInnerRow sectionProduct | menuText | fgColor2">
-            <div *ngIf="product.favourite">							
-                {{translateService.translate('MARKNOFAV')}}
+            <div *ngIf="item.product.favourite">							
+                {{presenter.translator.getMARKNOFAV()}}
             </div>					
-            <div *ngIf="!product.favourite">							
-                {{translateService.translate('MARKFAV')}}
+            <div *ngIf="!item.product.favourite">							
+                {{presenter.translator.getMARKFAV()}}
             </div>					
         </div>
         <div class="col s1 l1 outInnerRow sectionProduct rightBorder" >
@@ -52,12 +52,12 @@
         </div>             
         <div class="col s2 l1 outInnerRow sectionProduct | rightDiv | leftBorder">
             <div class="centeredDiv">
-                <a routerLink="/product/{{product.code}}"><i class="tiny material-icons">edit</i></a>
+                <a routerLink="/product/{{item.product.code}}"><i class="tiny material-icons">edit</i></a>
             </div>                        
         </div>
         <div class="col s7 l2 outInnerRow sectionProduct | menuText">
             <div>
-                <a routerLink="/product/{{product.code}}">{{translateService.translate('EDITPROD')}}</a>
+                <a routerLink="/product/{{item.product.code}}">{{presenter.translator.getEDITPROD()}}</a>
             </div>                        
         </div>
         <div class="col s1 l1 outInnerRow sectionProduct | rightBorder">                  

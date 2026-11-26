@@ -1,14 +1,24 @@
 import { Component, Input, Output,EventEmitter } from '@angular/core';
 
-import { Product } from 'src/app/models/product.model';
-import { User } from 'src/app/models/user.model';
-
 import { TranslateService } from 'src/app/services/translate.service';
-import { AuthService } from 'src/app/services/auth.service';
 
-import { ChangefavouritePipe } from 'src/app/pipes/changefavourite.pipe';
 import { ProductService } from 'src/app/services/product.service';
 import { AddProductToBuyListService } from 'src/app/aplication/add-product-to-buy-list.service';
+
+import { ItemModel } from 'src/domain/models/item-model';
+import { AppService } from 'src/domain/app.service';
+import { DataModuleService } from 'src/data/data.module.service';
+import { ListRepository } from 'src/domain/repositories/list.repository';
+
+import { ProductRepository } from 'src/domain/repositories/product.repository';
+import { AuthInfrService } from 'src/infrastructure/auth-infr.service';
+import { UserModel } from 'src/domain/models/user-model';
+import { ActiveUser } from 'src/domain/entities/active-user';
+import { ActiveList } from 'src/domain/entities/active-list';
+import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
+
+
+declare var M: any;
 
 @Component({
   selector: 'app-product-out',
@@ -16,85 +26,108 @@ import { AddProductToBuyListService } from 'src/app/aplication/add-product-to-bu
   styleUrls: ['./product-out.component.css']
 })
 export class ProductOutComponent {
-  @Input() product:Product=<Product> {};
+  @Input() item:ItemModel=<ItemModel> {};
+  
 
-  constructor(
-    private productService:ProductService,
-    private addProductToBuyListService:AddProductToBuyListService,
-    public translateService:TranslateService,
-    private authService:AuthService
+  constructor(    
+    public presenter:AngularPresenter,    
+    public dataModule: DataModuleService,
+    private listRepository:ListRepository,
+    private productRepository:ProductRepository,
+    private activeUser:ActiveUser,  //todo ni activeuser ni activelist deberían estar aquí ¿o sí?
+    private activeList:ActiveList
   ) {    
+    
   }
 
-  currentUser:User=<User>{};
+  
   bExpanded:boolean=false;
 
-  @Output() expandProductEvent = new EventEmitter<Product>();
+  @Output() expandItemEvent = new EventEmitter<ItemModel>();
   
   @Input()
-	set expandedProduct(value:Product) {
-		if (value!==null && value.desc!==this.product.desc) {
-			//Another product is expanded			
-			this.bExpanded=false;
-		}		
-  }
-  
-  ngOnInit(): void {
-    this.authService.user$.subscribe(user=>this.currentUser=user)
+	set expandedItem(value:ItemModel) {
+    if (value!==undefined && value.product!==undefined) {
+      if ((value.product.description ?? '')!==(this.item.product.description ?? '')) {
+        //Another product is expanded			
+        this.bExpanded=false;
+      }		  
+    }
   }
   
   onProductClick(): void {		
-		//Add to list
-		this.addProductToBuyListService.usecaseAddProductToBuyList(this.currentUser,this.product);		
+		//Add to list    
+    
+    const usecase=this.dataModule.addProductToListFactory(this.listRepository,this.activeUser)
+    
+    usecase.execute({productid:this.item.product.uid,listname:this.activeList.getList().name}).subscribe(value=>{
+      if (value) {
+        M.toast({html: `${this.presenter.translator.getADDPROD()}`})        
+      }
+      else {
+        M.toast({html: `${this.presenter.translator.getERROR()}`})  
+      }
+      
+    })
+  
+    /*
+    const usecase=this.dataModule.addProductToListFactory(this.listRepository)
+    usecase.execute({product:this.item.product,userid:this.activeUser.id,listname:this.appService.activeList}).subscribe(value=>{
+      if (value) {
+        M.toast({html: `${this.translateService.translate('ADDPROD')}`})        
+      }
+      else {
+        M.toast({html: `${this.translateService.translate('ERROR')}`})  
+      }
+      
+    })*/
 	}
 
-  onExpandProduct() {    
-		if (this.product) {
+  onChangeFavourite(): void {    
+    if (this.item.product) {      
+      const usecase=this.dataModule.changeProductFavouriteFactory(this.productRepository)
+      usecase.execute({item:this.item}).subscribe(value=>{                
+        this.item.product.favourite=value;
+      })
+    }	        	
+  }
+
+  onExpandItem() {    
+		if (this.item) {
 			if (this.bExpanded) {
         this.bExpanded=false;
-        this.expandProductEvent.emit(<Product>{});                
+        this.expandItemEvent.emit(<ItemModel>{});                
 			}
 			else {
         this.bExpanded=true;
-				this.expandProductEvent.emit(this.product);  
+				this.expandItemEvent.emit(this.item);  
 			}
 		}
+    console.log('this.bExpanded',this.bExpanded);
+    
    } 
 
-  expandProductIcon(): string {
-		if (this.expandedProduct) return 'expand_less'; else return 'expand_more';
+  expandItemIcon(): string {
+		if (this.expandedItem) return 'expand_less'; else return 'expand_more';
   }
 
   favIcon():string {
-    if (this.product) {
-      if (this.product.favourite) return 'favorite'
+    if (this.item.product) {
+      if (this.item.product.favourite) return 'favorite'
     }
     return 'favorite_border'
   }
-
-  onChangeFavourite(): void {
-    if (this.product) {
-      var bMark: boolean;
-      if (this.product.favourite) {
-        bMark=false;
-      } else {
-        bMark=true;        
-      }
-      this.product.favourite=bMark;
-      this.productService.updateFavourite(this.product.code, bMark,this.currentUser)
-    }		
-  }
   
   CSSisFav(): string {
-    if (this.product) {
-      if (this.product.favourite) return "isFav"       
+    if (this.item.product) {
+      if (this.item.product.favourite) return "isFav"       
     }
     return "notIsFav"
   }
 
   CSSisFavIcon(): string {
-    if (this.product) {
-      if (this.product.favourite) return "isFavIcon"      
+    if (this.item.product) {
+      if (this.item.product.favourite) return "isFavIcon"      
     }
     return "notIsFavIcon"
   }

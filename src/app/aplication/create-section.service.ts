@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { User } from '../models/user.model';
 import { Section } from '../models/section.model';
 import { ProductService } from '../services/product.service';
+import { UserModel } from 'src/domain/models/user-model';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,7 @@ export class CreateSectionService {
   ) { }
 
 
-  async usecaseCreateSection(user:User, section: Section):Promise<boolean> {   
+  async usecaseCreateSection(user:UserModel, section: Section):Promise<boolean> {   
     console.log(`ucs ${section.name}`)  
     let newSection=await this.productService.userSectionByNamePromise(user,section.name);
     console.log(`ucs ${newSection}`)  

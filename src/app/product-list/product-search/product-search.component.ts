@@ -9,6 +9,8 @@ import { Product } from 'src/app/models/product.model';
 import { User } from 'src/app/models/user.model';
 import { ProductService } from 'src/app/services/product.service';
 import { AddProductToBuyListService } from 'src/app/aplication/add-product-to-buy-list.service';
+import { UserModel } from 'src/domain/models/user-model';
+import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 declare var M: any;
 
@@ -19,11 +21,11 @@ declare var M: any;
 })
 export class ProductSearchComponent {
   products: Observable<Product[]>=of(<Product[]>[]);
-	currentUser:User=<User>{};
+	currentUser:UserModel=<UserModel>{};
 	@ViewChild('someInput') someInput: ElementRef = <ElementRef>{};
 
 	constructor(		
-		private translateService: TranslateService,
+		private presenter:AngularPresenter,
 		private authService:AuthService,
 		private productService: ProductService	,
 		private addProductToBuyListService:AddProductToBuyListService	
@@ -32,7 +34,7 @@ export class ProductSearchComponent {
 
 	ngOnInit(): void {
 
-		this.products=this.authService.user$.pipe(
+		this.products=this.authService.userModel.pipe(
 			map(user=>this.currentUser=user),
 			switchMap(user=>this.productService.getAllProducts(user))
 		)
@@ -68,7 +70,7 @@ export class ProductSearchComponent {
 		console.log(`addFromAutocomplete ${stText}`);
 		this.productService.getProductByDesc(this.currentUser,stText).then(prod=>
 			this.addProductToBuyListService.usecaseAddProductToBuyList(this.currentUser,prod).then (
-				M.toast({html: `${this.translateService.translate('ADDPROD')}`})
+				M.toast({html: `${this.presenter.translator.getADDPROD()}`})
 			)
 		)		
 	}
