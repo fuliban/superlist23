@@ -9,11 +9,15 @@ export abstract class ListRepository {
 
     abstract getItemsNotInList(params:{useruid:string, listname:string}):Observable<ItemModel[]>
 
-    abstract getItemsRecentlyPurchased(params:{useruid:string, listname:string}):Observable<ItemModel[]>
+    // Items purchased within the last `minutes` minutes. Re-emits as items fall out of the window.
+    abstract getItemsRecentlyPurchased(params:{useruid:string, listname:string, minutes:number}):Observable<ItemModel[]>
 
     abstract addItemToList(params:{productid:string,userid:string, listname:string}):Observable<boolean>
 
     abstract removeItemFromList(params:{productid:string,userid:string, listname:string}):Observable<boolean>
+
+    // Takes the item out of the list and records it as purchased at `date`.
+    abstract purchaseItem(params:{productid:string,userid:string, listname:string, date:Date}):Observable<boolean>
 
     abstract increaseQuantity(params:{productid:string,userid:string, listname:string}): Observable<number>
 

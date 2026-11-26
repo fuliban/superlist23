@@ -9,6 +9,9 @@ import { ItemsInActiveList } from "../entities/items-in-active-list";
 import { ItemsNotInActiveList } from "../entities/items-not-in-active-list";
 import { ItemsRecentlyPurchased } from "../entities/items-recently-purchased";
 
+// How long a purchased item stays in the "recently purchased" list.
+export const RECENTLY_PURCHASED_MINUTES=30;
+
 export class ChangeListUsecase implements UseCase<{listname:string}, string> {
     constructor(
         private appService:AppService,
@@ -47,7 +50,7 @@ export class ChangeListUsecase implements UseCase<{listname:string}, string> {
                 this.itemsNotInActiveList.setItemsNotInActiveList(items)
             })
 
-            this.listRepo.getItemsRecentlyPurchased({useruid:this.activeUser.getUser().id,listname:params.listname}).subscribe(items=>{
+            this.listRepo.getItemsRecentlyPurchased({useruid:this.activeUser.getUser().id,listname:params.listname,minutes:RECENTLY_PURCHASED_MINUTES}).subscribe(items=>{
                 this.itemsRecentlyPurchased.setItemsRecentlyPurchased(items)
             })
 

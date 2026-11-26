@@ -13,10 +13,10 @@ export class PurchaseProductUsecase implements UseCase<{item:ItemModel},boolean>
     }
     execute(params: { item: ItemModel; }): Observable<boolean> {
         return new Observable(observer=> {
-            console.log('PurchaseProductUsecase.execute',params.item);
-                        
-            this.listRepo.removeItemFromList({productid:params.item.product.uid,userid:params.item.useruid,listname:params.item.listName}).subscribe(value=>{                          
-                this.historicRepo.createHistorical({productid:params.item.product.uid,productcode:params.item.product.code,userid:params.item.useruid,date:new Date(Date.now())}).subscribe(value=>{
+            const date=new Date();
+
+            this.listRepo.purchaseItem({productid:params.item.product.uid,userid:params.item.useruid,listname:params.item.listName,date}).subscribe(value=>{
+                this.historicRepo.createHistorical({productid:params.item.product.uid,productcode:params.item.product.code,userid:params.item.useruid,date}).subscribe(value=>{
                     observer.next(value)
                 })                
             }) 

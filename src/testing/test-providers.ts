@@ -24,6 +24,7 @@ class FakeListRepository extends ListRepository {
   getItemsRecentlyPurchased(): Observable<never> { return EMPTY; }
   addItemToList(): Observable<never> { return EMPTY; }
   removeItemFromList(): Observable<never> { return EMPTY; }
+  purchaseItem(): Observable<never> { return EMPTY; }
   increaseQuantity(): Observable<never> { return EMPTY; }
   decreaseQuantity(): Observable<never> { return EMPTY; }
 }

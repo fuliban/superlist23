@@ -87,9 +87,18 @@ export class FirebaseListRepo implements ListRepository {
             })
 
             return {unsubscribe(){}}
-        })        
+        })
     }
-    
+
+    purchaseItem(params: { productid: string; userid: string; listname: string; date: Date; }): Observable<boolean> {
+        return new Observable(observer=>{
+            const product=doc(this.db, `users/${params.userid}/products/${params.productid}`);
+            updateDoc(product, {status:'C', lastBuy:params.date}).then(()=>{
+                observer.next(true);
+            }).catch(()=>observer.next(false))
+        })
+    }
+
     addItemToList(params: { productid: string; userid: string; listname: string; }): Observable<boolean> {
         return new Observable(observer=>{
             const product=doc(this.db, `users/${params.userid}/products/${params.productid}`);
@@ -143,66 +152,29 @@ export class FirebaseListRepo implements ListRepository {
 
     
 
-    timestampToDate(timestamp:any):Date {
-    
-        if (timestamp) {
-            return new Date(timestamp.seconds * 1000);      
-        }
-        else return new Date(1900,0,1);       
-    }
+    getItemsRecentlyPurchased(params: { useruid: string; listname: string; minutes: number; }): Observable<ItemModel[]> {
+        return new Observable<ItemModel[]>(observer=>{
+            let purchased:ItemModel[]=[];
 
-    getItemsRecentlyPurchased(params: { useruid: string; listname: string; }): Observable<ItemModel[]> {
-        return new Observable(observer=>{
-            this.getItemsNotInList(params).subscribe(items=>{
-                //console.log('recentlypurchased from',items.map(x=>(x.product.lastBuy==undefined?Date.now():this.timestampToDate(x.product.lastBuy))));
-                //console.log('recentlypurchased from',items.map(x=>(this.timestampToDate(x.product.lastBuy))));
-                
-                const d= items[1].product.lastBuy 
-                
-                //console.log(this.timestampToDate(d));
+            const emitRecent=()=>{
+                const since=Date.now()-params.minutes*60000;
+                observer.next(purchased.filter(item=>item.product.lastBuy && item.product.lastBuy.getTime()>=since));
+            };
 
-                //console.log(d?.getDate());
-                
+            const q = query(collection(this.db, `users/${params.useruid}/products`), where("status", "==", 'C'));
+            const unsubscribeSnapshot=onSnapshot(q, (querySnapshot) => {
+                purchased=querySnapshot.docs.map(doc=>this.fromFireBaseToProduct(doc.data(),doc.id,params.useruid,params.listname));
+                emitRecent();
+            }, error=>observer.error(error));
 
-                //console.log( Timestamp.fromDate());
-                
-                //const timeObj = new Timestamp(timeStamp.seconds);
+            // Re-filter every minute so items drop out when the window expires, even without Firestore changes.
+            const timer=setInterval(emitRecent, 60000);
 
-                //console.log(timeObj instanceof Timestamp)
-                //console.log(timeObj.toDate());
-
-
-                //console.log( d?.toString() );
-                //console.log(timeStamp)
-                //timeStamp=1629818960
-                //console.log(timeStamp)
-                //var dateFormat = new Date(timeStamp);
-                //console.log(dateFormat);
-                
-                //const timestamp = new timestamp .Timestamp(jsonTimestamp.seconds, jsonTimestamp.nanoseconds)
-                const itemsRecentlyPurchased=items.filter(item=> {
-                    if (item && item.product && item.product.lastBuy) {
-                        //const lastBuy= item.product.lastBuy==undefined?Date.now():this.timestampToDate(item.product.lastBuy)                        
-                        
-                        const lastBuyDate:Date=this.timestampToDate(item.product.lastBuy)
-                        console.log('lastBuyDate',lastBuyDate);
-                        
-                        const minutesSinceLastBuy=((Date.now()-lastBuyDate.getTime())/60000);
-
-                        if (minutesSinceLastBuy<6000) {
-                            console.log('   dif',minutesSinceLastBuy);
-                            return 1
-                        }
-                        //&& this.timestampToDate(item.product.lastBuy) && (this.timestampToDate(item.product.lastBuy).getTime()>=Date.now())
-                        
-                    }
-                    return 0
-                }
-                )
-                //observer.next(itemsRecentlyPurchased)
-                //observer.next(items.filter(item=>item && item.product && item.product.lastBuy && (item.product.lastBuy.getTime()>=Date.now())))
-            })
-        }) 
+            return ()=>{
+                clearInterval(timer);
+                unsubscribeSnapshot();
+            }
+        })
     }
 
 
@@ -237,7 +209,7 @@ export class FirebaseListRepo implements ListRepository {
             description: data['desc'],
             sectionName:data['section'],
             photo: data['urlImg'],
-            lastBuy: data['lastBuy'],
+            lastBuy: data['lastBuy'] instanceof Timestamp ? data['lastBuy'].toDate() : undefined,
             favourite: data['favourite'],
         }
         
