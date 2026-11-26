@@ -67,10 +67,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "superlist23:build:production"
+              "buildTarget": "superlist23:build:production"
             },
             "development": {
-              "browserTarget": "superlist23:build:development"
+              "buildTarget": "superlist23:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -78,7 +78,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "superlist23:build"
+            "buildTarget": "superlist23:build"
           }
         },
         "test": {
