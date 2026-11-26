@@ -33,8 +33,8 @@ export class FirebaseProductRepository implements ProductRepository {
                 querySnapshot.forEach((doc) => {                       
                     this.getProduct({productid:doc.id,userid:params.userid}).subscribe(product=> {
                         console.log('getProductByCode',product);
-                        
-                        observer.next(product);
+
+                        if (product) observer.next(product);
                     }
                     )                    
                 });          
@@ -43,8 +43,8 @@ export class FirebaseProductRepository implements ProductRepository {
         })
     }
 
-    getProduct(params: { productid: string;userid:string }): Observable<ProductModel> {
-        return new Observable(observer=>{   
+    getProduct(params: { productid: string;userid:string }): Observable<ProductModel | undefined> {
+        return new Observable<ProductModel | undefined>(observer=>{
             const document=doc(this.db, `users/${params.userid}/products/${params.productid}`).withConverter(this.fbmapper.firebaseProductConverter);
             
             getDoc(document).then(docSnap=> {                
