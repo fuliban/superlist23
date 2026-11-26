@@ -41,6 +41,8 @@ class FakeListProductRepository extends ListProductRepository {
 class FakeContextProductRepository extends ContextProductRepository {
   getProduct(): Observable<never> { return EMPTY; }
   getProductByCode(): Observable<never> { return EMPTY; }
+  createProduct(): Observable<never> { return EMPTY; }
+  updateProduct(): Observable<never> { return EMPTY; }
 }
 
 class FakeLoginProvider extends LoginProvider {

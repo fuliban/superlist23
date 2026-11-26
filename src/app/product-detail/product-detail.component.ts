@@ -1,21 +1,15 @@
-import { Component,ElementRef,ViewChild } from '@angular/core';
+import { Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Location } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
-
-
-import { TranslateService } from '../services/translate.service'; //todo implementar en otro sitio ¿presenter? ¿decorator?
-
-
-import { AuthInfrService } from 'src/infrastructure/auth-infr.service';
+import { debounceTime, filter, Observable, of, Subject, Subscription, switchMap, take } from 'rxjs';
 
 import { ProductRepository } from 'src/context/products/domain/repositories/product.repository';
-
 import { ProductModel } from 'src/context/products/domain/models/product-model';
+import { UsecaseFactory } from 'src/context/products/infrastructure/usecase-factory';
+import { ActiveUser } from 'src/domain/entities/active-user';
+import { ActiveSections } from 'src/domain/entities/active-sections';
 import { UserModel } from 'src/domain/models/user-model';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
-
-
-
 
 declare var M: any;
 
@@ -24,230 +18,125 @@ declare var M: any;
   templateUrl: './product-detail.component.html',
   styleUrls: ['./product-detail.component.css']
 })
-export class ProductDetailComponent {
+export class ProductDetailComponent implements OnInit, OnDestroy {
   @ViewChild("sectionSelector") sectionSelector: ElementRef=<ElementRef>{};
 
   public productInEdition: ProductModel=<ProductModel>{};
-  activeUser:UserModel=<UserModel>{};
 
-  bEditMode: boolean=false;	
-	sections: string[]=[];
+  // true: editing /product/:productCode ; false: creating /createProduct/:section
+  bEditMode: boolean=false;
+  sections: string[]=[];
 
+  private descriptionChanges=new Subject<string>();
+  private subscriptions=new Subscription();
 
-	constructor(private route: ActivatedRoute,  
+  constructor(private route: ActivatedRoute,
               private location: Location,
               public presenter:AngularPresenter,
-              private authInfrService:AuthInfrService,
-              private productRepo:ProductRepository
-  ) {    
-    this.productInEdition=<ProductModel>{}
+              private activeUser:ActiveUser,
+              private activeSections:ActiveSections,
+              private productRepo:ProductRepository,
+              private usecases:UsecaseFactory
+  ) {
   }
 
+  ngOnInit() {
+    const productCode=this.route.snapshot.paramMap.get('productCode');
+    this.bEditMode=!!productCode;
 
-	ngOnInit() {      
-    const productcode = this.route.snapshot.paramMap.get('productCode');
+    this.subscriptions.add(this.loggedUser().subscribe(user=>{
+      this.sections=this.activeSections.getSections().map(section=>section.name);
 
-    this.authInfrService.authInfrActiveUser.subscribe(user=> {
-      console.log('pdet',user,productcode);
-      
-      this.activeUser=user
-
-      this.productRepo.getProductByCode({productCode:productcode || '',userid:this.activeUser.id} ).subscribe(product=>{
-        console.log('pd-ngoninit',product);
-        
-        this.productInEdition=product
-        
-      })
-    }
-    )
-
-    /*     
-		this.authService.userModel.subscribe(user=>{
-			this.currentUser=user;
-			this.getProduct();
-		
-			this.productService.getSectionsName(user).subscribe(data => {				        
-				this.sections = data;			
-			});
-    
-		}) 				
-    */
-	}
-	
-	ngAfterViewInit() {		    
-		var instance = M.Dropdown.init(this.sectionSelector.nativeElement, '');
-		console.log(this.sectionSelector.nativeElement.innerHTML);    
-	}
-
-  async save() {        
-    /*todo      
-      if (!this.productInEdition.code || this.productInEdition.code=='')
-      {
-        M.toast({html: `${this.translateService.translate('PROWOUTC')}`});
-      }
-      else {
-          if (this.bEditMode==true) {
-              console.log('save.Start '+this.productInEdition.code);                                                              
-              await this.productService.updateProduct(this.product,this.activeUser);
-              M.toast({html: `${this.translateService.translate('UPDPROD')}`});
+      if (productCode) {
+        this.productRepo.getProductByCode({productCode, userid:user.id}).subscribe(product=>{
+          if (product) {
+            this.productInEdition={...product};
+          } else {
+            M.toast({html: `${this.presenter.translator.getERROR()}`});
           }
-          else {
-              console.log('adding '+this.productInEdition.code);
-              this.productService.createProduct(this.productInEdition,this.activeUser);
-              M.toast({html: `${this.translateService.translate('CREPROD')}`});		
-          }
+        });
+      } else {
+        this.productInEdition={
+          uid:'',
+          code:'',
+          description:'',
+          photo:'',
+          useruid:user.id,
+          sectionName:this.route.snapshot.paramMap.get('section') || '',
+          favourite:false
+        };
       }
-      */             
+    }));
+
+    // New products get a free code derived from the description; only the latest description counts.
+    const generateCode=this.usecases.generateProductCodeFactory(this.productRepo, this.activeUser);
+    this.subscriptions.add(this.descriptionChanges.pipe(
+      debounceTime(300),
+      switchMap(description=>generateCode.execute({description}))
+    ).subscribe(code=>this.productInEdition.code=code));
   }
 
-  getProduct() {
-    /*
-    const code = this.route.snapshot.paramMap.get('productCode');
-    console.log('getProduct.init code:'+code);
-    
-    if (!code) {      
-      this.bEditMode=false;
-      
-      //CREATE NEW PRODUCT
-      const section = this.route.snapshot.paramMap.get('section');
-      console.log('seccion ' + section);
-      var p:Product = {code:'', desc:'', section:section ||'', id:'', status:''};    
-                      
-      this.product=p;        
-    }
-    else {
-      //EDIT PRODUCT
-      console.log('edit code:'+code);      
-      
-      this.productService.userProductByCode(this.activeUser,code).subscribe(
-        {
-          next: prod => {
-            if (!prod) {
-                console.log('getProduct: cant find product');                    
-            }
-            else {                    
-              console.log('getProduct.edit '+prod.code + ' id '+prod.id);
-              this.product= prod;          
-              this.bEditMode=true;
-            }
-          },
-          error: err => console.log('getProduct:'+err)  
-        }
-      );
-    }
-    */
+  ngAfterViewInit() {
+    M.Dropdown.init(this.sectionSelector.nativeElement, '');
   }
-  
-  
-	async onDescChange(value:string) {
-    
-		if (this.bEditMode==false) {
-			var res=value.split(' ');
-			var stCode:string;
-			if (res[1]) {
-				stCode=res[0].slice(0,3)+res[1].slice(0,3);
-			}
-			else {
-				stCode=(res[0].slice(0,6));			
-			}
-			
-			var stNewCode:string=stCode.toUpperCase()+'01';
-			
-			this.productInEdition.code=await this.freeCode(stNewCode);			
-		}
-	}
 
-  
-	async freeCode(stCode:string):Promise <string> {
-    /* todo
-    let prod=await this.productService.userProductByCodePromise(this.activeUser,stCode);
-        
+  ngOnDestroy(): void {
+    this.subscriptions.unsubscribe();
+  }
 
-    if (!prod || prod==undefined) {
-      console.log('code doent exist');
-      return stCode;
+  // The active user, waiting for the login to finish if the page was reloaded.
+  private loggedUser(): Observable<UserModel> {
+    const user=this.activeUser.getUser();
+    if (user.id) return of(user);
+    return this.activeUser.userSubject.pipe(filter(u=>!!u.id), take(1));
+  }
+
+  save() {
+    if (!this.productInEdition.code) {
+      M.toast({html: `${this.presenter.translator.getPROWOUTC()}`});
+      return;
     }
-    else {   
 
-      console.log('code exist '+prod.code + ' id'+prod.id);
-                       
-      this.productInEdition.code='';
-      
-      var stNewCode:string;
-      var iIndex:number;
-      var stIndex:string;
-                
-      iIndex=parseInt(stCode.slice(stCode.length-2,stCode.length))+1;					
-      stIndex=('00'+iIndex.toString());
-      stIndex=stIndex.slice(stIndex.length-2,stIndex.length);										
+    const usecase=this.bEditMode
+      ? this.usecases.updateProductFactory(this.productRepo, this.activeUser)
+      : this.usecases.createProductFactory(this.productRepo, this.activeUser);
 
-      stNewCode=stCode.slice(0,stCode.length-2)+stIndex;
-
-      console.log(`freecode ${stNewCode}`);
-      return await this.freeCode(stNewCode);
-           
-    }
-    */
-    /*
-		this.productService.userProductByCode(this.currentUser,stCode).subscribe(
-      {
-        next:(prod)=>{
-          if (!prod) {
-            console.log('code doent exist');
-            this.product.code=stCode;            
-        }
-        else {                    
-          console.log('code exist '+prod.code + ' id'+prod.id);
-
-          this.product.code='';
-          
-          var stNewCode:string;
-          var iIndex:number;
-          var stIndex:string;
-                    
-          iIndex=parseInt(stCode.slice(stCode.length-2,stCode.length))+1;					
-          stIndex=('00'+iIndex.toString());
-          stIndex=stIndex.slice(stIndex.length-2,stIndex.length);										
-
-          stNewCode=stCode.slice(0,stCode.length-2)+stIndex;
-  
-          this.freeCode(stNewCode);
-        }
-        },
-        error: (err)=>{console.log('onDescChange:'+err)}
+    usecase.execute({product:this.productInEdition}).pipe(take(1)).subscribe(saved=>{
+      if (!saved) {
+        M.toast({html: `${this.presenter.translator.getERROR()}`});
+      } else if (this.bEditMode) {
+        M.toast({html: `${this.presenter.translator.getUPDPROD()}`});
+      } else {
+        M.toast({html: `${this.presenter.translator.getCREPROD()}`});
+        this.location.back();
       }
-    )*/
-
-    return Promise.resolve('sssss')
-	}
-
-	onChangeFavourite(oProduct:ProductModel): void {
-    var bMark: boolean;
-    if (oProduct.favourite) {
-        bMark=false;
-    } else {
-        bMark=true;        
-    }
-    oProduct.favourite=bMark;		
+    });
   }
 
-  goBack(): void {				
+  onDescChange(value:string) {
+    if (!this.bEditMode) this.descriptionChanges.next(value);
+  }
+
+  onChangeFavourite(oProduct:ProductModel): void {
+    oProduct.favourite=!oProduct.favourite;
+  }
+
+  goBack(): void {
     this.location.back();
   }
 
-	imgProduct(prod: ProductModel): string {
-		if (!prod || !prod.photo || prod.photo=='') 
-			return '';
-		else
-			return prod.photo;		
-	}
-
-	favColor(prod:ProductModel): string {
-		if (prod && prod.favourite) return '#d50000 red-text text-accent-4'; else return 'grey-text';
+  imgProduct(prod: ProductModel): string {
+    if (!prod || !prod.photo || prod.photo=='')
+      return '';
+    else
+      return prod.photo;
   }
-  
-	setSection(stText:string) {
-		console.log(stText);
-		if (this.productInEdition) this.productInEdition.sectionName=stText;
-	}  
+
+  favColor(prod:ProductModel): string {
+    if (prod && prod.favourite) return '#d50000 red-text text-accent-4'; else return 'grey-text';
+  }
+
+  setSection(stText:string) {
+    if (this.productInEdition) this.productInEdition.sectionName=stText;
+  }
 }
