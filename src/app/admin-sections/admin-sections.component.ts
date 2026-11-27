@@ -12,9 +12,10 @@ import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter
 declare var M:any;
 
 @Component({
-  selector: 'app-admin-sections',
-  templateUrl: './admin-sections.component.html',
-  styleUrls: ['./admin-sections.component.css']
+    selector: 'app-admin-sections',
+    templateUrl: './admin-sections.component.html',
+    styleUrls: ['./admin-sections.component.css'],
+    standalone: false
 })
 export class AdminSectionsComponent implements OnInit, OnDestroy {
   // Local copy, so reordering does not touch the active sections until saved.

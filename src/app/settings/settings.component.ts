@@ -6,9 +6,10 @@ import { TranslateService } from '../services/translate.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 @Component({
-  selector: 'app-settings',
-  templateUrl: './settings.component.html',
-  styleUrls: ['./settings.component.css']
+    selector: 'app-settings',
+    templateUrl: './settings.component.html',
+    styleUrls: ['./settings.component.css'],
+    standalone: false
 })
 export class SettingsComponent {
   constructor(

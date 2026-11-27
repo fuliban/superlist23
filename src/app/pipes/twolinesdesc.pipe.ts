@@ -1,7 +1,8 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-  name: 'twolinesdesc'
+    name: 'twolinesdesc',
+    standalone: false
 })
 export class TwolinesdescPipe implements PipeTransform {
 

@@ -14,9 +14,10 @@ import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter
 declare var M: any;
 
 @Component({
-  selector: 'app-product-detail',
-  templateUrl: './product-detail.component.html',
-  styleUrls: ['./product-detail.component.css']
+    selector: 'app-product-detail',
+    templateUrl: './product-detail.component.html',
+    styleUrls: ['./product-detail.component.css'],
+    standalone: false
 })
 export class ProductDetailComponent implements OnInit, OnDestroy {
   @ViewChild("sectionSelector") sectionSelector: ElementRef=<ElementRef>{};

@@ -16,9 +16,10 @@ import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter
 declare var M:any;
 
 @Component({
-  selector: 'app-section-detail',
-  templateUrl: './section-detail.component.html',
-  styleUrls: ['./section-detail.component.css']
+    selector: 'app-section-detail',
+    templateUrl: './section-detail.component.html',
+    styleUrls: ['./section-detail.component.css'],
+    standalone: false
 })
 
 export class SectionDetailComponent {

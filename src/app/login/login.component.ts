@@ -5,9 +5,10 @@ import { TranslateService } from '../services/translate.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 @Component({
-  selector: 'app-login',
-  templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+    selector: 'app-login',
+    templateUrl: './login.component.html',
+    styleUrls: ['./login.component.css'],
+    standalone: false
 })
 export class LoginComponent {
   constructor(

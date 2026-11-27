@@ -12,9 +12,10 @@ import { ItemModel } from 'src/domain/models/item-model';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 @Component({
-  selector: 'app-section-list',
-  templateUrl: './section-list.component.html',
-  styleUrls: ['./section-list.component.css']
+    selector: 'app-section-list',
+    templateUrl: './section-list.component.html',
+    styleUrls: ['./section-list.component.css'],
+    standalone: false
 })
 export class SectionListComponent {
 	@Input() sectionModel: SectionModel=<SectionModel>{};

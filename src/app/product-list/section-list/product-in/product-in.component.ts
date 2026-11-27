@@ -16,9 +16,10 @@ import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter
 declare var M:any;
 
 @Component({
-  selector: 'app-product-in',
-  templateUrl: './product-in.component.html',
-  styleUrls: ['./product-in.component.css']
+    selector: 'app-product-in',
+    templateUrl: './product-in.component.html',
+    styleUrls: ['./product-in.component.css'],
+    standalone: false
 })
 export class ProductInComponent {
   @Input() item:ItemModel=<ItemModel>{};

@@ -11,9 +11,10 @@ import { HistoricRepository } from 'src/domain/repositories/historic.repository'
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 @Component({
-  selector: 'app-product-box',
-  templateUrl: './product-box.component.html',
-  styleUrls: ['./product-box.component.css']
+    selector: 'app-product-box',
+    templateUrl: './product-box.component.html',
+    styleUrls: ['./product-box.component.css'],
+    standalone: false
 })
 export class ProductBoxComponent {
   @Input() item: ItemModel=<ItemModel>{};

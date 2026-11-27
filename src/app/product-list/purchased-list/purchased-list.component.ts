@@ -13,9 +13,10 @@ import { UserModel } from 'src/domain/models/user-model';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 @Component({
-  selector: 'app-purchased-list',
-  templateUrl: './purchased-list.component.html',
-  styleUrls: ['./purchased-list.component.css']
+    selector: 'app-purchased-list',
+    templateUrl: './purchased-list.component.html',
+    styleUrls: ['./purchased-list.component.css'],
+    standalone: false
 })
 export class PurchasedListComponent {
   //purchasedProducts: Product[]=<Product[]>[];

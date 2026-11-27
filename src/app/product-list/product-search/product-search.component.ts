@@ -13,9 +13,10 @@ declare var M: any;
 
 // Autocomplete over the products that are not in the list yet; picking one adds it to the list.
 @Component({
-  selector: 'app-product-search',
-  templateUrl: './product-search.component.html',
-  styleUrls: ['./product-search.component.css']
+    selector: 'app-product-search',
+    templateUrl: './product-search.component.html',
+    styleUrls: ['./product-search.component.css'],
+    standalone: false
 })
 export class ProductSearchComponent implements AfterViewInit, OnDestroy {
 	@ViewChild('someInput') someInput: ElementRef = <ElementRef>{};
