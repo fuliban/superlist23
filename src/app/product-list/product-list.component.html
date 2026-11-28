@@ -30,13 +30,13 @@
       </nav>
       @if (presenter.getIsListViewMode()) {
         <app-product-search></app-product-search>
-        @for (section of presenter.sections; track section) {
+        @for (section of presenter.sections; track section.name) {
           <div>
             <app-section-list [sectionModel]=section [expandedSection]=expandedSection (expandSectionEvent)="onSectionExpanded($event)"></app-section-list>
           </div>
         }
       } @else {
-        @for (section of presenter.sections; track section) {
+        @for (section of presenter.sections; track section.name) {
           <div>
             <app-section-box  [sectionModel]=section></app-section-box>
           </div>

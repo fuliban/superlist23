@@ -8,7 +8,7 @@
 <!-- PRODUCTS IN LIST -->
 @if (presenter.itemsInList) {
   <div>
-    @for (item of sectionItems(presenter.itemsInList); track item) {
+    @for (item of sectionItems(presenter.itemsInList); track item.product.uid) {
       <div>
         @if (item.product.sectionName.toUpperCase() == sectionModel.name.toUpperCase()) {
           <div>
@@ -55,7 +55,7 @@
   <div>
     @if (presenter.itemsNotInList) {
       <div>
-        @for (item of favItems(sectionItems(presenter.itemsNotInList)); track item) {
+        @for (item of favItems(sectionItems(presenter.itemsNotInList)); track item.product.uid) {
           <div>
             <app-product-out [item]=item [expandedItem]=expandedItem (expandItemEvent)="onItemExpanded($event)"></app-product-out>
           </div>
@@ -85,7 +85,7 @@
 <!-- ALL -->
 @if (presenter.itemsNotInList) {
   <div>
-    @for (item of noFavItems(sectionItems(presenter.itemsNotInList)); track item) {
+    @for (item of noFavItems(sectionItems(presenter.itemsNotInList)); track item.product.uid) {
       <div>
         @if (isExpandedAll) {
           <div>

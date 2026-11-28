@@ -8,7 +8,7 @@
 
 <div class="sectionBox">
 
-  @for (item of sectionFilter(presenter.itemsInList); track item) {
+  @for (item of sectionFilter(presenter.itemsInList); track item.product.uid) {
     <app-product-box [item]=item></app-product-box>
   }
 
