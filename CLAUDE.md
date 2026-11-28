@@ -4,48 +4,82 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Superlist23 is a shopping-list web app built with Angular 15 (NgModule-based, not standalone components), Firebase 9 modular SDK (Firestore + Google Auth) and Materialize CSS. Code comments and TODOs are often in Spanish.
+Superlist23 is a shopping-list web app: Angular 21 with NgModules (a single `AppModule`; every component/pipe has `standalone: false`), Firebase 9 modular SDK (Firestore + Google Auth) and Materialize CSS. Templates use the `@if`/`@for` control flow. The app still runs on zone.js: `src/main.ts` passes `provideZoneChangeDetection()` explicitly, since Angular 21 defaults to zoneless. Code comments and TODOs are often in Spanish.
+
+Requires **Node 24** (Angular 22 will need >=24.15). `package-lock.json` is written by npm 11; npm 10 (Node 22) rejects it in `npm ci`.
 
 ## Commands
 
-- `npm start` (`ng serve`): dev server on http://localhost:4200
-- `npm run build` (`ng build`): production build to `dist/superlist23`
-- `npm test` (`ng test`): Karma + Jasmine unit tests (Chrome)
-- Single spec: `ng test --include src/path/to/file.spec.ts` (or temporarily use `fdescribe`/`fit`)
-- No linter is configured.
+- `npm start` (`ng serve`): Vite-based dev server on http://localhost:4200
+- `npm run build` (`ng build`): production build with the esbuild `application` builder, output in `dist/superlist23/browser`
+- `npm test` (`ng test`): Karma + Jasmine. Headless/CI: `ng test --watch=false --browsers=ChromeHeadless`
+- Single spec: `ng test --include src/path/to/file.spec.ts`
+- No linter is configured. The production build warns that the 500 kB initial budget is exceeded (~710 kB); that warning is known.
 
-Deployment: GitHub Actions (`.github/workflows/`) run `npm ci && npm run build` and deploy to Firebase Hosting project `superlist02` on push to `main` (live) and on PRs (preview channel). The `.firebase/` directory holds Firebase CLI cache/build output and is not source.
+## Deployment
+
+- Firebase Hosting, project `superlist02`, static hosting: `firebase.json` serves `dist/superlist23/browser` and rewrites every route to `/index.html`.
+- **A push to `main` deploys to production** (`.github/workflows/firebase-hosting-merge.yml`: Node 24, `npm ci && npm run build`, then `action-hosting-deploy`). A pull request gets a preview-channel URL.
+- Manual deploy: the Firebase CLI is not installed globally, so use `npx firebase-tools` (from PowerShell on this machine; Git Bash shows no output). To test before publishing: `hosting:channel:deploy preview --expires 7d`, then `hosting:clone superlist02:preview superlist02:live`.
+- Both `environment.ts` and `environment.development.ts` point at the **production** Firebase project, so a local `ng serve` reads and writes real data.
 
 ## Architecture
 
 The code is midway through a migration from a classic Angular service layer to a clean/hexagonal architecture. Both styles coexist.
 
-### New layered architecture (preferred for new work)
+### Layered architecture (use it for all new work)
 
 - `src/domain/`: framework-agnostic core
   - `models/`: plain domain models (`ItemModel`, `ListModel`, `ProductModel`, `SectionModel`, `UserModel`, ...)
   - `repositories/`: abstract classes (`ListRepository`, `ProductRepository`, `UserRepository`, `HistoricRepository`) used as Angular DI tokens
   - `usecases/`: classes implementing `UseCase<Params, Result>` (`domain/base/use-case.ts`), whose `execute()` returns an RxJS `Observable`
-  - `entities/`: root-provided state holders (`ActiveUser`, `ActiveList`, `ActiveSections`, `ItemsInActiveList`, `ItemsNotInActiveList`, `ItemsRecentlyPurchased`), each exposing a `Subject` that broadcasts changes
-- `src/data/`: Firestore implementations of the domain repositories (`repositories/<name>/firebase-*-repo.ts`) with `entities/` (Firestore shapes) and `mapper/` (entity to model, via `src/base/utils/mapper.ts`). Repos use `onSnapshot` for realtime streams.
-- `src/data/data.module.service.ts` (`DataModuleService`): a factory hub. Use cases are not DI-provided; components inject `DataModuleService` plus the repositories they need and build the use case on demand, e.g. `this.dataService.increaseQuantityFactory(this.listRepo).execute({item}).subscribe(...)`.
+  - `entities/`: root-provided state holders (`ActiveUser`, `ActiveList`, `ActiveSections`, `ItemsInActiveList`, `ItemsNotInActiveList`, `ItemsRecentlyPurchased`), each with a getter plus a `Subject` that broadcasts changes. A `Subject` does not replay its last value, so components read the getter first and then subscribe (see `AdminSectionsComponent` and `ProductSearchComponent`).
+- `src/data/`: Firestore implementations of the domain repositories (`repositories/<name>/firebase-*-repo.ts`) with `entities/` and `mapper/`.
+- `src/data/data.module.service.ts` (`DataModuleService`): a factory hub. Use cases are not DI-provided: components inject `DataModuleService` plus the repositories and entities they need, and build the use case on demand, e.g. `this.dataService.increaseQuantityFactory(this.listRepo).execute({item}).subscribe(...)`.
+- `src/context/products/`: a bounded context for products (domain / application / infrastructure). It has its own `ProductRepository` (get, get by code, create, update) and an injectable `UsecaseFactory` (`createProductFactory`, `updateProductFactory`, `generateProductCodeFactory`...). It is registered in `app.module.ts` as `product_ProductRepository`, separate from `src/domain`'s `ProductRepository` (`list_ProductRepository`), so check which one you import.
 - `src/infrastructure/`:
-  - `auth-infr.service.ts` + `base/login-provider.ts` / `google-auth-infr.service.ts`: on Google sign-in, runs the `UserLogin` use case, which loads the user, list, sections and items into the domain entities
-  - `presenter/presenter.ts` turns the entity Subjects into Observables. `presenter/angular-presenter.ts` (`AngularPresenter`) subscribes to them and exposes plain fields (`itemsInList`, `sections`, ...) plus UI mode flags (list vs buy mode, settings mode) and the active `translator`. Components inject `AngularPresenter` as `public presenter` and bind to it in templates.
-  - `translator/`: abstract-factory i18n (`SpanishFactory` / `EnglishFactory`); Spanish is the default.
-- `src/context/products/`: a newer bounded-context slice (domain / application / infrastructure) for products with its own `ProductRepository`. It is registered in `app.module.ts` under the alias `product_ProductRepository`, separate from `src/domain`'s `ProductRepository` (alias `list_ProductRepository`), so watch which one you import.
+  - `auth-infr.service.ts`: on Google sign-in (`LoginProvider` / `google-auth-infr.service.ts`) it runs `UserLogin`, which loads the user and then `ChangeListUsecase` (sections and items) into the entities. `AuthInfrService.signOut()` must be used to log out (see below).
+  - `presenter/presenter.ts` turns the entity Subjects into Observables. `presenter/angular-presenter.ts` (`AngularPresenter`) mirrors them into plain fields (`itemsInList`, `sections`, `user`...) plus UI mode flags (list/buy, settings) and the active `translator`. Components inject it as `public presenter` and bind to it in templates.
+  - `translator/`: abstract-factory i18n (`SpanishFactory` / `EnglishFactory`). Spanish is the default. Call the getters in templates (`presenter.translator.getSAVE()`); without parentheses the template prints the function's source.
 
-Data flow: Firestore → repository (`onSnapshot`) → use case → domain entity `Subject.next()` → `Presenter` → `AngularPresenter` fields → component templates.
+Data flow: Firestore `onSnapshot` → repository → use case → entity `Subject.next()` → `Presenter` → `AngularPresenter` fields → templates.
+
+### Firestore listeners and the session
+
+Repositories return the `onSnapshot` unsubscribe function as the Observable teardown. `ChangeListUsecase` and `UserLogin` group their inner subscriptions and close them on unsubscribe. `AuthInfrService` keeps the `UserLogin` subscription. `signOut()` unsubscribes it, clears the entities (`UserLogoutUsecase`) and only then signs out of Firebase. Signing out with listeners still open makes them fail with `permission-denied`. Follow the same pattern for any new `onSnapshot`.
+
+### Data model (Firestore)
+
+Data is stored per user: `users/{uid}/products`, `users/{uid}/sections`, `users/{uid}/historical`. A product's `status` field drives the lists:
+- `'P'`: in the shopping list.
+- `'C'`: purchased. `lastBuy` is set, and "recently purchased" shows the last `RECENTLY_PURCHASED_MINUTES` (30).
+- `''`: not in the list.
+
+Firestore's `status != 'P'` query skips documents that have no `status` field, so new products are created with `status: ''`, `quantity: 0` and `lastBuy: null`. Purchasing also writes a `historical` record. Sections are matched by `name`, and `getSections` returns them sorted by `order`. Product codes are generated from the description (`LECENT01`, `LECENT02`...) by `GenerateProductCodeUsecase`.
 
 ### Legacy layer (being phased out)
 
-- `src/app/services/` (`ProductService`, `HistoricalService`, `AuthService`, `TranslateService`) and `src/app/aplication/*.service.ts` call Firestore directly and use the old `src/app/models/*`. Much of this code is commented out with `//todo` markers.
-- `AuthGuard` (`src/app/services/auth.guard.ts`) protects all routes except `''`.
+`src/app/services/` (`ProductService`, `AuthService`, `HistoricalService`, `TranslateService`), `src/app/aplication/*.service.ts` and `src/app/models/*`. Most of their methods are commented out with `//todo` and return empty values, so any screen still calling them silently shows nothing. Still on the legacy layer:
+- `LoginComponent`, which opens the Google popup through `AuthService.googleSignin()`. This works because `GoogleAuthInfrService` picks up the auth state change.
+- `AuthGuard`, which checks `AuthService.userModel`. That is always `{}`, so in practice the guard allows everything.
+- `SectionDetailComponent` (create or rename a section), the unchecking of a product in `PurchasedListComponent`, and `SettingsComponent` (injects `AuthService`).
 
 ### Wiring and conventions
 
-- All DI bindings for repositories → Firebase implementations live in `src/app/app.module.ts` `providers`. Add new repository bindings there.
-- Each Firebase repo/service calls `initializeApp(environment.firebaseConfig)` itself. Config is in `src/environments/environment*.ts`.
-- Firestore layout is per user: `users/{uid}/products`, `users/{uid}/sections`, `users/{uid}/historical`. "Purchasing" an item removes it from the list and writes a historical record.
-- Materialize CSS/JS, Material Icons and fonts are loaded from CDNs in `src/index.html` (not via angular.json). Components access Materialize through `declare var M: any` (e.g. `M.toast(...)`).
-- Most `*.spec.ts` files are default CLI-generated stubs.
+- Bindings from repository to Firebase implementation live in `src/app/app.module.ts` `providers`. Factory providers there must list every constructor dependency in `deps`.
+- Each Firebase repository/service calls `initializeApp(environment.firebaseConfig)` itself.
+- Materialize CSS/JS, jQuery, Material Icons and fonts are loaded from CDNs in `src/index.html`. Components reach Materialize through `declare var M: any` (`M.toast(...)`, `M.Autocomplete`, `M.Dropdown`).
+
+## Tests
+
+Most specs only check that a component or service can be created. `src/testing/test-providers.ts` provides:
+- `TEST_PROVIDERS`: fake repositories that never touch Firebase, plus the router.
+- `TEST_ITEM`: a sample `ItemModel` for components with an `item` input.
+- `installMaterializeStub()`: a stub for the global `M`.
+
+A spec that `new`s an interface or an abstract class does not compile; delete such stubs rather than keeping them. `generate-product-code.usecase.spec.ts` is the reference for real use-case tests: an in-memory repository and a real `ActiveUser`.
+
+## Local environment gotchas
+
+- The repo lives inside Dropbox. While Dropbox syncs it can lock `dist/` (`EPERM` on build) or `.git/index`, and it breaks the Vite dev cache: if the browser gets `504 (Outdated Optimize Dep)`, stop `ng serve`, delete `.angular/cache` and restart.
+- When an `ng update` is run, check afterwards that `node_modules/@angular/core` really has the new version: an interrupted install has exited 0 before.
