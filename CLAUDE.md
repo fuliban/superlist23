@@ -59,10 +59,10 @@ Firestore's `status != 'P'` query skips documents that have no `status` field, s
 
 ### Legacy layer (being phased out)
 
-`src/app/services/` (`ProductService`, `AuthService`, `HistoricalService`, `TranslateService`), `src/app/aplication/*.service.ts` and `src/app/models/*`. Most of their methods are commented out with `//todo` and return empty values, so any screen still calling them silently shows nothing. Still on the legacy layer:
+`src/app/services/` (`ProductService`, `AuthService`, `HistoricalService`, `TranslateService`) and `src/app/models/*`. Most of their methods are commented out with `//todo` and return empty values, so any screen still calling them silently shows nothing. Still on the legacy layer:
 - `LoginComponent`, which opens the Google popup through `AuthService.googleSignin()`. This works because `GoogleAuthInfrService` picks up the auth state change.
 - `AuthGuard`, which checks `AuthService.userModel`. That is always `{}`, so in practice the guard allows everything.
-- The unchecking of a product in `PurchasedListComponent`, and `SettingsComponent` (injects `AuthService`).
+- `SettingsComponent` (injects `AuthService`).
 
 ### Wiring and conventions
 

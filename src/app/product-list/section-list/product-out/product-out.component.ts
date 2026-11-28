@@ -3,7 +3,6 @@ import { Component, Input, Output,EventEmitter } from '@angular/core';
 import { TranslateService } from 'src/app/services/translate.service';
 
 import { ProductService } from 'src/app/services/product.service';
-import { AddProductToBuyListService } from 'src/app/aplication/add-product-to-buy-list.service';
 
 import { ItemModel } from 'src/domain/models/item-model';
 import { AppService } from 'src/domain/app.service';

@@ -9,7 +9,7 @@
     <div  class="row">
       <div class="col s1 l1">
         <label>
-          <input type="checkbox" class="fgColor1" [ngModel]="isPurchased(item)" (change)="onBuy(item,$event)" />
+          <input type="checkbox" class="fgColor1" [checked]="true" (change)="onUncheck(item,$event)" />
           <span> </span>
         </label>
       </div>
