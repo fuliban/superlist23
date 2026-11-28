@@ -6,7 +6,6 @@ import { UserModel } from 'src/domain/models/user-model';
 
 
 import { AuthInfrService } from 'src/infrastructure/auth-infr.service';
-import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 
 @Component({
@@ -24,8 +23,7 @@ export class AppComponent {
 		
 		private router:Router,		    
     public appService:AppService,
-    public authInfrService:AuthInfrService,
-    private presenter:AngularPresenter
+    public authInfrService:AuthInfrService
     ) { 		
       this.authInfrService.authInfrActiveUser.subscribe(user=>
         this.activeUser=user
@@ -33,8 +31,9 @@ export class AppComponent {
 		    
 	}
 
-  onViewSettings() {    
-    if (this.presenter.getIsSettingsMode()) this.router.navigate(['/']); else this.router.navigate(['/settings']);
-    this.presenter.alternateSettingsMode();    
-	}
+  // The menu icon toggles between Settings and home. Decided from the URL, so it stays right
+  // after leaving Settings with its Home button or the browser's back button.
+  onViewSettings() {
+    this.router.navigate([this.router.url.startsWith('/settings') ? '/' : '/settings']);
+  }
 }

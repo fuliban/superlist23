@@ -17,8 +17,8 @@ export class TranslateService {
   public setSpanish() {this.language="ES"}
   public setEnglish() {this.language="EN"}
 
-  public isSpanish() {return this.language="ES"}
-  public isEnglish() {return this.language="EN"}
+  public isSpanish() {return this.language==="ES"}
+  public isEnglish() {return this.language==="EN"}
 
 
 }
