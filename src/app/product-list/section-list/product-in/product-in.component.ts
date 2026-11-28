@@ -113,7 +113,7 @@ export class ProductInComponent {
   }
    
   expandProductIcon(): string {
-      if (this.expandedItem) return 'expand_less'; else return 'expand_more';
+      return this.bExpanded ? 'expand_less' : 'expand_more';
   }
 
   favIcon(): string {

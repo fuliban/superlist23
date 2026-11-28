@@ -35,6 +35,12 @@ export class AngularPresenter {
 
         this.isListViewMode=true;
         this.translator=AngularPresenter.translatorFor(AngularPresenter.loadLanguage())
+        this.updateDocumentLanguage()
+    }
+
+    // Keeps <html lang> in step with the language shown (screen readers, browser translation).
+    private updateDocumentLanguage() {
+        document.documentElement.lang=this.translator.getLanguageCode().toLowerCase()
     }
 
     // The chosen language is remembered per browser.
@@ -67,5 +73,6 @@ export class AngularPresenter {
     public alternateLanguage() {
         this.translator=AngularPresenter.translatorFor(this.translator.getLanguageCode()=="ES" ? "EN" : "ES");
         AngularPresenter.saveLanguage(this.translator.getLanguageCode());
+        this.updateDocumentLanguage()
     }
 }

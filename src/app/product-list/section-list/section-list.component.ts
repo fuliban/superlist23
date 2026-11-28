@@ -9,6 +9,8 @@ import { ItemModel } from 'src/domain/models/item-model';
 
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
+declare var M: any;
+
 @Component({
     selector: 'app-section-list',
     templateUrl: './section-list.component.html',
@@ -79,7 +81,7 @@ export class SectionListComponent {
 			}
 		} 
 		else{
-			alert(this.presenter.translator.getNOMOREPROD());
+			M.toast({html: this.presenter.translator.getNOMOREPROD()});
 		}
 
 		this.expandedItem=<ItemModel>{};

@@ -43,6 +43,14 @@ describe('AngularPresenter', () => {
         expect(reloadedPresenter().getLanguage()).toBe('ES');
     });
 
+    it('keeps the <html lang> attribute in step with the language', () => {
+        expect(document.documentElement.lang).toBe('es');
+        presenter.alternateLanguage();
+        expect(document.documentElement.lang).toBe('en');
+        presenter.alternateLanguage();
+        expect(document.documentElement.lang).toBe('es');
+    });
+
     it('ignores an unknown saved value', () => {
         localStorage.setItem(AngularPresenter.LANGUAGE_KEY, 'XX');
         expect(reloadedPresenter().getLanguage()).toBe('ES');
