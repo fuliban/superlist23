@@ -34,7 +34,23 @@ export class AngularPresenter {
         presenter.itemsRecentlyPurchased.subscribe(items=>this.itemsRecentlyPurchased=items)
 
         this.isListViewMode=true;
-        this.translator=new SpanishFactory()
+        this.translator=AngularPresenter.translatorFor(AngularPresenter.loadLanguage())
+    }
+
+    // The chosen language is remembered per browser.
+    static readonly LANGUAGE_KEY='superlist.language';
+
+    private static translatorFor(code:string|null): TranslatorFactory {
+        return code=="EN" ? new EnglishFactory() : new SpanishFactory();
+    }
+
+    // Storage can be unavailable (private mode, blocked site data): fall back to Spanish.
+    private static loadLanguage(): string|null {
+        try { return localStorage.getItem(AngularPresenter.LANGUAGE_KEY); } catch { return null; }
+    }
+
+    private static saveLanguage(code:string) {
+        try { localStorage.setItem(AngularPresenter.LANGUAGE_KEY, code); } catch { }
     }
 
     public setListMode() {
@@ -49,6 +65,7 @@ export class AngularPresenter {
     public getLanguage() {return this.translator.getLanguageCode()}
 
     public alternateLanguage() {
-        this.translator=this.translator.getLanguageCode()=="ES" ? new EnglishFactory() : new SpanishFactory();
+        this.translator=AngularPresenter.translatorFor(this.translator.getLanguageCode()=="ES" ? "EN" : "ES");
+        AngularPresenter.saveLanguage(this.translator.getLanguageCode());
     }
 }

@@ -1,14 +1,23 @@
 import { TestBed } from '@angular/core/testing';
 import { AngularPresenter } from './angular-presenter';
+import { Presenter } from './presenter';
 
 describe('AngularPresenter', () => {
   let presenter: AngularPresenter;
 
+  // A new presenter, as after reloading the page.
+  const reloadedPresenter = () => new AngularPresenter(TestBed.inject(Presenter));
+
   beforeEach(() => {
+    localStorage.removeItem(AngularPresenter.LANGUAGE_KEY);
     presenter = TestBed.inject(AngularPresenter);
   });
 
-  it('starts in Spanish and list mode', () => {
+  afterEach(() => {
+    localStorage.removeItem(AngularPresenter.LANGUAGE_KEY);
+  });
+
+  it('starts in Spanish and list mode when no language was saved', () => {
     expect(presenter.getLanguage()).toBe('ES');
     expect(presenter.translator.getSAVE()).not.toBe('');
     expect(presenter.getIsListViewMode()).toBeTrue();
@@ -24,6 +33,19 @@ describe('AngularPresenter', () => {
     presenter.alternateLanguage();
     expect(presenter.getLanguage()).toBe('ES');
     expect(presenter.translator.getSAVE()).toBe(spanishSave);
+  });
+
+  it('remembers the chosen language after a reload', () => {
+    presenter.alternateLanguage();
+    expect(reloadedPresenter().getLanguage()).toBe('EN');
+
+    presenter.alternateLanguage();
+    expect(reloadedPresenter().getLanguage()).toBe('ES');
+  });
+
+  it('ignores an unknown saved value', () => {
+    localStorage.setItem(AngularPresenter.LANGUAGE_KEY, 'XX');
+    expect(reloadedPresenter().getLanguage()).toBe('ES');
   });
 
   it('switches between list and buy mode', () => {
