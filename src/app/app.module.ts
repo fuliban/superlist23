@@ -36,7 +36,6 @@ import { FirebaseProductRepo } from 'src/data/repositories/product/firebase-prod
 import {  ProductRepository as product_ProductRepository } from 'src/context/products/domain/repositories/product.repository'
 import { FirebaseProductRepository as product_FirebaseProductRepo } from 'src/context/products/infrastructure/repositories/firebase-product.repository'
 
-import { UserLogin } from 'src/domain/usecases/user-login';
 import { FirebaseListRepo } from 'src/data/repositories/list/firebase-list-repo';
 import { AuthInfrService } from 'src/infrastructure/auth-infr.service';
 import { GoogleAuthInfrService } from 'src/infrastructure/google-auth-infr.service';
@@ -51,24 +50,6 @@ import { ActiveList } from 'src/domain/entities/active-list';
 import { ItemsInActiveList } from 'src/domain/entities/items-in-active-list';
 import { ItemsNotInActiveList } from 'src/domain/entities/items-not-in-active-list';
 import { ItemsRecentlyPurchased } from 'src/domain/entities/items-recently-purchased';
-
-//todo quizá sobra
-//todo hay dos userloginfactory, el otro en datamodule
-const userLoginUseCaseFactory = (appService:AppService, 
-                                  userRepo: UserRepository,
-                                  listRepo:ListRepository, 
-                                  activeUser:ActiveUser,
-                                  activeList:ActiveList,
-                                  activeSections:ActiveSections,
-                                  itemsInActiveList:ItemsInActiveList,
-                                  itemsNotInActiveList:ItemsNotInActiveList,
-                                  itemsRecenltyPurchased:ItemsRecentlyPurchased) => new UserLogin(appService, userRepo,listRepo,activeUser,activeList,activeSections,itemsInActiveList,itemsNotInActiveList,itemsRecenltyPurchased);
-
-export const userLoginUseCaseProvider = {
-    provide: UserLogin,
-    useFactory: userLoginUseCaseFactory,
-    deps: [UserRepository],
-};
 
 //todo quizá sobra
 const AuthInfrFactory = (loginProvider:LoginProvider,
@@ -132,7 +113,6 @@ export const appServiceProvider= {
     { provide: list_ProductRepository, useClass: FirebaseProductRepo},
     { provide: product_ProductRepository, useClass: product_FirebaseProductRepo},
     { provide: HistoricRepository, useClass: FirebaseHistoricRepo},    
-    userLoginUseCaseProvider,    
     authInfrProvider,    
     { provide: LoginProvider, useClass: GoogleAuthInfrService },
     
