@@ -55,14 +55,14 @@ Data is stored per user: `users/{uid}/products`, `users/{uid}/sections`, `users/
 - `'C'`: purchased. `lastBuy` is set, and "recently purchased" shows the last `RECENTLY_PURCHASED_MINUTES` (30).
 - `''`: not in the list.
 
-Firestore's `status != 'P'` query skips documents that have no `status` field, so new products are created with `status: ''`, `quantity: 0` and `lastBuy: null`. Purchasing also writes a `historical` record. Sections are matched by `name`, and `getSections` returns them sorted by `order`. Product codes are generated from the description (`LECENT01`, `LECENT02`...) by `GenerateProductCodeUsecase`.
+Firestore's `status != 'P'` query skips documents that have no `status` field, so new products are created with `status: ''`, `quantity: 0` and `lastBuy: null`. Purchasing also writes a `historical` record. Sections are matched by `name`, and `getSections` returns them sorted by `order`. Products store their section by name, so renaming a section must also update its products' `section` field: `ListRepository.renameSection` does both in one `writeBatch`. Section names go through `normalizeSectionName` (`src/domain/models/section-name.ts`). Product codes are generated from the description (`LECENT01`, `LECENT02`...) by `GenerateProductCodeUsecase`.
 
 ### Legacy layer (being phased out)
 
 `src/app/services/` (`ProductService`, `AuthService`, `HistoricalService`, `TranslateService`), `src/app/aplication/*.service.ts` and `src/app/models/*`. Most of their methods are commented out with `//todo` and return empty values, so any screen still calling them silently shows nothing. Still on the legacy layer:
 - `LoginComponent`, which opens the Google popup through `AuthService.googleSignin()`. This works because `GoogleAuthInfrService` picks up the auth state change.
 - `AuthGuard`, which checks `AuthService.userModel`. That is always `{}`, so in practice the guard allows everything.
-- `SectionDetailComponent` (create or rename a section), the unchecking of a product in `PurchasedListComponent`, and `SettingsComponent` (injects `AuthService`).
+- The unchecking of a product in `PurchasedListComponent`, and `SettingsComponent` (injects `AuthService`).
 
 ### Wiring and conventions
 

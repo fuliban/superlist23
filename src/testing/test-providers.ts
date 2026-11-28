@@ -20,6 +20,8 @@ class FakeUserRepository extends UserRepository {
 class FakeListRepository extends ListRepository {
   getSections(): Observable<never> { return EMPTY; }
   saveSectionsOrder(): Observable<never> { return EMPTY; }
+  createSection(): Observable<never> { return EMPTY; }
+  renameSection(): Observable<never> { return EMPTY; }
   getItemsInList(): Observable<never> { return EMPTY; }
   getItemsNotInList(): Observable<never> { return EMPTY; }
   getItemsRecentlyPurchased(): Observable<never> { return EMPTY; }

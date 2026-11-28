@@ -9,6 +9,11 @@ export abstract class ListRepository {
     // Persists the `order` of each section.
     abstract saveSectionsOrder(params:{useruid: string, sections: SectionModel[]}): Observable<boolean>
 
+    abstract createSection(params:{useruid: string, section: SectionModel}): Observable<boolean>
+
+    // Renames the section and moves its products to the new name, in one atomic write.
+    abstract renameSection(params:{useruid: string, oldName: string, newName: string}): Observable<boolean>
+
     abstract getItemsInList(params:{useruid:string, listname:string}):Observable<ItemModel[]>
 
     abstract getItemsNotInList(params:{useruid:string, listname:string}):Observable<ItemModel[]>

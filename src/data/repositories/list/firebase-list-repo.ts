@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { FirebaseApp, initializeApp } from "firebase/app";
-import { collection, doc, DocumentData, DocumentReference, Firestore, getDoc, getDocs, getFirestore, onSnapshot, query, updateDoc, where, writeBatch } from "firebase/firestore";
+import { addDoc, collection, doc, DocumentData, DocumentReference, Firestore, getDoc, getDocs, getFirestore, onSnapshot, query, updateDoc, where, writeBatch } from "firebase/firestore";
 import { map, Observable, of, timestamp } from "rxjs";
 import { Mapper } from "src/base/utils/mapper";
 import { SectionModel } from "src/domain/models/section-model";
@@ -183,7 +183,32 @@ export class FirebaseListRepo implements ListRepository {
               .catch(()=>observer.next(false));
         })
     }
-    
+
+    createSection(params: { useruid: string; section: SectionModel; }): Observable<boolean> {
+        return new Observable(observer=>{
+            addDoc(collection(this.db, `users/${params.useruid}/sections`), {name:params.section.name, order:params.section.order})
+                .then(()=>observer.next(true))
+                .catch(()=>observer.next(false));
+        })
+    }
+
+    renameSection(params: { useruid: string; oldName: string; newName: string; }): Observable<boolean> {
+        return new Observable(observer=>{
+            const sections=query(collection(this.db, `users/${params.useruid}/sections`), where("name", "==", params.oldName));
+            const products=query(collection(this.db, `users/${params.useruid}/products`), where("section", "==", params.oldName));
+
+            Promise.all([getDocs(sections), getDocs(products)]).then(([sectionDocs, productDocs])=>{
+                if (sectionDocs.empty) throw new Error(`Section ${params.oldName} not found`);
+
+                const batch=writeBatch(this.db);
+                sectionDocs.docs.forEach(doc=>batch.update(doc.ref, {name:params.newName}));
+                productDocs.docs.forEach(doc=>batch.update(doc.ref, {section:params.newName}));
+                return batch.commit();
+            }).then(()=>observer.next(true))
+              .catch(()=>observer.next(false));
+        })
+    }
+
     fromFireBaseToSection=(data:DocumentData, useruid:string): SectionModel => {
         return <SectionModel> {name:data['name'],order:data['order'],useruid:useruid} ;
     }
