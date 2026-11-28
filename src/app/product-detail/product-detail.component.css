@@ -57,3 +57,35 @@
 input {
 	font-family: 'Kufam';
 }
+
+/* Section menu of the "+" button (formerly a Materialize dropdown). */
+.sectionPicker {
+	position: relative;
+}
+
+.sectionMenu {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: 9999;
+	min-width: 160px;
+	max-height: 60vh;
+	overflow-y: auto;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	background-color: #fff;
+	box-shadow: 0 2px 2px 0 rgba(0,0,0,.14), 0 3px 1px -2px rgba(0,0,0,.12), 0 1px 5px 0 rgba(0,0,0,.2);
+}
+
+.sectionMenu li {
+	min-height: 50px;
+	padding: 14px 16px;
+	cursor: pointer;
+	color: var(--color1);
+	font-size: 14px;
+}
+
+.sectionMenu li:hover {
+	background-color: #eee;
+}

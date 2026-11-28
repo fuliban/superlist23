@@ -1,9 +1,9 @@
+import { ToastService } from 'src/app/toast/toast.service';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { AuthInfrService } from 'src/infrastructure/auth-infr.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
-declare var M: any;
 
 @Component({
     selector: 'app-login',
@@ -13,7 +13,7 @@ declare var M: any;
     standalone: false
 })
 export class LoginComponent {
-  constructor(
+  constructor(private toast:ToastService, 
     private authInfrService:AuthInfrService,
     public presenter:AngularPresenter
   ) { }
@@ -22,7 +22,7 @@ export class LoginComponent {
     try {
       await this.authInfrService.signIn();
     } catch {
-      M.toast({html: `${this.presenter.translator.getERROR()}`});
+      this.toast.show(this.presenter.translator.getERROR());
     }
   }
 }

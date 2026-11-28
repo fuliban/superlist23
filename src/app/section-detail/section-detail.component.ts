@@ -1,3 +1,4 @@
+import { ToastService } from 'src/app/toast/toast.service';
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
@@ -11,7 +12,6 @@ import { SectionSaveResult } from 'src/domain/usecases/create-section.usecase';
 import { DataModuleService } from 'src/data/data.module.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
-declare var M:any;
 
 // /createSection creates a section; /section/:sectionName renames one.
 @Component({
@@ -27,7 +27,7 @@ export class SectionDetailComponent implements OnInit {
   bEditMode: boolean=false;
   private originalName: string='';
 
-  constructor(private route: ActivatedRoute,
+  constructor(private toast:ToastService, private route: ActivatedRoute,
     private location: Location,
     public presenter:AngularPresenter,
     private activeUser:ActiveUser,
@@ -58,13 +58,13 @@ export class SectionDetailComponent implements OnInit {
     const translator=this.presenter.translator;
     switch (result) {
       case 'empty':
-        M.toast({html: translator.getSECNONAME()});
+        this.toast.show(translator.getSECNONAME());
         break;
       case 'exists':
-        M.toast({html: translator.getSECEXISTS()});
+        this.toast.show(translator.getSECEXISTS());
         break;
       case 'error':
-        M.toast({html: translator.getERROR()});
+        this.toast.show(translator.getERROR());
         break;
       case 'unchanged':
         this.location.back();
@@ -72,9 +72,9 @@ export class SectionDetailComponent implements OnInit {
       case 'saved':
         if (this.bEditMode) {
           this.originalName=normalizeSectionName(this.section.name).trim();
-          M.toast({html: translator.getUPDSEC()});
+          this.toast.show(translator.getUPDSEC());
         } else {
-          M.toast({html: translator.getADDSEC()});
+          this.toast.show(translator.getADDSEC());
           this.location.back();
         }
         break;

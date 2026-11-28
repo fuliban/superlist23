@@ -1,3 +1,4 @@
+import { ToastService } from 'src/app/toast/toast.service';
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 
@@ -15,7 +16,6 @@ import { ActiveList } from 'src/domain/entities/active-list';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 
-declare var M: any;
 
 @Component({
     selector: 'app-product-out',
@@ -28,7 +28,7 @@ export class ProductOutComponent {
   @Input() item:ItemModel=<ItemModel> {};
   
 
-  constructor(    
+  constructor(private toast:ToastService,     
     public presenter:AngularPresenter,    
     public dataModule: DataModuleService,
     private listRepository:ListRepository,
@@ -61,10 +61,10 @@ export class ProductOutComponent {
     
     usecase.execute({productid:this.item.product.uid,listname:this.activeList.getList().name}).subscribe(value=>{
       if (value) {
-        M.toast({html: `${this.presenter.translator.getADDPROD()}`})        
+        this.toast.show(this.presenter.translator.getADDPROD())        
       }
       else {
-        M.toast({html: `${this.presenter.translator.getERROR()}`})  
+        this.toast.show(this.presenter.translator.getERROR())  
       }
       
     })

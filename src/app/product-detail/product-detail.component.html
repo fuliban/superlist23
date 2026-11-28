@@ -47,13 +47,15 @@
         </label>
       </div>
 
-      <div class="row col s2 l1 noPadding">
-        <a #sectionSelector class='dropdown-trigger btn btn-color2' data-target='dropdown2'>+</a>
-        <ul id='dropdown2' class='dropdown-content'>
-          @for (section of sections; track section) {
-            <li (click)="setSection(section)">{{section}}</li>
-          }
-        </ul>
+      <div #sectionPicker class="row col s2 l1 noPadding sectionPicker">
+        <a class='btn btn-color2' (click)="toggleSectionMenu()">+</a>
+        @if (sectionMenuOpen) {
+          <ul class='sectionMenu'>
+            @for (section of sections; track section) {
+              <li (click)="setSection(section)">{{section}}</li>
+            }
+          </ul>
+        }
       </div>
 
       <div class="col s2 l2 row noPadding">

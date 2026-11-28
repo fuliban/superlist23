@@ -1,17 +1,50 @@
-import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
-import { Subscription, take } from 'rxjs';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
+import { take } from 'rxjs';
 
 import { ItemModel } from 'src/domain/models/item-model';
 import { ActiveUser } from 'src/domain/entities/active-user';
 import { ActiveList } from 'src/domain/entities/active-list';
-import { ItemsNotInActiveList } from 'src/domain/entities/items-not-in-active-list';
 import { ListRepository } from 'src/domain/repositories/list.repository';
 import { DataModuleService } from 'src/data/data.module.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
+import { ToastService } from 'src/app/toast/toast.service';
 
-declare var M: any;
+// One suggestion, split around the matched text so the template can highlight it.
+export interface Suggestion {
+	item: ItemModel;
+	before: string;
+	match: string;
+	after: string;
+}
 
-// Autocomplete over the products that are not in the list yet; picking one adds it to the list.
+// Lowercase without accents, so "limon" finds "Limón".
+export function foldText(text:string): string {
+	return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
+// Products whose description contains the query, once it has at least minLength characters.
+export function findSuggestions(items:ItemModel[], query:string, minLength:number): Suggestion[] {
+	const folded=foldText(query.trim());
+	if (folded.length<minLength) return [];
+
+	const suggestions:Suggestion[]=[];
+	for (const item of items) {
+		const description=item.product?.description?.normalize('NFC');
+		if (!description) continue;
+		// On NFC text, removing accents keeps one character per letter, so positions match the original.
+		const position=foldText(description).indexOf(folded);
+		if (position<0) continue;
+		suggestions.push({
+			item,
+			before: description.slice(0, position),
+			match: description.slice(position, position+folded.length),
+			after: description.slice(position+folded.length),
+		});
+	}
+	return suggestions.sort((a,b)=>a.item.product.description.localeCompare(b.item.product.description));
+}
+
+// Search box over the products that are not in the list yet; picking one adds it to the list.
 @Component({
     selector: 'app-product-search',
     templateUrl: './product-search.component.html',
@@ -19,63 +52,78 @@ declare var M: any;
     changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
-export class ProductSearchComponent implements AfterViewInit, OnDestroy {
-	@ViewChild('someInput') someInput: ElementRef = <ElementRef>{};
+export class ProductSearchComponent {
+	static readonly MIN_LENGTH=3;
 
-	private autocomplete:any;
-	// Description shown in the autocomplete -> product id.
-	private productIdByDescription=new Map<string,string>();
-	private itemsSubscription?:Subscription;
+	query:string='';
+	// Suggestion selected with the arrow keys; -1 when none.
+	highlighted:number=-1;
+	private open:boolean=false;
 
 	constructor(
-		private presenter:AngularPresenter,
+		public presenter:AngularPresenter,
+		private toast:ToastService,
 		private activeUser:ActiveUser,
 		private activeList:ActiveList,
-		private itemsNotInActiveList:ItemsNotInActiveList,
 		private listRepo:ListRepository,
 		private dataService:DataModuleService
 	) {
 	}
 
-	ngAfterViewInit() {
-		this.autocomplete=M.Autocomplete.init(this.someInput.nativeElement, {
-			minLength: 3,
-			onAutocomplete: (description:string)=>this.addToList(description)
-		});
-
-		// Items are loaded at login and kept up to date by a Firestore listener.
-		this.loadSuggestions(this.itemsNotInActiveList.getItemsNotInActiveList());
-		this.itemsSubscription=this.itemsNotInActiveList.itemsSubject.subscribe(items=>this.loadSuggestions(items));
+	// presenter.itemsNotInList is kept up to date by a Firestore listener.
+	suggestions(): Suggestion[] {
+		if (!this.open) return [];
+		return findSuggestions(this.presenter.itemsNotInList, this.query, ProductSearchComponent.MIN_LENGTH);
 	}
 
-	ngOnDestroy() {
-		this.itemsSubscription?.unsubscribe();
-		this.autocomplete?.destroy?.();
+	onQueryChange(value:string) {
+		this.query=value;
+		this.open=true;
+		this.highlighted=-1;
 	}
 
-	private loadSuggestions(items:ItemModel[]) {
-		this.productIdByDescription=new Map(
-			items.filter(item=>item.product?.description)
-			     .map(item=>[item.product.description, item.product.uid])
-		);
-
-		// Materialize expects {"text": imageUrlOrNull}.
-		const data:{[description:string]:null}={};
-		this.productIdByDescription.forEach((_id,description)=>data[description]=null);
-		this.autocomplete?.updateData(data);
+	onKeydown(event:KeyboardEvent) {
+		const suggestions=this.suggestions();
+		switch (event.key) {
+			case 'ArrowDown':
+				if (suggestions.length) this.highlighted=(this.highlighted+1)%suggestions.length;
+				event.preventDefault();
+				break;
+			case 'ArrowUp':
+				if (suggestions.length) this.highlighted=(this.highlighted-1+suggestions.length)%suggestions.length;
+				event.preventDefault();
+				break;
+			case 'Enter':
+				if (this.highlighted>=0 && this.highlighted<suggestions.length) this.select(suggestions[this.highlighted]);
+				break;
+			case 'Escape':
+				this.close();
+				break;
+		}
 	}
 
-	private addToList(description:string) {
-		const productid=this.productIdByDescription.get(description);
-		if (!productid) return;
+	onBlur() {
+		this.close();
+	}
 
+	close() {
+		this.open=false;
+		this.highlighted=-1;
+	}
+
+	select(suggestion:Suggestion) {
+		this.close();
+		this.addToList(suggestion.item);
+	}
+
+	private addToList(item:ItemModel) {
 		const usecase=this.dataService.addProductToListFactory(this.listRepo,this.activeUser);
-		usecase.execute({productid, listname:this.activeList.getList().name}).pipe(take(1)).subscribe(added=>{
+		usecase.execute({productid:item.product.uid, listname:this.activeList.getList().name}).pipe(take(1)).subscribe(added=>{
 			if (added) {
-				M.toast({html: `${this.presenter.translator.getADDPROD()}`});
-				this.someInput.nativeElement.value='';
+				this.toast.show(this.presenter.translator.getADDPROD());
+				this.query='';
 			} else {
-				M.toast({html: `${this.presenter.translator.getERROR()}`});
+				this.toast.show(this.presenter.translator.getERROR());
 			}
 		});
 	}

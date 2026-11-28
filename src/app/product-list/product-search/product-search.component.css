@@ -1,0 +1,49 @@
+/* Search box with a suggestion list (formerly a Materialize autocomplete). */
+.searchBox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 1rem 0 0.5rem;
+}
+
+.searchIcon {
+  font-size: 2rem;
+  margin-right: 0.5rem;
+}
+
+.searchInput {
+  flex: 1;
+  margin: 0;
+}
+
+.suggestions {
+  position: absolute;
+  top: 100%;
+  left: 2.5rem;
+  right: 0;
+  z-index: 9999;
+  max-height: 50vh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background-color: #fff;
+  box-shadow: 0 2px 2px 0 rgba(0,0,0,.14), 0 3px 1px -2px rgba(0,0,0,.12), 0 1px 5px 0 rgba(0,0,0,.2);
+}
+
+.suggestions li {
+  padding: 14px 16px;
+  cursor: pointer;
+  color: rgba(0,0,0,.87);
+  font-size: 16px;
+}
+
+.suggestions li:hover,
+.suggestions li.highlighted {
+  background-color: #eee;
+}
+
+.match {
+  color: var(--color2);
+  font-weight: bold;
+}

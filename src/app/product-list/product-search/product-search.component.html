@@ -1,12 +1,23 @@
 <div class="row">
   <div class="col l4"></div>
   <div class="col s12 l4">
-    <div class="row">
-      <div class="input-field col s12">
-        <i class="material-icons fgColor1 prefix">search</i>
-        <input #someInput type="text" id="autocompleteInput" class="autocomplete">
-        <label id="lblAutocomplete" for="autocompleteInput">Buscar un producto</label>
-      </div>
+    <div class="searchBox">
+      <i class="material-icons fgColor1 searchIcon">search</i>
+      <input type="text" class="searchInput" autocomplete="off"
+             [placeholder]="presenter.translator.getFINDPROD()"
+             [attr.aria-label]="presenter.translator.getFINDPROD()"
+             [ngModel]="query" (ngModelChange)="onQueryChange($event)"
+             (keydown)="onKeydown($event)" (focus)="onQueryChange(query)" (blur)="onBlur()">
+      @if (suggestions().length) {
+        <ul class="suggestions" role="listbox">
+          @for (suggestion of suggestions(); track suggestion.item.product.uid; let i = $index) {
+            <li role="option" [class.highlighted]="i === highlighted" [attr.aria-selected]="i === highlighted"
+                (mousedown)="$event.preventDefault()" (click)="select(suggestion)">
+              {{suggestion.before}}<span class="match">{{suggestion.match}}</span>{{suggestion.after}}
+            </li>
+          }
+        </ul>
+      }
     </div>
   </div>
 </div>

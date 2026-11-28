@@ -1,3 +1,4 @@
+import { ToastService } from 'src/app/toast/toast.service';
 import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
@@ -9,7 +10,6 @@ import { ListRepository } from 'src/domain/repositories/list.repository';
 import { DataModuleService } from 'src/data/data.module.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
-declare var M:any;
 
 @Component({
     selector: 'app-admin-sections',
@@ -25,7 +25,7 @@ export class AdminSectionsComponent implements OnInit, OnDestroy {
   private reordered=false;
   private sectionsSubscription?:Subscription;
 
-  constructor(
+  constructor(private toast:ToastService, 
     private location:Location,
     private router:Router,
     public presenter:AngularPresenter,
@@ -83,7 +83,7 @@ export class AdminSectionsComponent implements OnInit, OnDestroy {
       if (saved) {
         this.location.back();
       } else {
-        M.toast({html: `${this.presenter.translator.getERROR()}`});
+        this.toast.show(this.presenter.translator.getERROR());
       }
     });
   }

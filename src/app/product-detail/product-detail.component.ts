@@ -1,4 +1,5 @@
-import { Component, ElementRef, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { ToastService } from 'src/app/toast/toast.service';
+import { Component, ElementRef, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Location } from '@angular/common';
 import { ActivatedRoute } from '@angular/router';
 import { debounceTime, filter, Observable, of, Subject, Subscription, switchMap, take } from 'rxjs';
@@ -11,7 +12,6 @@ import { ActiveSections } from 'src/domain/entities/active-sections';
 import { UserModel } from 'src/domain/models/user-model';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
-declare var M: any;
 
 @Component({
     selector: 'app-product-detail',
@@ -21,7 +21,10 @@ declare var M: any;
     standalone: false
 })
 export class ProductDetailComponent implements OnInit, OnDestroy {
-  @ViewChild("sectionSelector") sectionSelector: ElementRef=<ElementRef>{};
+  @ViewChild("sectionPicker") sectionPicker?: ElementRef<HTMLElement>;
+
+  // Section menu opened by the "+" button.
+  sectionMenuOpen: boolean=false;
 
   public productInEdition: ProductModel=<ProductModel>{};
 
@@ -32,7 +35,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   private descriptionChanges=new Subject<string>();
   private subscriptions=new Subscription();
 
-  constructor(private route: ActivatedRoute,
+  constructor(private toast:ToastService, private route: ActivatedRoute,
               private location: Location,
               public presenter:AngularPresenter,
               private activeUser:ActiveUser,
@@ -54,7 +57,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
           if (product) {
             this.productInEdition={...product};
           } else {
-            M.toast({html: `${this.presenter.translator.getERROR()}`});
+            this.toast.show(this.presenter.translator.getERROR());
           }
         });
       } else {
@@ -78,10 +81,6 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
     ).subscribe(code=>this.productInEdition.code=code));
   }
 
-  ngAfterViewInit() {
-    M.Dropdown.init(this.sectionSelector.nativeElement, '');
-  }
-
   ngOnDestroy(): void {
     this.subscriptions.unsubscribe();
   }
@@ -95,7 +94,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   save() {
     if (!this.productInEdition.code) {
-      M.toast({html: `${this.presenter.translator.getPROWOUTC()}`});
+      this.toast.show(this.presenter.translator.getPROWOUTC());
       return;
     }
 
@@ -105,11 +104,11 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
     usecase.execute({product:this.productInEdition}).pipe(take(1)).subscribe(saved=>{
       if (!saved) {
-        M.toast({html: `${this.presenter.translator.getERROR()}`});
+        this.toast.show(this.presenter.translator.getERROR());
       } else if (this.bEditMode) {
-        M.toast({html: `${this.presenter.translator.getUPDPROD()}`});
+        this.toast.show(this.presenter.translator.getUPDPROD());
       } else {
-        M.toast({html: `${this.presenter.translator.getCREPROD()}`});
+        this.toast.show(this.presenter.translator.getCREPROD());
         this.location.back();
       }
     });
@@ -140,5 +139,18 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   setSection(stText:string) {
     if (this.productInEdition) this.productInEdition.sectionName=stText;
+    this.sectionMenuOpen=false;
+  }
+
+  toggleSectionMenu() {
+    this.sectionMenuOpen=!this.sectionMenuOpen;
+  }
+
+  // A click anywhere outside the "+" button and its menu closes the menu.
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event:MouseEvent) {
+    if (this.sectionMenuOpen && !this.sectionPicker?.nativeElement.contains(event.target as Node)) {
+      this.sectionMenuOpen=false;
+    }
   }
 }

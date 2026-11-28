@@ -66,14 +66,13 @@ Firestore's `status != 'P'` query skips documents that have no `status` field, s
 
 - Bindings from repository to Firebase implementation live in `src/app/app.module.ts` `providers`. Factory providers there must list every constructor dependency in `deps`.
 - Each Firebase repository/service calls `initializeApp(environment.firebaseConfig)` itself.
-- Materialize CSS/JS, jQuery, Material Icons and fonts are loaded from CDNs in `src/index.html`. Components reach Materialize through `declare var M: any` (`M.toast(...)`, `M.Autocomplete`, `M.Dropdown`).
+- Only Materialize's **CSS** is loaded (from a CDN in `src/index.html`, with Material Icons and fonts); there is no Materialize JS or jQuery, so do not use `M.*`. Notifications go through `ToastService.show(text)` (`src/app/toast/`, rendered once by `<app-toasts>` in `AppComponent`). The product search (`ProductSearchComponent`, pure `findSuggestions()`) and the section menu in `ProductDetailComponent` are plain Angular.
 
 ## Tests
 
 Most specs only check that a component or service can be created. `src/testing/test-providers.ts` provides:
 - `TEST_PROVIDERS`: fake repositories that never touch Firebase, plus the router.
 - `TEST_ITEM`: a sample `ItemModel` for components with an `item` input.
-- `installMaterializeStub()`: a stub for the global `M`.
 
 A spec that `new`s an interface or an abstract class does not compile; delete such stubs rather than keeping them. `generate-product-code.usecase.spec.ts` is the reference for real use-case tests: an in-memory repository and a real `ActiveUser`.
 

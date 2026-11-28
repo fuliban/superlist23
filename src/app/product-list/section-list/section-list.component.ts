@@ -1,3 +1,4 @@
+import { ToastService } from 'src/app/toast/toast.service';
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 
@@ -9,7 +10,6 @@ import { ItemModel } from 'src/domain/models/item-model';
 
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
-declare var M: any;
 
 @Component({
     selector: 'app-section-list',
@@ -44,7 +44,7 @@ export class SectionListComponent {
 	noFavItems=(items:ItemModel[]):ItemModel[]=>items.filter(item=>!item.product.favourite);
 
 
-	constructor(				
+	constructor(private toast:ToastService, 				
 		private router:Router,
 		public presenter:AngularPresenter,
 	) {		
@@ -81,7 +81,7 @@ export class SectionListComponent {
 			}
 		} 
 		else{
-			M.toast({html: this.presenter.translator.getNOMOREPROD()});
+			this.toast.show(this.presenter.translator.getNOMOREPROD());
 		}
 
 		this.expandedItem=<ItemModel>{};

@@ -1,3 +1,4 @@
+import { ToastService } from 'src/app/toast/toast.service';
 import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 
@@ -11,7 +12,6 @@ import { UpperCasePipe } from '@angular/common';
 import { ProductRepository } from 'src/domain/repositories/product.repository';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
-declare var M:any;
 
 @Component({
     selector: 'app-product-in',
@@ -42,7 +42,7 @@ export class ProductInComponent {
     }
 	}
 
-  constructor(      
+  constructor(private toast:ToastService,       
     public presenter: AngularPresenter,    
     private dataService:DataModuleService,
     private listRepo:ListRepository,
@@ -68,7 +68,7 @@ export class ProductInComponent {
         
       }
       else {
-        M.toast({html: `${this.presenter.translator.getERROR()}`})
+        this.toast.show(this.presenter.translator.getERROR())
       }
     }
     )    
@@ -95,7 +95,7 @@ export class ProductInComponent {
 
       } 
       else {
-        M.toast({html: `${this.presenter.translator.getERROR()}`})
+        this.toast.show(this.presenter.translator.getERROR())
       }
     })    
   }  
@@ -107,7 +107,7 @@ export class ProductInComponent {
 
       } 
       else {
-        M.toast({html: `${this.presenter.translator.getERROR()}`})
+        this.toast.show(this.presenter.translator.getERROR())
       }
     })
   }

@@ -1,3 +1,4 @@
+import { ToastService } from 'src/app/toast/toast.service';
 import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { take } from 'rxjs';
 
@@ -8,7 +9,6 @@ import { ListRepository } from 'src/domain/repositories/list.repository';
 import { DataModuleService } from 'src/data/data.module.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
-declare var M: any;
 
 // Products bought in the last few minutes; unchecking one puts it back in the shopping list.
 @Component({
@@ -20,7 +20,7 @@ declare var M: any;
 })
 export class PurchasedListComponent {
 
-  constructor(
+  constructor(private toast:ToastService, 
     public presenter:AngularPresenter,
     private activeUser:ActiveUser,
     private activeList:ActiveList,
@@ -43,10 +43,10 @@ export class PurchasedListComponent {
     const usecase=this.dataService.addProductToListFactory(this.listRepo, this.activeUser);
     usecase.execute({productid:item.product.uid, listname:this.activeList.getList().name}).pipe(take(1)).subscribe(added=>{
       if (added) {
-        M.toast({html: `${this.presenter.translator.getADDPROD()}`});
+        this.toast.show(this.presenter.translator.getADDPROD());
       } else {
         checkbox.checked=true;
-        M.toast({html: `${this.presenter.translator.getERROR()}`});
+        this.toast.show(this.presenter.translator.getERROR());
       }
     });
   }

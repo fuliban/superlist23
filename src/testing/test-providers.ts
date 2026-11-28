@@ -71,20 +71,6 @@ export const TEST_ITEM: ItemModel = {
   },
 };
 
-// Materialize is loaded from a CDN in index.html, so the global `M` does not exist under Karma.
-export function installMaterializeStub(): void {
-  (window as any).M = {
-    toast: () => {},
-    Dropdown: {
-      init: () => ({}),
-    },
-    Autocomplete: {
-      init: () => ({ updateData: () => {} }),
-      getInstance: () => ({ updateData: () => {}, close: () => {} }),
-    },
-  };
-}
-
 export const TEST_PROVIDERS: (Provider | EnvironmentProviders)[] = [
   provideRouter([]),
   { provide: UserRepository, useClass: FakeUserRepository },

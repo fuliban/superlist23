@@ -25,6 +25,7 @@ import { SectionDetailComponent } from './section-detail/section-detail.componen
 import { AdminSectionsComponent } from './admin-sections/admin-sections.component';
 import { SettingsComponent } from './settings/settings.component';
 import { LogoutComponent } from './logout/logout.component';
+import { ToastComponent } from './toast/toast.component';
 
 import { UserRepository } from 'src/domain/repositories/user.repository';
 import { FirebaseUserRepo } from 'src/data/repositories/user/firebase-user-repo';
@@ -96,6 +97,7 @@ export const appServiceProvider= {
     AdminSectionsComponent, 
     SettingsComponent, 
     LogoutComponent,
+    ToastComponent,
     TimeagoPipe, 
     ChangefavouritePipe,
     QuantityPipe,
