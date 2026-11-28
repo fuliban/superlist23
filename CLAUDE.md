@@ -12,8 +12,10 @@ Requires **Node >= 24.15** (Angular 22 engines). `package-lock.json` is written 
 
 - `npm start` (`ng serve`): Vite-based dev server on http://localhost:4200
 - `npm run build` (`ng build`): production build with the esbuild `@angular/build:application` builder, output in `dist/superlist23/browser`
+- `npm run watch`: development build in watch mode
 - `npm test` (`ng test`): Vitest with jsdom (`@angular/build:unit-test` builder, built from the `testing` build configuration in `angular.json`). Single run: `ng test --watch=false`. Spec globals come from `vitest/globals`, so use `toBe(true)` rather than Jasmine's `toBeTrue()`, and `vi.fn()`/`vi.spyOn` rather than `jasmine.createSpy`/`spyOn`.
 - Single spec: `ng test --include src/path/to/file.spec.ts`
+- `README.md` is the stale Angular CLI 15 boilerplate (it still mentions Karma), so trust this file over it.
 - No linter is configured. The production build warns that the 500 kB initial budget is exceeded (~710 kB); that warning is known.
 
 ## Deployment
@@ -66,6 +68,7 @@ Firestore's `status != 'P'` query skips documents that have no `status` field, s
 
 - Bindings from repository to Firebase implementation live in `src/app/app.module.ts` `providers`. Factory providers there must list every constructor dependency in `deps`.
 - Each Firebase repository/service calls `initializeApp(environment.firebaseConfig)` itself.
+- In `@for`, track by a stable key (`track item.product.uid`, `track section.name`), never by the object itself: every snapshot replaces the entity arrays with new objects, so tracking by identity rebuilds the whole list's DOM. A list of plain strings (the section names in `ProductDetailComponent`) can track the value itself.
 - Only Materialize's **CSS** is loaded (from a CDN in `src/index.html`, with Material Icons and fonts); there is no Materialize JS or jQuery, so do not use `M.*`. Notifications go through `ToastService.show(text)` (`src/app/toast/`, rendered once by `<app-toasts>` in `AppComponent`). The product search (`ProductSearchComponent`, pure `findSuggestions()`) and the section menu in `ProductDetailComponent` are plain Angular.
 
 ## Tests
