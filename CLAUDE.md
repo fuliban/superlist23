@@ -25,9 +25,9 @@ Requires **Node 24** (Angular 22 will need >=24.15). `package-lock.json` is writ
 
 ## Architecture
 
-The code is midway through a migration from a classic Angular service layer to a clean/hexagonal architecture. Both styles coexist.
+The code follows a clean/hexagonal layering. `src/app/` holds only Angular components, pipes, routing and `AppModule`. The old service layer (`src/app/services`, `src/app/models`) has been removed, so do not recreate services that talk to Firestore directly.
 
-### Layered architecture (use it for all new work)
+### Layers
 
 - `src/domain/`: framework-agnostic core
   - `models/`: plain domain models (`ItemModel`, `ListModel`, `ProductModel`, `SectionModel`, `UserModel`, ...)
@@ -56,10 +56,6 @@ Data is stored per user: `users/{uid}/products`, `users/{uid}/sections`, `users/
 - `''`: not in the list.
 
 Firestore's `status != 'P'` query skips documents that have no `status` field, so new products are created with `status: ''`, `quantity: 0` and `lastBuy: null`. Purchasing also writes a `historical` record. Sections are matched by `name`, and `getSections` returns them sorted by `order`. Products store their section by name, so renaming a section must also update its products' `section` field: `ListRepository.renameSection` does both in one `writeBatch`. Section names go through `normalizeSectionName` (`src/domain/models/section-name.ts`). Product codes are generated from the description (`LECENT01`, `LECENT02`...) by `GenerateProductCodeUsecase`.
-
-### Legacy layer (being phased out)
-
-`src/app/services/` (`ProductService`, `AuthService`, `HistoricalService`, `TranslateService`) and `src/app/models/*`. Most of their methods are commented out with `//todo` and return empty values. No screen depends on them any more. Some components still import or inject `ProductService`/`TranslateService` without using them. Do not build anything new on this layer.
 
 ### Authentication
 

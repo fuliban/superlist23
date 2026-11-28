@@ -1,7 +1,5 @@
 import { Component,Input,Output,EventEmitter } from '@angular/core';
 
-import { TranslateService } from 'src/app/services/translate.service';
-import { ProductService } from 'src/app/services/product.service';
 
 
 import { ProductModel } from 'src/domain/models/product-model';

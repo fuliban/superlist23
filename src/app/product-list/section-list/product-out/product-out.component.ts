@@ -1,8 +1,6 @@
 import { Component, Input, Output,EventEmitter } from '@angular/core';
 
-import { TranslateService } from 'src/app/services/translate.service';
 
-import { ProductService } from 'src/app/services/product.service';
 
 import { ItemModel } from 'src/domain/models/item-model';
 import { AppService } from 'src/domain/app.service';
@@ -69,18 +67,6 @@ export class ProductOutComponent {
       }
       
     })
-  
-    /*
-    const usecase=this.dataModule.addProductToListFactory(this.listRepository)
-    usecase.execute({product:this.item.product,userid:this.activeUser.id,listname:this.appService.activeList}).subscribe(value=>{
-      if (value) {
-        M.toast({html: `${this.translateService.translate('ADDPROD')}`})        
-      }
-      else {
-        M.toast({html: `${this.translateService.translate('ERROR')}`})  
-      }
-      
-    })*/
 	}
 
   onChangeFavourite(): void {    

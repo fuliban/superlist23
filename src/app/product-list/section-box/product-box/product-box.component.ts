@@ -1,6 +1,5 @@
 import { Component,Input } from '@angular/core';
 
-import { TranslateService } from 'src/app/services/translate.service';
 
 import { ItemModel } from 'src/domain/models/item-model';
 import { ProductModel } from 'src/domain/models/product-model';

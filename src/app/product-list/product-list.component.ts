@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
 
-import { TranslateService } from '../services/translate.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
 import { SectionModel } from 'src/domain/models/section-model';
@@ -18,9 +17,7 @@ export class ProductListComponent {
 
 	bLoadDatabase:boolean=false;
 
-  constructor (    
-	public translateService: TranslateService,	// meter en presenter
-	
+  constructor (
 	public presenter:AngularPresenter
 
 	) {		

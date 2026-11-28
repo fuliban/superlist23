@@ -1,10 +1,8 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 
-import { Product } from 'src/app/models/product.model';
 
 import { Router } from '@angular/router';
 
-import { TranslateService } from 'src/app/services/translate.service';
 
 import { SectionModel } from 'src/domain/models/section-model';
 import { ItemModel } from 'src/domain/models/item-model';
@@ -86,20 +84,6 @@ export class SectionListComponent {
 		this.expandedItem=<ItemModel>{};
 	}
 
-/*
-	productsSortedByOrderAndStatus(prod:Product[]) {
-		return prod?.sort((a, b) => a['order'] < b['order'] ? -1 : a['order'] === b['order'] ? (a['status'] > b['status'] ? -1 : a['status'] === b['status'] ? 0 : 1) : 1);		
-	}
-*/
-/*
-	productsSortedByStatus(prod:Product[]) {
-		return prod?.sort((a, b) => (a['status'] || '') > (b['status']  || '') ? 1 : a['status'] === b['status'] ? 0 : -1);
-	}
-
-	productsSortedByDesc(prod:Product[]) {
-		return prod?.sort((a, b) => a['desc'] > b['desc'] ? 1 : a['desc'] === b['desc'] ? 0 : -1);
-  	}  
-*/
   	//CSS
 
 	expandAllSectionCaption(): string {
@@ -108,20 +92,6 @@ export class SectionListComponent {
 
 	expandAllSectionIcon(): string {
 		if (this.isExpandedAll) return 'expand_less'; else return 'expand_more';
-	}
-
-	productListStatusIcon(oProd:Product): string {
-		if (oProd) {
-			if (oProd.status=='P') {
-				return 'add_circle_outline'
-			}
-			else {		
-				if (this.isExpandedFav) {
-				if (oProd.favourite) return 'favorite'; else return 'favorite_border';		
-				}        
-			}
-		}
-		return '';
 	}
 
 	expandSectionIcon(): string {
