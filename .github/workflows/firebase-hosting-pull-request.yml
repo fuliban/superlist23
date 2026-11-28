@@ -7,6 +7,12 @@ jobs:
   build_and_preview:
     if: '${{ github.event.pull_request.head.repo.full_name == github.repository }}'
     runs-on: ubuntu-latest
+    # action-hosting-deploy creates the "Deploy Preview" check and comments the
+    # preview URL on the PR; the default GITHUB_TOKEN is read-only (403 without this).
+    permissions:
+      checks: write
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
