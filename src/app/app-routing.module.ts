@@ -5,7 +5,7 @@ import { LoginComponent } from './login/login.component';
 import { ProductDetailComponent } from './product-detail/product-detail.component';
 import { ProductListComponent } from './product-list/product-list.component';
 import { SectionDetailComponent } from './section-detail/section-detail.component';
-import { AuthGuard } from './services/auth.guard';
+import { AuthGuard } from 'src/infrastructure/auth.guard';
 import { SettingsComponent } from './settings/settings.component';
 
 const routes: Routes = [

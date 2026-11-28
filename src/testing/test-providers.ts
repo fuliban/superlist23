@@ -49,6 +49,7 @@ class FakeContextProductRepository extends ContextProductRepository {
 
 class FakeLoginProvider extends LoginProvider {
   onSignIn(): Observable<never> { return NEVER; }
+  signIn(): Promise<void> { return Promise.resolve(); }
   signOut(): Promise<void> { return Promise.resolve(); }
 }
 

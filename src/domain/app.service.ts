@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { User } from 'firebase/auth';
 import { Observable, of } from 'rxjs';
 import { observableToBeFn } from 'rxjs/internal/testing/TestScheduler';
-import { AuthService } from 'src/app/services/auth.service';
 import { ProductList } from './models/product-list';
 import { ProductModel } from './models/product-model';
 import { SectionModel } from './models/section-model';

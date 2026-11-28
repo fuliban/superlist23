@@ -58,6 +58,11 @@ export class AuthInfrService {
     })
   }
 
+  // Opens the provider's sign-in; the session itself starts in the onSignIn() handler above.
+  signIn(): Promise<void> {
+    return this.loginProvider.signIn();
+  }
+
   // Firestore listeners must be closed before signing out; otherwise they fail with permission-denied.
   async signOut(): Promise<void> {
     this.endSession();

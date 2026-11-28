@@ -59,9 +59,12 @@ Firestore's `status != 'P'` query skips documents that have no `status` field, s
 
 ### Legacy layer (being phased out)
 
-`src/app/services/` (`ProductService`, `AuthService`, `HistoricalService`, `TranslateService`) and `src/app/models/*`. Most of their methods are commented out with `//todo` and return empty values, so any screen still calling them silently shows nothing. Still on the legacy layer:
-- `LoginComponent`, which opens the Google popup through `AuthService.googleSignin()`. This works because `GoogleAuthInfrService` picks up the auth state change.
-- `AuthGuard`, which checks `AuthService.userModel`. That is always `{}`, so in practice the guard allows everything.
+`src/app/services/` (`ProductService`, `AuthService`, `HistoricalService`, `TranslateService`) and `src/app/models/*`. Most of their methods are commented out with `//todo` and return empty values. No screen depends on them any more. Some components still import or inject `ProductService`/`TranslateService` without using them. Do not build anything new on this layer.
+
+### Authentication
+
+- Sign-in: `LoginComponent` → `AuthInfrService.signIn()` → `LoginProvider.signIn()`, which `GoogleAuthInfrService` implements with the Google popup. A popup the user closed is not treated as an error. The session then starts in the `onSignIn()` handler of `AuthInfrService`.
+- `AuthGuard` (`src/infrastructure/auth.guard.ts`) protects every route except `''`. It takes the first value of `LoginProvider.onSignIn()`, i.e. the session Firebase restores after a reload, and redirects to `/` (the login) when nobody is signed in.
 
 ### Wiring and conventions
 

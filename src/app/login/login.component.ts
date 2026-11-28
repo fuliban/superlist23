@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 
-import { AuthService } from '../services/auth.service';
-import { TranslateService } from '../services/translate.service';
+import { AuthInfrService } from 'src/infrastructure/auth-infr.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
+
+declare var M: any;
 
 @Component({
     selector: 'app-login',
@@ -12,10 +13,15 @@ import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter
 })
 export class LoginComponent {
   constructor(
-    public authService:AuthService,
+    private authInfrService:AuthInfrService,
     public presenter:AngularPresenter
   ) { }
 
-  ngOnInit(): void {
+  async signIn() {
+    try {
+      await this.authInfrService.signIn();
+    } catch {
+      M.toast({html: `${this.presenter.translator.getERROR()}`});
+    }
   }
 }
