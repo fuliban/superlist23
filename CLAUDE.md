@@ -11,8 +11,8 @@ Requires **Node >= 24.15** (Angular 22 engines). `package-lock.json` is written 
 ## Commands
 
 - `npm start` (`ng serve`): Vite-based dev server on http://localhost:4200
-- `npm run build` (`ng build`): production build with the esbuild `application` builder, output in `dist/superlist23/browser`
-- `npm test` (`ng test`): Karma + Jasmine. Headless/CI: `ng test --watch=false --browsers=ChromeHeadless`
+- `npm run build` (`ng build`): production build with the esbuild `@angular/build:application` builder, output in `dist/superlist23/browser`
+- `npm test` (`ng test`): Vitest with jsdom (`@angular/build:unit-test` builder, built from the `testing` build configuration in `angular.json`). Single run: `ng test --watch=false`. Spec globals come from `vitest/globals`, so use `toBe(true)` rather than Jasmine's `toBeTrue()`, and `vi.fn()`/`vi.spyOn` rather than `jasmine.createSpy`/`spyOn`.
 - Single spec: `ng test --include src/path/to/file.spec.ts`
 - No linter is configured. The production build warns that the 500 kB initial budget is exceeded (~710 kB); that warning is known.
 
