@@ -1,81 +1,101 @@
 <div >
 
-	<div *ngIf="productInEdition" class="btn-color2 header">
-		{{productInEdition.description | uppercase}}
-	</div>
-    
-	<div>
-		<div class="row centeredDiv">
-			<div class="col s2 l4 noPadding rightDiv" >	
-				<div class="imgBox">
-					<img *ngIf="imgProduct(productInEdition)!=''" class="imgProduct" src="{{imgProduct(productInEdition)}}">
-					<div *ngIf="imgProduct(productInEdition)==''" class="imgProduct altImage | centeredDiv verticalDiv">
-						<div *ngIf="productInEdition">{{productInEdition.code | slice:0:2}}</div>
-					</div>
-				</div>				
-			</div>	
-			<div class="col s10 l5">
-				<label>{{presenter.translator.getDESCRIPTION()}}
-					<input *ngIf="productInEdition" [(ngModel)]="productInEdition.description" (ngModelChange)="onDescChange($event)" placeholder={{productInEdition.description}} />
-				</label>
-			</div>	
-			<div class="col l3 noPadding"></div>		
-		</div>
-		<div class="row centeredDiv">
-			<div class="col s2 l4 noPadding rightDiv">	
-				<div *ngIf="productInEdition" class="code">
-					{{productInEdition.code}}
-				</div>				
-			</div>
-			<div class="col s6 l2">
-				<label>{{presenter.translator.getSECTION()}}
-					<input *ngIf="productInEdition" [(ngModel)]="productInEdition.sectionName" placeholder={{productInEdition.sectionName}} />
-				</label>				
-			</div>		
-		
-			<div class="row col s2 l1 noPadding">
-				<a #sectionSelector class='dropdown-trigger btn btn-color2' data-target='dropdown2'>+</a>
-				<ul id='dropdown2' class='dropdown-content'>			
-					<li *ngFor="let section of sections" (click)="setSection(section)">{{section}}</li>
-				</ul>
-			</div>
-			
-			<div class="col s2 l2 row noPadding">
-				<div class="centeredDiv">
-					<label>{{presenter.translator.getFAVOURITE()}}</label>
-				</div>				
-				<div class="centeredDiv {{favColor(productInEdition)}}" (click)="onChangeFavourite(productInEdition)">							
-					<i *ngIf="productInEdition" class="small material-icons">{{productInEdition.favourite | changefavourite:productInEdition.favourite}}</i>
-				  </div>
-			</div>
-			<div class="col l3 noPadding"></div>
-		</div>
+  @if (productInEdition) {
+    <div class="btn-color2 header">
+      {{productInEdition.description | uppercase}}
+    </div>
+  }
 
-		<div class="row centeredDiv">
-			<div class="col s2 l4 noPadding">	
-								
-			</div>	
-			<div class="col s10 l5">
-				<label>{{presenter.translator.getIMAGEURL()}}
-					<input *ngIf="productInEdition" [(ngModel)]="productInEdition.photo" placeholder={{productInEdition.photo}} />
-				</label>
-			</div>
-			<div class="col l3 noPadding"></div>
-		</div>
-		
-		<div class="row centeredDiv">		
-			<div class="col s3 l4 noPadding"></div>			
-			<div class="col s4 l3 button">
-				<a class="ripple2 btn-color2 btn-small" (click)="save()">{{presenter.translator.getSAVE()}}</a>
-			</div>
-			<div class="col s4 l2 button">
-				<a class="ripple2 btn-color2 btn-small" (click)="goBack()">{{presenter.translator.getGOBACK()}}</a>
-			</div>
-			<div class="col s1 l3 noPadding"></div>
-		</div>
+  <div>
+    <div class="row centeredDiv">
+      <div class="col s2 l4 noPadding rightDiv" >
+        <div class="imgBox">
+          @if (imgProduct(productInEdition)!='') {
+            <img class="imgProduct" src="{{imgProduct(productInEdition)}}">
+          }
+          @if (imgProduct(productInEdition)=='') {
+            <div class="imgProduct altImage | centeredDiv verticalDiv">
+              @if (productInEdition) {
+                <div>{{productInEdition.code | slice:0:2}}</div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+      <div class="col s10 l5">
+        <label>{{presenter.translator.getDESCRIPTION()}}
+          @if (productInEdition) {
+            <input [(ngModel)]="productInEdition.description" (ngModelChange)="onDescChange($event)" placeholder={{productInEdition.description}} />
+          }
+        </label>
+      </div>
+      <div class="col l3 noPadding"></div>
+    </div>
+    <div class="row centeredDiv">
+      <div class="col s2 l4 noPadding rightDiv">
+        @if (productInEdition) {
+          <div class="code">
+            {{productInEdition.code}}
+          </div>
+        }
+      </div>
+      <div class="col s6 l2">
+        <label>{{presenter.translator.getSECTION()}}
+          @if (productInEdition) {
+            <input [(ngModel)]="productInEdition.sectionName" placeholder={{productInEdition.sectionName}} />
+          }
+        </label>
+      </div>
 
-	</div>          
-	
+      <div class="row col s2 l1 noPadding">
+        <a #sectionSelector class='dropdown-trigger btn btn-color2' data-target='dropdown2'>+</a>
+        <ul id='dropdown2' class='dropdown-content'>
+          @for (section of sections; track section) {
+            <li (click)="setSection(section)">{{section}}</li>
+          }
+        </ul>
+      </div>
+
+      <div class="col s2 l2 row noPadding">
+        <div class="centeredDiv">
+          <label>{{presenter.translator.getFAVOURITE()}}</label>
+        </div>
+        <div class="centeredDiv {{favColor(productInEdition)}}" (click)="onChangeFavourite(productInEdition)">
+          @if (productInEdition) {
+            <i class="small material-icons">{{productInEdition.favourite | changefavourite:productInEdition.favourite}}</i>
+          }
+        </div>
+      </div>
+      <div class="col l3 noPadding"></div>
+    </div>
+
+    <div class="row centeredDiv">
+      <div class="col s2 l4 noPadding">
+
+      </div>
+      <div class="col s10 l5">
+        <label>{{presenter.translator.getIMAGEURL()}}
+          @if (productInEdition) {
+            <input [(ngModel)]="productInEdition.photo" placeholder={{productInEdition.photo}} />
+          }
+        </label>
+      </div>
+      <div class="col l3 noPadding"></div>
+    </div>
+
+    <div class="row centeredDiv">
+      <div class="col s3 l4 noPadding"></div>
+      <div class="col s4 l3 button">
+        <a class="ripple2 btn-color2 btn-small" (click)="save()">{{presenter.translator.getSAVE()}}</a>
+      </div>
+      <div class="col s4 l2 button">
+        <a class="ripple2 btn-color2 btn-small" (click)="goBack()">{{presenter.translator.getGOBACK()}}</a>
+      </div>
+      <div class="col s1 l3 noPadding"></div>
+    </div>
+
+  </div>
+
 </div>
 
 

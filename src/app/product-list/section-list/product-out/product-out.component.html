@@ -1,69 +1,71 @@
 <!-- PRODUCT -->
-<div class="row outRow listRow">										
-    <div class="col s1 l4 | sectionProduct" >   
-        
-    </div>
-    <div class="col s1 l1 | {{CSSisFav()}} outInnerRow sectionProduct | leftBorder | centeredDiv" (click)="onChangeFavourite()">
-        <i class="tiny material-icons" class="{{CSSisFavIcon()}}">{{favIcon()}}</i>
-    </div>
-    <div class="col s8 l2 | {{CSSisFav()}} | outInnerRow sectionProduct noPadding" (click)="onProductClick()" > 
-        <div class="italic bold">
-            {{item.product.description}}
-        </div>
-    </div>
-    
-    <div class="col s1 l1 | {{CSSisFav()}} outInnerRow sectionProduct | rightBorder | rightDiv" >
-        <div class="{{CSSisFav()}}" (click)="onExpandItem()">
-            <i class="tiny material-icons">{{expandItemIcon()}}</i>
-        </div>
-    </div>
+<div class="row outRow listRow">
+  <div class="col s1 l4 | sectionProduct" >
 
-    <div class="col s1 l4 | sectionProduct" >   
-        
+  </div>
+  <div class="col s1 l1 | {{CSSisFav()}} outInnerRow sectionProduct | leftBorder | centeredDiv" (click)="onChangeFavourite()">
+    <i class="tiny material-icons" class="{{CSSisFavIcon()}}">{{favIcon()}}</i>
+  </div>
+  <div class="col s8 l2 | {{CSSisFav()}} | outInnerRow sectionProduct noPadding" (click)="onProductClick()" >
+    <div class="italic bold">
+      {{item.product.description}}
     </div>
+  </div>
+
+  <div class="col s1 l1 | {{CSSisFav()}} outInnerRow sectionProduct | rightBorder | rightDiv" >
+    <div class="{{CSSisFav()}}" (click)="onExpandItem()">
+      <i class="tiny material-icons">{{expandItemIcon()}}</i>
+    </div>
+  </div>
+
+  <div class="col s1 l4 | sectionProduct" >
+
+  </div>
 </div>
 
 <!-- MENU -->
-<ng-container *ngIf="bExpanded">
-    <div class="row outRow listRow" (click)="onChangeFavourite()">
-        <div class="col s1 l4">
-        </div>        
-        <div class="col s2 l1 outInnerRow sectionProduct | leftBorder | rightDiv">
-            <div class="centeredDiv">							
-                <i class="tiny material-icons fgColor2">{{item.product.favourite | changefavourite:item.product.favourite}}</i>
-            </div>					    
-        </div>
-        <div class="col s7 l2 outInnerRow sectionProduct | menuText | fgColor2">
-            <div *ngIf="item.product.favourite">							
-                {{presenter.translator.getMARKNOFAV()}}
-            </div>					
-            <div *ngIf="!item.product.favourite">							
-                {{presenter.translator.getMARKFAV()}}
-            </div>					
-        </div>
-        <div class="col s1 l1 outInnerRow sectionProduct rightBorder" >
-        </div>
-        <div class="col s1 l4">
-        </div>
+@if (bExpanded) {
+  <div class="row outRow listRow" (click)="onChangeFavourite()">
+    <div class="col s1 l4">
     </div>
-    
-    <div class="row outRow listRow">
-        <div class="col s1 l4 ">                  
-        </div>             
-        <div class="col s2 l1 outInnerRow sectionProduct | rightDiv | leftBorder">
-            <div class="centeredDiv">
-                <a routerLink="/product/{{item.product.code}}"><i class="tiny material-icons">edit</i></a>
-            </div>                        
+    <div class="col s2 l1 outInnerRow sectionProduct | leftBorder | rightDiv">
+      <div class="centeredDiv">
+        <i class="tiny material-icons fgColor2">{{item.product.favourite | changefavourite:item.product.favourite}}</i>
+      </div>
+    </div>
+    <div class="col s7 l2 outInnerRow sectionProduct | menuText | fgColor2">
+      @if (item.product.favourite) {
+        <div>
+          {{presenter.translator.getMARKNOFAV()}}
         </div>
-        <div class="col s7 l2 outInnerRow sectionProduct | menuText">
-            <div>
-                <a routerLink="/product/{{item.product.code}}">{{presenter.translator.getEDITPROD()}}</a>
-            </div>                        
+      }
+      @if (!item.product.favourite) {
+        <div>
+          {{presenter.translator.getMARKFAV()}}
         </div>
-        <div class="col s1 l1 outInnerRow sectionProduct | rightBorder">                  
-        </div>        
-        <div class="col s1 l4 ">                  
-        </div>        
-
-    </div>                
-</ng-container>
+      }
+    </div>
+    <div class="col s1 l1 outInnerRow sectionProduct rightBorder" >
+    </div>
+    <div class="col s1 l4">
+    </div>
+  </div>
+  <div class="row outRow listRow">
+    <div class="col s1 l4 ">
+    </div>
+    <div class="col s2 l1 outInnerRow sectionProduct | rightDiv | leftBorder">
+      <div class="centeredDiv">
+        <a routerLink="/product/{{item.product.code}}"><i class="tiny material-icons">edit</i></a>
+      </div>
+    </div>
+    <div class="col s7 l2 outInnerRow sectionProduct | menuText">
+      <div>
+        <a routerLink="/product/{{item.product.code}}">{{presenter.translator.getEDITPROD()}}</a>
+      </div>
+    </div>
+    <div class="col s1 l1 outInnerRow sectionProduct | rightBorder">
+    </div>
+    <div class="col s1 l4 ">
+    </div>
+  </div>
+}

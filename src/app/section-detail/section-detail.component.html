@@ -1,24 +1,22 @@
 
-<div *ngIf="section">
-	    
-	<div>
-		<div class="row centeredDiv">				
-			<div class="col s10">
-				<label>{{presenter.translator.getDESCRIPTION()}}
-					<input [(ngModel)]="section.name" (ngModelChange)="onNameChange($event)" placeholder={{section.name}} />
-				</label>
-			</div>			
-		</div>
-		
-		<div class="spaceAroundDiv">
-			<div class="button">
-				<a class="ripple2 btn-color2 btn-small" (click)="save()">{{presenter.translator.getSAVE()}}</a>
-			</div>
-			<div class="button">
-				<a class="ripple2 btn-color2 btn-small" (click)="goBack()">{{presenter.translator.getGOBACK()}}</a>
-			</div>
-			
-		</div>
-
-	</div>          		
-</div>
+@if (section) {
+  <div>
+    <div>
+      <div class="row centeredDiv">
+        <div class="col s10">
+          <label>{{presenter.translator.getDESCRIPTION()}}
+            <input [(ngModel)]="section.name" (ngModelChange)="onNameChange($event)" placeholder={{section.name}} />
+          </label>
+        </div>
+      </div>
+      <div class="spaceAroundDiv">
+        <div class="button">
+          <a class="ripple2 btn-color2 btn-small" (click)="save()">{{presenter.translator.getSAVE()}}</a>
+        </div>
+        <div class="button">
+          <a class="ripple2 btn-color2 btn-small" (click)="goBack()">{{presenter.translator.getGOBACK()}}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+}

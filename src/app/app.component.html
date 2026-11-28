@@ -1,16 +1,18 @@
 <header>
   <div class="row noMargin">
     <div class="col s1">
-      
+
     </div>
     <div class="col s10">
-      {{title | uppercase}} <i class="material-icons">add_shopping_cart</i>    
+      {{title | uppercase}} <i class="material-icons">add_shopping_cart</i>
     </div>
-    
-    <div class="col s1"  *ngIf="activeUser.email" >
-      <i class="tiny material-icons" (click)="onViewSettings()">dehaze</i> 
-    </div>
-  </div>    
+
+    @if (activeUser.email) {
+      <div class="col s1"  >
+        <i class="tiny material-icons" (click)="onViewSettings()">dehaze</i>
+      </div>
+    }
+  </div>
 
 </header>
 <router-outlet></router-outlet>

@@ -1,93 +1,118 @@
-<div class="card horizontal sectionHeader row | btn-color2">       
-    <div class="col s1 l4 rightDiv" (click)="onSectionExpandFav()"><i class="tiny material-icons">add_shopping_cart</i></div>
-    <div class="col s9 l3 noPadding" (click)="onSectionExpandFav()">{{sectionModel.name}}</div>			
-    <div class="col s1 l1 | rightDiv"><i  class="tiny material-icons" (click)="onSectionExpandFav()">{{expandSectionIcon()}}</i></div> 
-    <div class="col s1 l4" ></div>
-</div>	
+<div class="card horizontal sectionHeader row | btn-color2">
+  <div class="col s1 l4 rightDiv" (click)="onSectionExpandFav()"><i class="tiny material-icons">add_shopping_cart</i></div>
+  <div class="col s9 l3 noPadding" (click)="onSectionExpandFav()">{{sectionModel.name}}</div>
+  <div class="col s1 l1 | rightDiv"><i  class="tiny material-icons" (click)="onSectionExpandFav()">{{expandSectionIcon()}}</i></div>
+  <div class="col s1 l4" ></div>
+</div>
 
 <!-- PRODUCTS IN LIST -->
-<div *ngIf="presenter.itemsInList">
-    <div *ngFor="let item of sectionItems(presenter.itemsInList)">
-        <div *ngIf="item.product.sectionName.toUpperCase() == sectionModel.name.toUpperCase()">               
-            <app-product-in [item]=item [expandedItem]=expandedItem (expandItemEvent)="onItemExpanded($event)"></app-product-in>    
-        </div>
-    </div>
-    
-    <div *ngIf="(!presenter.itemsInList || presenter.itemsInList.length===0) && isExpandedFav" class="row sectionRow listRow">
+@if (presenter.itemsInList) {
+  <div>
+    @for (item of sectionItems(presenter.itemsInList); track item) {
+      <div>
+        @if (item.product.sectionName.toUpperCase() == sectionModel.name.toUpperCase()) {
+          <div>
+            <app-product-in [item]=item [expandedItem]=expandedItem (expandItemEvent)="onItemExpanded($event)"></app-product-in>
+          </div>
+        }
+      </div>
+    }
+    @if ((!presenter.itemsInList || presenter.itemsInList.length===0) && isExpandedFav) {
+      <div class="row sectionRow listRow">
         <div class="col s1 l4"></div>
         <div class="col s11 l4 sectionProduct | menuText">{{presenter.translator.getEMPADDCL()}}</div>
         <div class="col l4" ></div>
-    </div>
-</div>
+      </div>
+    }
+  </div>
+}
 
 
 <!-- TOP BAR -->
 
-<div  *ngIf="isExpandedFav" class="row listRow sectionProductMenu | topBar" (click)="onSectionExpandAll()" >
+@if (isExpandedFav) {
+  <div  class="row listRow sectionProductMenu | topBar" (click)="onSectionExpandAll()" >
     <div class="col s1 l4 | sectionProduct" (click)="onSectionExpandAll()"></div>
-    <div class="col s9 l3 | sectionProduct | switch | btn-color1 | leftBorder" (click)="onSectionExpandAll()">    
-        <label class="menuText fgAntiColor2">
-            {{presenter.translator.getFAVOURITES()}}
-            <input type="checkbox" [ngModel]="isExpandedAll" (click)="onSectionExpandAll()">
-         
-            <span class="lever"></span>
-            {{presenter.translator.getALL()}}
-        </label>              
+    <div class="col s9 l3 | sectionProduct | switch | btn-color1 | leftBorder" (click)="onSectionExpandAll()">
+      <label class="menuText fgAntiColor2">
+        {{presenter.translator.getFAVOURITES()}}
+        <input type="checkbox" [ngModel]="isExpandedAll" (click)="onSectionExpandAll()">
+        <span class="lever"></span>
+        {{presenter.translator.getALL()}}
+      </label>
     </div>
     <div class="col s1 l1 | sectionProduct | btn-color1 | rightBorder | rightDiv" (click)="onSectionExpandFav()">
-        <i class="tiny material-icons">clear</i>
-    </div>    
+      <i class="tiny material-icons">clear</i>
+    </div>
     <div class="col s1 l4 | sectionProduct">
     </div>
-</div>
+  </div>
+}
 
 <!-- FAVOURITES -->
 
-<div *ngIf="isExpandedFav">      
-    <div *ngIf="presenter.itemsNotInList">
-        <div *ngFor="let item of favItems(sectionItems(presenter.itemsNotInList))">        
-            <app-product-out [item]=item [expandedItem]=expandedItem (expandItemEvent)="onItemExpanded($event)"></app-product-out>                
-        </div>    
-    </div>
-
+@if (isExpandedFav) {
+  <div>
+    @if (presenter.itemsNotInList) {
+      <div>
+        @for (item of favItems(sectionItems(presenter.itemsNotInList)); track item) {
+          <div>
+            <app-product-out [item]=item [expandedItem]=expandedItem (expandItemEvent)="onItemExpanded($event)"></app-product-out>
+          </div>
+        }
+      </div>
+    }
     <!-- NO FAVOURITES -->
-    <div *ngIf="presenter.itemsNotInList">
-        <div *ngIf="noFavItems(sectionItems(presenter.itemsNotInList)).length==0 && !isExpandedAll" class="row noFavRow listRow">
-            <div class="col s1 l4 | sectionProduct">            
+    @if (presenter.itemsNotInList) {
+      <div>
+        @if (noFavItems(sectionItems(presenter.itemsNotInList)).length==0 && !isExpandedAll) {
+          <div class="row noFavRow listRow">
+            <div class="col s1 l4 | sectionProduct">
             </div>
-            <div class="col s10 l4 | sectionProduct | menuText | leftBorder rightBorder" >    
-                ({{presenter.translator.getNOFAV()}})
+            <div class="col s10 l4 | sectionProduct | menuText | leftBorder rightBorder" >
+              ({{presenter.translator.getNOFAV()}})
             </div>
-            <div class="col s1 l4 | sectionProduct">            
-            </div>        
-        </div>    
-    </div>
-
-
-</div>
+            <div class="col s1 l4 | sectionProduct">
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+}
 
 
 <!-- ALL -->
-<div *ngIf="presenter.itemsNotInList">
-    <div *ngFor="let item of noFavItems(sectionItems(presenter.itemsNotInList))">
-        <div *ngIf="isExpandedAll">
-            <div *ngIf="item.product.sectionName.toUpperCase() == sectionModel.name.toUpperCase() && !item.product.favourite">
+@if (presenter.itemsNotInList) {
+  <div>
+    @for (item of noFavItems(sectionItems(presenter.itemsNotInList)); track item) {
+      <div>
+        @if (isExpandedAll) {
+          <div>
+            @if (item.product.sectionName.toUpperCase() == sectionModel.name.toUpperCase() && !item.product.favourite) {
+              <div>
                 <app-product-out [item]=item [expandedItem]=expandedItem (expandItemEvent)="onItemExpanded($event)"></app-product-out>
-            </div>
-        </div>
-    </div>    
-</div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+}
 
 <!-- BLANK -->
 
 
-<div *ngIf="sectionExpanded()" class="row sectionRow listRow | italic | height60">
-    <div class="col s1 l4 | sectionProduct">            
+@if (sectionExpanded()) {
+  <div class="row sectionRow listRow | italic | height60">
+    <div class="col s1 l4 | sectionProduct">
     </div>
-    <div class="col s10 l4 | sectionProduct | centeredDiv | topBorder" >    
-        <a class="ripple2 btn-color2 btn-small" (click)="onCreateProduct()">{{presenter.translator.getNEWPRODUCT()}}</a>
+    <div class="col s10 l4 | sectionProduct | centeredDiv | topBorder" >
+      <a class="ripple2 btn-color2 btn-small" (click)="onCreateProduct()">{{presenter.translator.getNEWPRODUCT()}}</a>
     </div>
-    <div class="col s1 l4 | sectionProduct">            
-    </div>     
-</div>   
+    <div class="col s1 l4 | sectionProduct">
+    </div>
+  </div>
+}
 

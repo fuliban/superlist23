@@ -1,31 +1,35 @@
 <div class="productBox card horizontal" (click)="onItemClick(item)">
-    <div class="flexGrow1">
-        <div>
-            <div class="row imgRowBox">
-                <div class="col s5 | noPadding imgProductBox">						
-                    <img *ngIf="imgProduct(item.product)!=''" class="imgProduct" src="{{imgProduct(item.product)}}">
-                    <div *ngIf="imgProduct(item.product)==''" class="imgProduct altImage centeredDiv">
-                        <div>{{item.product.code | slice:0:2}}</div>
-                    </div>
-                </div>
-                <div class="noPadding col s7" >                                                                          
-                    <div class="row">
-                        <div class ="textRowBox col s12">                    
-                            <div>
-                                <p >{{item.product.description | twolinesdesc:item.product.description}}</p>
-                            </div>                                                       
-                        </div>   
-                    </div>
-                    
-
-                    <div class="row subTextRowBox fgEspColor1">                
-                          <div >
-                            {{(item.quantity || 0 )>1?item.quantity + ' ' + presenter.translator.getUNITS():''}}
-                          </div>                                
-                    </div> 
-
-                </div>
+  <div class="flexGrow1">
+    <div>
+      <div class="row imgRowBox">
+        <div class="col s5 | noPadding imgProductBox">
+          @if (imgProduct(item.product)!='') {
+            <img class="imgProduct" src="{{imgProduct(item.product)}}">
+          }
+          @if (imgProduct(item.product)=='') {
+            <div class="imgProduct altImage centeredDiv">
+              <div>{{item.product.code | slice:0:2}}</div>
             </div>
-        </div>            
-    </div>                
+          }
+        </div>
+        <div class="noPadding col s7" >
+          <div class="row">
+            <div class ="textRowBox col s12">
+              <div>
+                <p >{{item.product.description | twolinesdesc:item.product.description}}</p>
+              </div>
+            </div>
+          </div>
+
+
+          <div class="row subTextRowBox fgEspColor1">
+            <div >
+              {{(item.quantity || 0 )>1?item.quantity + ' ' + presenter.translator.getUNITS():''}}
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

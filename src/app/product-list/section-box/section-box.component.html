@@ -1,13 +1,15 @@
 
-<div *ngIf="sectionFilter(presenter.itemsInList).length>0">
-    <h5>{{sectionModel.name}}</h5>  
-</div>
+@if (sectionFilter(presenter.itemsInList).length>0) {
+  <div>
+    <h5>{{sectionModel.name}}</h5>
+  </div>
+}
 
 
-<div class="sectionBox">    
-  
-<ng-container *ngFor="let item of sectionFilter(presenter.itemsInList)">
+<div class="sectionBox">
+
+  @for (item of sectionFilter(presenter.itemsInList); track item) {
     <app-product-box [item]=item></app-product-box>
-  </ng-container>               
+  }
 
 </div>

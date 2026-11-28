@@ -1,69 +1,62 @@
-<ng-template #loading>
-    <div class="center | loading">
-      <div class="preloader-wrapper big active">
-        <div class="spinner-layer spinner-blue-only">
-          <div class="circle-clipper left">
-            <div class="circle"></div>
-          </div><div class="gap-patch">
-            <div class="circle"></div>
-          </div><div class="circle-clipper right">
-            <div class="circle"></div>
+
+
+@if (isLoading()) {
+  <div class="center | loading">
+    <div class="preloader-wrapper big active">
+      <div class="spinner-layer spinner-blue-only">
+        <div class="circle-clipper left">
+          <div class="circle"></div>
+        </div><div class="gap-patch">
+        <div class="circle"></div>
+      </div><div class="circle-clipper right">
+      <div class="circle"></div>
+    </div>
+  </div>
+</div>
+</div>
+}
+@if (!isLoading()) {
+  <div>
+    @if (userLogged()) {
+      <nav>
+        <div class="btn-color2 nav-wrapper">
+          <div class="spaceAroundDiv">
+            <ul id="nav-mobile" >
+              <a class="ripple1 btn-color1 btn-small" (click)="onListMode()"><i class="material-icons left">format_list_bulleted</i>{{presenter.translator.getLIST()}} {{(numberOfItemsInList()>0)?'('+numberOfItemsInList()+')':''}}</a>
+              <a class="ripple1 btn-color1 btn-small" (click)="onBuyMode()"><i class="material-icons left">shopping_cart</i>{{presenter.translator.getBUY()}}</a>
+            </ul>
           </div>
         </div>
-      </div>  
-    </div>
-</ng-template>
-
-<div *ngIf="isLoading() then loading"></div>
-  <div *ngIf="!isLoading()">
-    <div *ngIf="userLogged(); then authenticated else guest">
-          
-      <!-- template will replace this div -->
-
-    </div>  
-</div>
+      </nav>
+      @if (presenter.getIsListViewMode()) {
+        <app-product-search></app-product-search>
+        @for (section of presenter.sections; track section) {
+          <div>
+            <app-section-list [sectionModel]=section [expandedSection]=expandedSection (expandSectionEvent)="onSectionExpanded($event)"></app-section-list>
+          </div>
+        }
+      } @else {
+        @for (section of presenter.sections; track section) {
+          <div>
+            <app-section-box  [sectionModel]=section></app-section-box>
+          </div>
+        }
+        <app-purchased-list></app-purchased-list>
+      }
+    } @else {
+      <app-login></app-login>
+    }
+  </div>
+}
 
 
 <!-- User NOT logged in -->
 
-<ng-template #guest>  
-  <app-login></app-login>
-</ng-template>
 
 <!-- User logged in -->
 
-<ng-template #authenticated>
-    <nav>
-      <div class="btn-color2 nav-wrapper">    
-        <div class="spaceAroundDiv">
-          <ul id="nav-mobile" >           
-          <a class="ripple1 btn-color1 btn-small" (click)="onListMode()"><i class="material-icons left">format_list_bulleted</i>{{presenter.translator.getLIST()}} {{(numberOfItemsInList()>0)?'('+numberOfItemsInList()+')':''}}</a>
-          <a class="ripple1 btn-color1 btn-small" (click)="onBuyMode()"><i class="material-icons left">shopping_cart</i>{{presenter.translator.getBUY()}}</a>        		                   
-          </ul>
-        </div>
-      </div>
-    </nav>  
-
-    <div *ngIf="presenter.getIsListViewMode() then listMode else buyMode">
-  </div> 
-</ng-template>
 
 
 
-<ng-template #buyMode>  
-  <div *ngFor="let section of presenter.sections">        
-    <app-section-box  [sectionModel]=section></app-section-box>          
-  </div>  
 
-  <app-purchased-list></app-purchased-list>
-</ng-template>
-
-<ng-template #listMode>    
-  <app-product-search></app-product-search>  
-
-  <div *ngFor="let section of presenter.sections">  
-    <app-section-list [sectionModel]=section [expandedSection]=expandedSection (expandSectionEvent)="onSectionExpanded($event)"></app-section-list>      
-  </div>     
-
-</ng-template>
 

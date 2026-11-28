@@ -1,100 +1,101 @@
 <!-- PRODUCT -->
 
 <div>
-    <div class="row sectionRow listRow" (click)="onExpandItem()">										
-        <div class="col s1 l4 inList sectionProduct | menuText | rightDiv | noPadding">   
-            {{(item.quantity==undefined || item.quantity >1)?item.quantity:''}}
-        </div>
-
-        <div class="col s9 l3 inList sectionProduct"> 
-            <div class="italic bold">
-                {{item.product.description}}
-            </div>
-        </div>
-
-        <div class="col s1 l1 sectionProduct | rightDiv">
-            <div class="inList">
-                <i class="tiny material-icons">{{expandProductIcon()}}</i>
-            </div>
-        </div>
-        <div class="col s1 l4"></div>
+  <div class="row sectionRow listRow" (click)="onExpandItem()">
+    <div class="col s1 l4 inList sectionProduct | menuText | rightDiv | noPadding">
+      {{(item.quantity==undefined || item.quantity >1)?item.quantity:''}}
     </div>
+
+    <div class="col s9 l3 inList sectionProduct">
+      <div class="italic bold">
+        {{item.product.description}}
+      </div>
+    </div>
+
+    <div class="col s1 l1 sectionProduct | rightDiv">
+      <div class="inList">
+        <i class="tiny material-icons">{{expandProductIcon()}}</i>
+      </div>
+    </div>
+    <div class="col s1 l4"></div>
+  </div>
 </div>
 
 <!-- MENU -->
 
 
-<div *ngIf="bExpanded">
+@if (bExpanded) {
+  <div>
     <div class="row menuRow listRow sectionProductMenu">
-        <div class="col s2 l4">                  
-        </div>        
-        <div class="col s2 l1 sectionProduct">
-            <a class="ripple2 btn-color2 btn-small" (click)="decreaseQuantity()">-</a>                      
-        </div>
-        <div class="col s2 l1 fgColor2 sectionProduct | menuText">
-            {{item.quantity | quantity}} {{presenter.translator.getUNITS()}}
-        </div>
-        <div class="col s2 l1 sectionProduct">
-            <a class="ripple2 btn-color2 btn-small" (click)="increaseQuantity()">+</a>                     
-        </div>
-        <div class="col s4 l4">                     
-        </div>
-    </div> 
-
-    <div class="row menuRow listRow sectionProductMenu">
-        <div class="col s2 l4">                  
-        </div>        
-        <div class="col s1 l1 sectionProduct | rightDiv">
-            <div>
-                <a routerLink="/product/{{item.product.code}}"><i class="tiny material-icons sectionProductEdit">edit</i></a>
-            </div>                        
-        </div>
-        <div class="col s9 l3 inList sectionProduct">
-            <div >
-                <a class="inList | menuText" routerLink="/product/{{item.product.code}}">{{presenter.translator.getEDITPROD()}}</a>
-            </div>                        
-        </div>
-        <div class="col s4 l4">                     
-        </div>
-
-    </div> 
-
-    <div class="row menuRow listRow sectionProductMenu" (click)="onProductRemove(item)">
-        <div class="col s2 l4">                  
-        </div>
-        <div class="col s1 l1 inList sectionProduct | rightDiv">
-            <div>							
-                <i class="tiny material-icons sectionProductEdit">delete</i>
-            </div>						
-        </div>
-        <div class="col s9 l3 inList sectionProduct">
-            <div>							
-                <a href="javascript:void(0)" class="menuText">{{presenter.translator.getREMOVLIST()}}</a>
-            </div>						
-        </div>
-        <div class="col s4 l4">                     
-        </div>
-
+      <div class="col s2 l4">
+      </div>
+      <div class="col s2 l1 sectionProduct">
+        <a class="ripple2 btn-color2 btn-small" (click)="decreaseQuantity()">-</a>
+      </div>
+      <div class="col s2 l1 fgColor2 sectionProduct | menuText">
+        {{item.quantity | quantity}} {{presenter.translator.getUNITS()}}
+      </div>
+      <div class="col s2 l1 sectionProduct">
+        <a class="ripple2 btn-color2 btn-small" (click)="increaseQuantity()">+</a>
+      </div>
+      <div class="col s4 l4">
+      </div>
     </div>
-
+    <div class="row menuRow listRow sectionProductMenu">
+      <div class="col s2 l4">
+      </div>
+      <div class="col s1 l1 sectionProduct | rightDiv">
+        <div>
+          <a routerLink="/product/{{item.product.code}}"><i class="tiny material-icons sectionProductEdit">edit</i></a>
+        </div>
+      </div>
+      <div class="col s9 l3 inList sectionProduct">
+        <div >
+          <a class="inList | menuText" routerLink="/product/{{item.product.code}}">{{presenter.translator.getEDITPROD()}}</a>
+        </div>
+      </div>
+      <div class="col s4 l4">
+      </div>
+    </div>
+    <div class="row menuRow listRow sectionProductMenu" (click)="onProductRemove(item)">
+      <div class="col s2 l4">
+      </div>
+      <div class="col s1 l1 inList sectionProduct | rightDiv">
+        <div>
+          <i class="tiny material-icons sectionProductEdit">delete</i>
+        </div>
+      </div>
+      <div class="col s9 l3 inList sectionProduct">
+        <div>
+          <a href="javascript:void(0)" class="menuText">{{presenter.translator.getREMOVLIST()}}</a>
+        </div>
+      </div>
+      <div class="col s4 l4">
+      </div>
+    </div>
     <div class="row menuRow listRow sectionProductMenu" (click)="onChangeFavourite(item.product)">
-        <div class="col s2 l4">                  
+      <div class="col s2 l4">
+      </div>
+      <div class="col s1 l1 inList sectionProduct | rightDiv">
+        <div>
+          <i class="tiny material-icons sectionProductEdit">{{item.product.favourite | changefavourite:item.product.favourite}}</i>
         </div>
-        <div class="col s1 l1 inList sectionProduct | rightDiv">
-            <div>							
-                <i class="tiny material-icons sectionProductEdit">{{item.product.favourite | changefavourite:item.product.favourite}}</i>
-            </div>					
-        </div>
-        <div class="col s9 l3 inList | menuText | sectionProduct">
-            <div *ngIf="item.product.favourite">							
-                <a href="javascript:void(0)" class="menuText">{{presenter.translator.getMARKNOFAV()}}</a>
-            </div>					
-            <div *ngIf="!item.product.favourite">							
-                <a href="javascript:void(0)" class="menuText">{{presenter.translator.getMARKFAV()}}</a>
-            </div>					
-        </div>
-        <div class="col s4 l4">                     
-        </div>
-    </div>         
-</div>
+      </div>
+      <div class="col s9 l3 inList | menuText | sectionProduct">
+        @if (item.product.favourite) {
+          <div>
+            <a href="javascript:void(0)" class="menuText">{{presenter.translator.getMARKNOFAV()}}</a>
+          </div>
+        }
+        @if (!item.product.favourite) {
+          <div>
+            <a href="javascript:void(0)" class="menuText">{{presenter.translator.getMARKFAV()}}</a>
+          </div>
+        }
+      </div>
+      <div class="col s4 l4">
+      </div>
+    </div>
+  </div>
+}
 
