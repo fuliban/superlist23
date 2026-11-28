@@ -15,7 +15,6 @@ Requires **Node >= 24.15** (Angular 22 engines). `package-lock.json` is written 
 - `npm run watch`: development build in watch mode
 - `npm test` (`ng test`): Vitest with jsdom (`@angular/build:unit-test` builder, built from the `testing` build configuration in `angular.json`). Single run: `ng test --watch=false`. Spec globals come from `vitest/globals`, so use `toBe(true)` rather than Jasmine's `toBeTrue()`, and `vi.fn()`/`vi.spyOn` rather than `jasmine.createSpy`/`spyOn`.
 - Single spec: `ng test --include src/path/to/file.spec.ts`
-- `README.md` is the stale Angular CLI 15 boilerplate (it still mentions Karma), so trust this file over it.
 - No linter is configured. The production build warns that the 500 kB initial budget is exceeded (~710 kB); that warning is known.
 
 ## Deployment

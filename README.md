@@ -1,27 +1,72 @@
 # Superlist23
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.1.5.
+Aplicación web de lista de la compra. Cada usuario entra con su cuenta de Google y tiene sus propios productos, organizados en secciones.
 
-## Development server
+- **Modo lista:** buscar productos y añadirlos a la lista, con favoritos por sección.
+- **Modo compra:** marcar los productos como comprados. Los comprados en los últimos 30 minutos se pueden recuperar.
+- **Secciones:** crear, renombrar y ordenar las secciones del supermercado.
+- **Idioma:** español (por defecto) e inglés, desde los ajustes.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Tecnología
 
-## Code scaffolding
+- Angular 22 con NgModules y zone.js
+- Firebase 9 (SDK modular): Firestore y autenticación con Google
+- Materialize CSS (solo la hoja de estilos, cargada desde un CDN)
+- Vitest con jsdom para los tests
+- Firebase Hosting para el despliegue
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Requisitos
 
-## Build
+- Node.js 24.15 o superior y npm 11. Con npm 10, `npm ci` rechaza `package-lock.json`.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Desarrollo
 
-## Running unit tests
+```bash
+npm ci
+npm start        # servidor de desarrollo en http://localhost:4200
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+> **Atención:** las dos configuraciones de entorno (`environment.ts` y `environment.development.ts`) apuntan al proyecto de Firebase de **producción**. En local se leen y escriben datos reales.
 
-## Running end-to-end tests
+| Comando | Qué hace |
+| --- | --- |
+| `npm start` | Servidor de desarrollo (Vite) |
+| `npm run build` | Build de producción en `dist/superlist23/browser` |
+| `npm run watch` | Build de desarrollo que se regenera al guardar |
+| `npm test` | Tests con Vitest en modo watch |
+| `npx ng test --watch=false` | Tests una sola vez |
+| `npx ng test --include src/ruta/al/fichero.spec.ts` | Un solo fichero de tests |
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+El build de producción avisa de que el bundle inicial supera el presupuesto de 500 kB; es un aviso conocido.
 
-## Further help
+## Despliegue
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+La aplicación se publica en Firebase Hosting (proyecto `superlist02`) mediante GitHub Actions:
+
+- **Pull request:** se publica una preview en un canal temporal (7 días) y la URL aparece como comentario en el PR.
+- **Push a `main`:** se publica directamente en **producción**.
+
+Despliegue manual con la CLI de Firebase:
+
+```bash
+npx firebase-tools hosting:channel:deploy preview --expires 7d   # preview
+npx firebase-tools hosting:clone superlist02:preview superlist02:live   # pasar la preview a producción
+```
+
+## Arquitectura
+
+El código sigue una arquitectura limpia (hexagonal):
+
+| Carpeta | Contenido |
+| --- | --- |
+| `src/app/` | Componentes, pipes, rutas y `AppModule` |
+| `src/domain/` | Modelos, repositorios abstractos, casos de uso y entidades de estado, sin dependencias de Angular ni Firebase |
+| `src/data/` | Implementaciones de los repositorios con Firestore |
+| `src/context/products/` | Contexto propio para la gestión de productos |
+| `src/infrastructure/` | Autenticación, presentador para las plantillas y traducciones |
+
+Los datos fluyen desde Firestore (`onSnapshot`) hacia los repositorios, los casos de uso y las entidades, y de ahí al presentador que usan las plantillas.
+
+En Firestore los datos se guardan por usuario: `users/{uid}/products`, `users/{uid}/sections` y `users/{uid}/historical`.
+
+Hay más detalle sobre la arquitectura y las convenciones del código en [CLAUDE.md](CLAUDE.md).
