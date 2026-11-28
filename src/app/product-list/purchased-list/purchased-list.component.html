@@ -5,7 +5,7 @@
     </div>
   }
 
-  @for (item of productsSortedByLastBuy(presenter.itemsRecentlyPurchased); track item) {
+  @for (item of productsSortedByLastBuy(presenter.itemsRecentlyPurchased); track item.product.uid) {
     <div  class="row">
       <div class="col s1 l1">
         <label>
