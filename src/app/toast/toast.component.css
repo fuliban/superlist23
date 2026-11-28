@@ -1,4 +1,6 @@
-/* Same look as the Materialize toasts the app used before. */
+/* Same look as the Materialize toasts the app used before. The class is not
+   called "toast": materialize.css (still loaded from the CDN) styles .toast with
+   position: relative; top: 35px, which pushed the toast below the bottom edge on mobile. */
 .toastContainer {
   position: fixed;
   z-index: 10000;
@@ -11,11 +13,13 @@
   pointer-events: none;
 }
 
-.toast {
+.appToast {
   pointer-events: auto;
   cursor: pointer;
   width: 100%;
+  margin-top: 10px;
   min-height: 48px;
+  line-height: 1.5em;
   display: flex;
   align-items: center;
   padding: 10px 25px;
@@ -38,9 +42,8 @@
     max-width: 86%;
   }
 
-  .toast {
+  .appToast {
     width: auto;
-    margin-top: 10px;
     border-radius: 2px;
   }
 }

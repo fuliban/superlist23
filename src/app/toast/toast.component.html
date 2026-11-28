@@ -1,5 +1,5 @@
 <div class="toastContainer" role="status" aria-live="polite">
   @for (toast of toastService.toasts; track toast.id) {
-    <div class="toast" (click)="toastService.dismiss(toast.id)">{{toast.text}}</div>
+    <div class="appToast"(click)="toastService.dismiss(toast.id)">{{toast.text}}</div>
   }
 </div>
