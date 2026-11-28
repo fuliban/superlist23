@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { take } from 'rxjs';
@@ -18,6 +18,7 @@ declare var M:any;
     selector: 'app-section-detail',
     templateUrl: './section-detail.component.html',
     styleUrls: ['./section-detail.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SectionDetailComponent implements OnInit {

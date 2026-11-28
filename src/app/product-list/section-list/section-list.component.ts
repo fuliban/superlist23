@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 
 import { Router } from '@angular/router';
@@ -13,6 +13,7 @@ import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter
     selector: 'app-section-list',
     templateUrl: './section-list.component.html',
     styleUrls: ['./section-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SectionListComponent {

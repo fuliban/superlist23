@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
@@ -6,6 +6,7 @@ import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter
     selector: 'app-settings',
     templateUrl: './settings.component.html',
     styleUrls: ['./settings.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class SettingsComponent {

@@ -1,4 +1,4 @@
-import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy } from '@angular/core';
+import { Component, ViewChild, ElementRef, AfterViewInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription, take } from 'rxjs';
 
 import { ItemModel } from 'src/domain/models/item-model';
@@ -16,6 +16,7 @@ declare var M: any;
     selector: 'app-product-search',
     templateUrl: './product-search.component.html',
     styleUrls: ['./product-search.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProductSearchComponent implements AfterViewInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component,Input,Output,EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter, ChangeDetectionStrategy } from '@angular/core';
 
 
 
@@ -17,6 +17,7 @@ declare var M:any;
     selector: 'app-product-in',
     templateUrl: './product-in.component.html',
     styleUrls: ['./product-in.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProductInComponent {

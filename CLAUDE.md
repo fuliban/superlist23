@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Superlist23 is a shopping-list web app: Angular 21 with NgModules (a single `AppModule`; every component/pipe has `standalone: false`), Firebase 9 modular SDK (Firestore + Google Auth) and Materialize CSS. Templates use the `@if`/`@for` control flow. The app still runs on zone.js: `src/main.ts` passes `provideZoneChangeDetection()` explicitly, since Angular 21 defaults to zoneless. Code comments and TODOs are often in Spanish.
+Superlist23 is a shopping-list web app: Angular 22 with NgModules (a single `AppModule`; every component/pipe has `standalone: false`), Firebase 9 modular SDK (Firestore + Google Auth) and Materialize CSS. Templates use the `@if`/`@for` control flow. The app still runs on zone.js: `src/main.ts` passes `provideZoneChangeDetection()` explicitly, since Angular defaults to zoneless. Angular 22 made OnPush the default, so every component declares `changeDetection: ChangeDetectionStrategy.Eager` (keep it on new components: they mutate fields from Subjects and rely on zone.js). Code comments and TODOs are often in Spanish.
 
-Requires **Node 24** (Angular 22 will need >=24.15). `package-lock.json` is written by npm 11; npm 10 (Node 22) rejects it in `npm ci`.
+Requires **Node >= 24.15** (Angular 22 engines). `package-lock.json` is written by npm 11; npm 10 (Node 22) rejects it in `npm ci`. TypeScript 6 no longer accepts `baseUrl`; the absolute `src/...` imports resolve through `paths` in `tsconfig.json`.
 
 ## Commands
 

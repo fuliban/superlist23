@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { AuthInfrService } from 'src/infrastructure/auth-infr.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
@@ -9,6 +9,7 @@ declare var M: any;
     selector: 'app-login',
     templateUrl: './login.component.html',
     styleUrls: ['./login.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class LoginComponent {

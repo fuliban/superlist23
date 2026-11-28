@@ -1,4 +1,4 @@
-import { Component,Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 
 import { ItemModel } from 'src/domain/models/item-model';
@@ -13,6 +13,7 @@ import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter
     selector: 'app-product-box',
     templateUrl: './product-box.component.html',
     styleUrls: ['./product-box.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class ProductBoxComponent {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { take } from 'rxjs';
 
 import { ItemModel } from 'src/domain/models/item-model';
@@ -15,6 +15,7 @@ declare var M: any;
     selector: 'app-purchased-list',
     templateUrl: './purchased-list.component.html',
     styleUrls: ['./purchased-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class PurchasedListComponent {

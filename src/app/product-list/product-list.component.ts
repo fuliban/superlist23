@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 
@@ -9,6 +9,7 @@ import { SectionModel } from 'src/domain/models/section-model';
     selector: 'app-product-list',
     templateUrl: './product-list.component.html',
     styleUrls: ['./product-list.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 

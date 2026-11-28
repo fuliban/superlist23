@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { Subscription, take } from 'rxjs';
@@ -15,6 +15,7 @@ declare var M:any;
     selector: 'app-admin-sections',
     templateUrl: './admin-sections.component.html',
     styleUrls: ['./admin-sections.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
     standalone: false
 })
 export class AdminSectionsComponent implements OnInit, OnDestroy {
