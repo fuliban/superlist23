@@ -8,6 +8,7 @@ import { ItemsNotInActiveList } from 'src/domain/entities/items-not-in-active-li
 import { HistoricRepository } from 'src/domain/repositories/historic.repository';
 import { DataModuleService } from 'src/data/data.module.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
+import { foldText } from 'src/base/utils/text';
 
 // How often each product is bought, most frequent first.
 @Component({
@@ -22,6 +23,8 @@ export class FrequentProductsComponent implements OnInit, OnDestroy {
   products?:FrequentProduct[];
   // Code of the product whose recent purchases are shown, if any.
   expanded?:string;
+  // Text typed in the search box; empty shows every product.
+  query:string='';
 
   private subscription?:Subscription;
 
@@ -45,6 +48,17 @@ export class FrequentProductsComponent implements OnInit, OnDestroy {
   // Closes the Firestore listener.
   ngOnDestroy(): void {
     this.subscription?.unsubscribe();
+  }
+
+  // The products whose name contains the search text, ignoring case and accents.
+  visibleProducts(): FrequentProduct[] {
+    const folded=foldText(this.query.trim());
+    if (!folded) return this.products ?? [];
+    return (this.products ?? []).filter(product=>foldText(product.description).includes(folded));
+  }
+
+  clearSearch() {
+    this.query='';
   }
 
   // Shows or hides the product's recent purchases; one product at a time.

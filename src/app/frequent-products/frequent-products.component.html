@@ -1,8 +1,24 @@
 <div class="frequentPage">
-  <h5>{{presenter.translator.getFREQUENT()}}</h5>
+  <h5>{{presenter.translator.getFREQUENT() | uppercase}}</h5>
+
+  @if (products?.length) {
+    <div class="searchBox">
+      <i class="material-icons fgColor1 searchIcon">search</i>
+      <input type="text" class="searchInput" autocomplete="off"
+             [placeholder]="presenter.translator.getFINDPROD()"
+             [attr.aria-label]="presenter.translator.getFINDPROD()"
+             [(ngModel)]="query" (keydown.escape)="clearSearch()">
+      @if (query) {
+        <button type="button" class="clearButton" [attr.aria-label]="presenter.translator.getSHOWALL()"
+                [title]="presenter.translator.getSHOWALL()" (click)="clearSearch()">
+          <i class="material-icons">clear</i>
+        </button>
+      }
+    </div>
+  }
 
   @if (products) {
-    @for (product of products; track product.productcode) {
+    @for (product of visibleProducts(); track product.productcode) {
       <div class="frequentEntry">
         <div class="summary" role="button" tabindex="0" [attr.aria-expanded]="isExpanded(product)"
              (click)="toggle(product)" (keydown.enter)="toggle(product)">
@@ -30,7 +46,12 @@
         }
       </div>
     } @empty {
-      <p class="empty">{{presenter.translator.getNOFREQUENT()}}</p>
+      @if (products.length) {
+        <p class="empty">{{presenter.translator.getNOMATCH()}}</p>
+        <a class="ripple1 btn-color1 btn-small" (click)="clearSearch()">{{presenter.translator.getSHOWALL()}}</a>
+      } @else {
+        <p class="empty">{{presenter.translator.getNOFREQUENT()}}</p>
+      }
     }
   }
 </div>

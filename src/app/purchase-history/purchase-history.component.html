@@ -1,5 +1,5 @@
 <div class="historyPage">
-  <h5>{{presenter.translator.getHISTORY()}}</h5>
+  <h5>{{presenter.translator.getHISTORY() | uppercase}}</h5>
 
   @if (entries) {
     @for (entry of entries; track $index) {

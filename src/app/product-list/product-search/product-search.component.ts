@@ -9,6 +9,7 @@ import { HistoricRepository } from 'src/domain/repositories/historic.repository'
 import { DataModuleService } from 'src/data/data.module.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 import { ToastService } from 'src/app/toast/toast.service';
+import { foldText } from 'src/base/utils/text';
 
 // One suggestion, split around the matched text so the template can highlight it.
 export interface Suggestion {
@@ -16,11 +17,6 @@ export interface Suggestion {
 	before: string;
 	match: string;
 	after: string;
-}
-
-// Lowercase without accents, so "limon" finds "Limón".
-export function foldText(text:string): string {
-	return text.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 }
 
 // Products whose description contains the query, once it has at least minLength characters.

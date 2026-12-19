@@ -25,6 +25,8 @@ export interface Translator {
     getEVERYDAYS(days:number):string
     getLASTPURCHASE(daysAgo:number):string
     getDAYSAFTER(days:number):string
+    getNOMATCH():string
+    getSHOWALL():string
     getIMAGEURL():string
     getLOADINGPROD():string
     getLOGINGOO():string

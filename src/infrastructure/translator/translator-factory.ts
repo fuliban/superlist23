@@ -112,6 +112,14 @@ export abstract class TranslatorFactory {
         const t=this.createTranslator()
         return t.getDAYSAFTER(days)
     }
+    getNOMATCH():string{
+        const t=this.createTranslator()
+        return t.getNOMATCH()
+    }
+    getSHOWALL():string{
+        const t=this.createTranslator()
+        return t.getSHOWALL()
+    }
     getIMAGEURL():string{
         const t=this.createTranslator()
         return t.getIMAGEURL()
