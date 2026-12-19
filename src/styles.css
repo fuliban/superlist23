@@ -9,6 +9,7 @@
     --bg: #F3F4F6;              /* page background: soft ash grey, softer than pure white */
     --surface: #FFFFFF;         /* raised surfaces: open accordions, menus, inputs */
     --header: #1F2937;          /* headers and main bars: dark graphite */
+    --toolbar: #374151;         /* bar of the List / Buy tabs, a step lighter than the header */
     --category: #374151;        /* section (category) bars: charcoal */
     --card: #4B5563;            /* product cards of the buy mode: slate */
     --accent: #C2410C;          /* primary buttons, favourites, active tab: warm terracotta */
