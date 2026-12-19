@@ -1,5 +1,6 @@
 export interface HistoricModel {
     productid:string,
+    productcode:string,
     userid:string,
     date:Date
 }

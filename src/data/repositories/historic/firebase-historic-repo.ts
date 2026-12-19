@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import { FirebaseApp, initializeApp } from "firebase/app";
-import { Firestore, collection, doc, getDocs, getFirestore, query, setDoc, where, writeBatch } from "firebase/firestore";
+import { Firestore, Timestamp, collection, doc, getDocs, getFirestore, limit, onSnapshot, orderBy, query, setDoc, where, writeBatch } from "firebase/firestore";
+import { HistoricModel } from "src/domain/models/historic-model";
 import { Observable } from "rxjs";
 import { HistoricRepository } from "src/domain/repositories/historic.repository";
 import { HistoricRepoMapper } from "./mapper/historic-repo-mapper";
@@ -52,6 +53,23 @@ export class FirebaseHistoricRepo implements HistoricRepository {
             }).then(()=>{
                 observer.next(true)
             }).catch(()=>observer.next(false))
+        })
+    }
+
+    getRecentHistorical(params: { userid: string, limit: number }): Observable<HistoricModel[]> {
+        return new Observable<HistoricModel[]>(observer=> {
+            const q = query(collection(this.db, `users/${params.userid}/historical`), orderBy('date', 'desc'), limit(params.limit));
+            return onSnapshot(q, snapshot=>{
+                observer.next(snapshot.docs.map(record=>{
+                    const data = record.data();
+                    return this.mapper.mapFrom({
+                        productId: data['productId'],
+                        productCode: data['productCode'] ?? '',
+                        userid: data['userid'],
+                        date: data['date'] instanceof Timestamp ? data['date'].toDate() : new Date(data['date']),
+                    });
+                }));
+            }, error=>observer.error(error));
         })
     }
 }

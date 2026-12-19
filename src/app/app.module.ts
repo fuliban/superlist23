@@ -24,6 +24,7 @@ import { ProductDetailComponent } from './product-detail/product-detail.componen
 import { SectionDetailComponent } from './section-detail/section-detail.component';
 import { AdminSectionsComponent } from './admin-sections/admin-sections.component';
 import { SettingsComponent } from './settings/settings.component';
+import { PurchaseHistoryComponent } from './purchase-history/purchase-history.component';
 import { LogoutComponent } from './logout/logout.component';
 import { ToastComponent } from './toast/toast.component';
 
@@ -95,7 +96,8 @@ export const appServiceProvider= {
     ProductDetailComponent, 
     SectionDetailComponent, 
     AdminSectionsComponent, 
-    SettingsComponent, 
+    SettingsComponent,
+    PurchaseHistoryComponent,
     LogoutComponent,
     ToastComponent,
     TimeagoPipe, 

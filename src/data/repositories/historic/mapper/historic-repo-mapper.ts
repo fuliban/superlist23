@@ -11,6 +11,7 @@ export class HistoricRepoMapper {
     mapFrom(param: HistoricEntity): HistoricModel {
         return {
             productid:param.productId,
+            productcode:param.productCode,
             userid:param.userid,
             date:param.date
         }
@@ -20,7 +21,7 @@ export class HistoricRepoMapper {
             productId:param.productid,            
             userid: param.userid,
             date: param.date,
-            productCode:''
+            productCode:param.productcode
         }
     }
 }

@@ -84,6 +84,14 @@ export abstract class TranslatorFactory {
         const t=this.createTranslator()
         return t.getHOME()
     }
+    getHISTORY():string{
+        const t=this.createTranslator()
+        return t.getHISTORY()
+    }
+    getNOHISTORY():string{
+        const t=this.createTranslator()
+        return t.getNOHISTORY()
+    }
     getIMAGEURL():string{
         const t=this.createTranslator()
         return t.getIMAGEURL()

@@ -23,6 +23,10 @@ export class SettingsComponent {
     this.router.navigate(['/adminSections']);
   }
 
+  onPurchaseHistory() {
+    this.router.navigate(['/history']);
+  }
+
   onGoHome() {
     this.router.navigate(['/']);
   }

@@ -43,6 +43,7 @@ class InMemoryHistoricRepository extends HistoricRepository {
       !(r.productid === params.productid && r.userid === params.userid && r.date.getTime() === params.date.getTime()));
     return of(true);
   }
+  getRecentHistorical(): Observable<never[]> { return of([]); }
 }
 
 const purchasedItem = (lastBuy:Date | undefined): ItemModel => ({
