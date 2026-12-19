@@ -21,6 +21,11 @@
   margin: 0;
 }
 
+/* Same background as the page, not the white of the other inputs (styles.css). */
+.searchBox input.searchInput {
+  background-color: transparent;
+}
+
 .clearButton {
   display: flex;
   padding: 4px;

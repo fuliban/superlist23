@@ -20,8 +20,8 @@
 /* Product photo, or the first two letters of its code (PI, RE, CA...). */
 .thumb {
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
+    width: 42px;
+    height: 42px;
     border-radius: 4px;
     object-fit: cover;
 }
