@@ -32,24 +32,24 @@ table {
 	text-decoration: line-through;
 }
 
-/* List / Buy tabs on the header bar: the active one in the accent colour. */
+/* List / Buy tabs on the header bar: white with dark text; the active one is
+   underlined in the accent colour. */
 .tab,
-.tab:hover,
 .tab:focus {
-	background-color: transparent;
-	color: var(--text-on-dark);
+	background-color: var(--surface);
+	color: var(--header);
 	box-shadow: none;
 }
 
 .tab:hover {
-	background-color: var(--category);
+	background-color: var(--bg);
+	color: var(--header);
 }
 
 .tab.tabActive {
-	background-color: var(--accent);
+	box-shadow: inset 0 -3px 0 var(--accent);
 }
 
-.tab:active,
-.tab.tabActive:active {
-	background-color: var(--accent-pressed);
+.tab:active {
+	background-color: var(--border);
 }

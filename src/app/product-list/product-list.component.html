@@ -23,7 +23,7 @@
           <div class="spaceAroundDiv">
             <ul id="nav-mobile" >
               <a class="btn-small tab" [class.tabActive]="presenter.getIsListViewMode()" (click)="onListMode()"><i class="material-icons left">format_list_bulleted</i>{{presenter.translator.getLIST()}} {{(numberOfItemsInList()>0)?'('+numberOfItemsInList()+')':''}}</a>
-              <a class="btn-small tab" [class.tabActive]="!presenter.getIsListViewMode()" (click)="onBuyMode()"><i class="material-icons left">shopping_cart</i>{{presenter.translator.getBUY()}}</a>
+              <a class="btn-small tab" [class.tabActive]="!presenter.getIsListViewMode()" (click)="onBuyMode()"><i class="material-icons left fgAccent">shopping_cart</i>{{presenter.translator.getBUY()}}</a>
             </ul>
           </div>
         </div>
