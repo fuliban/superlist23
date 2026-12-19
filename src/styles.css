@@ -46,6 +46,15 @@ body {
     color: var(--text-on-dark);
 }
 
+/* Button text in Roboto (loaded from Google Fonts in index.html). */
+.btn,
+.btn-small,
+.btn-large,
+.btn-flat,
+button {
+    font-family: 'Roboto', sans-serif;
+}
+
 /* Primary buttons. */
 .btn-accent,
 .btn-accent:hover,
@@ -163,7 +172,6 @@ input:not([type]):not(.browser-default):focus:not([readonly]) {
 .listRow td{
     padding: 2px;
     color: var(--accent);
-    font-style: italic;
 }
 
 .listRow th{
@@ -194,10 +202,6 @@ input:not([type]):not(.browser-default):focus:not([readonly]) {
     font-family: 'Kufam', sans-serif;
     text-transform: uppercase;
     font-size: 11px;
-}
-
-.italic {
-    font-style: italic;
 }
 
 .bold {
