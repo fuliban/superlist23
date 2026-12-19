@@ -36,6 +36,7 @@ class FakeHistoricRepository extends HistoricRepository {
   createHistorical(): Observable<never> { return EMPTY; }
   deleteHistorical(): Observable<never> { return EMPTY; }
   getRecentHistorical(): Observable<never> { return EMPTY; }
+  getHistoricalSince(): Observable<never> { return EMPTY; }
 }
 
 class FakeListProductRepository extends ListProductRepository {

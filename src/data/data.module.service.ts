@@ -17,6 +17,7 @@ import { IncreaseQuantityUsecase } from 'src/domain/usecases/increase-quantity.u
 import { PurchaseProductUsecase } from 'src/domain/usecases/purchase-product.usecase';
 import { UndoPurchaseUsecase } from 'src/domain/usecases/undo-purchase.usecase';
 import { GetPurchaseHistoryUsecase } from 'src/domain/usecases/get-purchase-history.usecase';
+import { GetFrequentProductsUsecase } from 'src/domain/usecases/get-frequent-products.usecase';
 import { RemoveProductFromListUsecase } from 'src/domain/usecases/remove-product-from-list.usecase';
 import { UserLogin } from 'src/domain/usecases/user-login';
 import { UserLogoutUsecase } from 'src/domain/usecases/user-logout.usecase';
@@ -69,6 +70,9 @@ export class DataModuleService {
 
   getPurchaseHistoryFactory=(historicRepo:HistoricRepository, activeUser:ActiveUser, itemsInList:ItemsInActiveList, itemsNotInList:ItemsNotInActiveList)=>
     new GetPurchaseHistoryUsecase(historicRepo,activeUser,itemsInList,itemsNotInList)
+
+  getFrequentProductsFactory=(historicRepo:HistoricRepository, activeUser:ActiveUser, itemsInList:ItemsInActiveList, itemsNotInList:ItemsNotInActiveList)=>
+    new GetFrequentProductsUsecase(historicRepo,activeUser,itemsInList,itemsNotInList)
   
   constructor() { }
 }

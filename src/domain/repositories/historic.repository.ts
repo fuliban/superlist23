@@ -7,4 +7,6 @@ export abstract class HistoricRepository {
     abstract deleteHistorical(params:{productid:string, userid:string, date:Date}): Observable<boolean>
     // The most recent purchases, newest first; emits again whenever they change.
     abstract getRecentHistorical(params:{userid:string, limit:number}): Observable<HistoricModel[]>
+    // Every purchase from that date on, oldest first; emits again whenever they change.
+    abstract getHistoricalSince(params:{userid:string, since:Date}): Observable<HistoricModel[]>
 }

@@ -89,6 +89,20 @@ export class EnglishTranslator implements Translator {
     getNOHISTORY(): string {
         return "No purchases in the history yet";
     }
+    getFREQUENT(): string {
+        return "Frequent products";
+    }
+    getNOFREQUENT(): string {
+        return "No products bought on at least 3 different days in the last year yet";
+    }
+    getEVERYDAYS(days: number): string {
+        return days===1 ? "every day" : `every ${days} days`;
+    }
+    getLASTPURCHASE(daysAgo: number): string {
+        if (daysAgo===0) return "Last bought: today";
+        if (daysAgo===1) return "Last bought: yesterday";
+        return `Last bought: ${daysAgo} days ago`;
+    }
     getGOBACK(): string {
         return "Go Back";														
     }

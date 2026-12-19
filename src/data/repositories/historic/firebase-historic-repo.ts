@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { FirebaseApp, initializeApp } from "firebase/app";
-import { Firestore, Timestamp, collection, doc, getDocs, getFirestore, limit, onSnapshot, orderBy, query, setDoc, where, writeBatch } from "firebase/firestore";
+import { Firestore, Query, Timestamp, collection, doc, getDocs, getFirestore, limit, onSnapshot, orderBy, query, setDoc, where, writeBatch } from "firebase/firestore";
 import { HistoricModel } from "src/domain/models/historic-model";
 import { Observable } from "rxjs";
 import { HistoricRepository } from "src/domain/repositories/historic.repository";
@@ -57,8 +57,16 @@ export class FirebaseHistoricRepo implements HistoricRepository {
     }
 
     getRecentHistorical(params: { userid: string, limit: number }): Observable<HistoricModel[]> {
+        return this.listen(query(collection(this.db, `users/${params.userid}/historical`), orderBy('date', 'desc'), limit(params.limit)));
+    }
+
+    getHistoricalSince(params: { userid: string, since: Date }): Observable<HistoricModel[]> {
+        return this.listen(query(collection(this.db, `users/${params.userid}/historical`), where('date', '>=', params.since), orderBy('date', 'asc')));
+    }
+
+    // The query's records, again on every change; unsubscribing closes the listener.
+    private listen(q: Query): Observable<HistoricModel[]> {
         return new Observable<HistoricModel[]>(observer=> {
-            const q = query(collection(this.db, `users/${params.userid}/historical`), orderBy('date', 'desc'), limit(params.limit));
             return onSnapshot(q, snapshot=>{
                 observer.next(snapshot.docs.map(record=>{
                     const data = record.data();

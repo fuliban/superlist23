@@ -92,6 +92,20 @@ export class SpanishTranslator implements Translator {
     getNOHISTORY(): string {
         return "Todavía no hay compras en el historial";
     }
+    getFREQUENT(): string {
+        return "Productos frecuentes";
+    }
+    getNOFREQUENT(): string {
+        return "Todavía no hay productos comprados al menos 3 días distintos en el último año";
+    }
+    getEVERYDAYS(days: number): string {
+        return days===1 ? "cada día" : `cada ${days} días`;
+    }
+    getLASTPURCHASE(daysAgo: number): string {
+        if (daysAgo===0) return "Última compra: hoy";
+        if (daysAgo===1) return "Última compra: ayer";
+        return `Última compra: hace ${daysAgo} días`;
+    }
     getGOBACK(): string {
         return "Volver";											 
     }
