@@ -23,3 +23,7 @@
 i {
     vertical-align: middle;
 }
+/* Heart before the name of a favourite product. */
+.favHeart {
+    margin-right: 4px;
+}

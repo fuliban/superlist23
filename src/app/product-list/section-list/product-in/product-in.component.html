@@ -7,7 +7,10 @@
     </div>
 
     <div class="col s9 l3 inList sectionProduct">
-      <div class="bold">
+      <div>
+        @if (item.product.favourite) {
+          <i class="tiny material-icons fgAccent favHeart">favorite</i>
+        }
         {{item.product.description}}
       </div>
     </div>
