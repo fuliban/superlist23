@@ -5,11 +5,17 @@
 }
 
 .frequentEntry {
-  padding: 10px 0;
   border-bottom: 1px solid #80808069;
 }
 
-.main {
+.summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.main,
+.last,
+.purchases li {
   display: flex;
   justify-content: space-between;
   gap: 16px;
@@ -19,16 +25,30 @@
   overflow-wrap: anywhere;
 }
 
-.every {
+.every,
+.date,
+.gap {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
 
 .last,
+.gap,
 .empty {
   color: #757575;
 }
 
 .last {
+  align-items: center;
   font-size: 0.9rem;
+}
+
+.purchases {
+  margin: 0 0 10px;
+  padding-left: 16px;
+  font-size: 0.9rem;
+}
+
+.purchases li {
+  padding: 2px 0;
 }

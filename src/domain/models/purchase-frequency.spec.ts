@@ -46,6 +46,24 @@ describe('estimatePurchaseFrequencies', () => {
     expect(eggs.everyDays).toBeCloseTo(7, 6);
   });
 
+  it('keeps the 10 most recent purchases, newest first, with the days since the previous one', () => {
+    // 12 purchases every 3 days, plus a second one on the most recent day.
+    const daysAgo = [33, 30, 27, 24, 21, 18, 15, 12, 9, 6, 3, 0];
+    const records = [...daysAgo.map(d => bought('LECHE01', d)), bought('LECHE01', 0, 19)];
+
+    const [milk] = estimatePurchaseFrequencies(records, NOW);
+
+    expect(milk.recentPurchases.length).toBe(10);
+    expect(milk.recentPurchases[0].date).toEqual(at(0, 19));
+    expect(milk.recentPurchases.map(p => p.daysSincePrevious)).toEqual([0, 3, 3, 3, 3, 3, 3, 3, 3, 3]);
+  });
+
+  it('has no days since the previous purchase for the first one read', () => {
+    const [salt] = estimatePurchaseFrequencies([20, 10, 0].map(d => bought('SAL01', d)), NOW);
+
+    expect(salt.recentPurchases.map(p => p.daysSincePrevious)).toEqual([10, 10, undefined]);
+  });
+
   it('needs purchases on at least 3 different days', () => {
     expect(estimatePurchaseFrequencies([bought('SAL01', 30), bought('SAL01', 2)], NOW)).toEqual([]);
   });

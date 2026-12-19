@@ -106,6 +106,11 @@ export class SpanishTranslator implements Translator {
         if (daysAgo===1) return "Última compra: ayer";
         return `Última compra: hace ${daysAgo} días`;
     }
+    getDAYSAFTER(days: number): string {
+        if (days===0) return "mismo día";
+        if (days===1) return "1 día después";
+        return `${days} días después`;
+    }
     getGOBACK(): string {
         return "Volver";											 
     }

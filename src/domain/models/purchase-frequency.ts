@@ -11,7 +11,18 @@ export interface PurchaseFrequency {
     daysSinceLastPurchase:number;
     // Distinct days on which it was bought.
     purchaseDays:number;
+    // The most recent purchases (at most FREQUENCY_RECENT_PURCHASES), newest first, to check the estimate.
+    recentPurchases:RecentPurchase[];
 }
+
+export interface RecentPurchase {
+    date:Date;
+    // Calendar days since the previous purchase (0 on the same day); undefined for the first one read.
+    daysSincePrevious:number|undefined;
+}
+
+// How many recent purchases each PurchaseFrequency keeps.
+export const FREQUENCY_RECENT_PURCHASES=10;
 
 // How much history is read: older intervals would weigh almost nothing.
 export const FREQUENCY_WINDOW_DAYS=365;
@@ -69,6 +80,10 @@ export function estimatePurchaseFrequencies(records:HistoricModel[], now:Date): 
             lastPurchase:last.date,
             daysSinceLastPurchase:today-days[days.length-1],
             purchaseDays:days.length,
+            recentPurchases:sorted.map((record, i)=>({
+                date:record.date,
+                daysSincePrevious:i>0 ? dayNumber(record.date)-dayNumber(sorted[i-1].date) : undefined,
+            })).slice(-FREQUENCY_RECENT_PURCHASES).reverse(),
         });
     }
 
