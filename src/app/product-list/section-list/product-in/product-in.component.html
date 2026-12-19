@@ -6,12 +6,11 @@
       @if (item.product.favourite) {
         <i class="tiny material-icons fgAccent favHeart">favorite</i>
       }
-      {{(item.quantity==undefined || item.quantity >1)?item.quantity:''}}
     </div>
 
     <div class="col s9 l3 inList sectionProduct">
       <div>
-        {{item.product.description}}
+        {{item.product.description}}@if (item.quantity > 1) { ({{item.quantity}})}
       </div>
     </div>
 
