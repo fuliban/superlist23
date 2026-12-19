@@ -26,12 +26,12 @@
   padding: 4px;
   border: none;
   background: none;
-  color: #757575;
+  color: var(--text-secondary);
   cursor: pointer;
 }
 
 .frequentEntry {
-  border-bottom: 1px solid #80808069;
+  border-bottom: 1px solid var(--border);
 }
 
 .summary {
@@ -61,7 +61,7 @@
 .last,
 .gap,
 .empty {
-  color: #757575;
+  color: var(--text-secondary);
 }
 
 .last {

@@ -31,3 +31,25 @@ table {
 .completed {
 	text-decoration: line-through;
 }
+
+/* List / Buy tabs on the header bar: the active one in the accent colour. */
+.tab,
+.tab:hover,
+.tab:focus {
+	background-color: transparent;
+	color: var(--text-on-dark);
+	box-shadow: none;
+}
+
+.tab:hover {
+	background-color: var(--category);
+}
+
+.tab.tabActive {
+	background-color: var(--accent);
+}
+
+.tab:active,
+.tab.tabActive:active {
+	background-color: var(--accent-pressed);
+}

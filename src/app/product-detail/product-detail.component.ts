@@ -134,7 +134,7 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
   }
 
   favColor(prod:ProductModel): string {
-    if (prod && prod.favourite) return '#d50000 red-text text-accent-4'; else return 'grey-text';
+    if (prod && prod.favourite) return 'fgAccent'; else return 'fgSecondary';
   }
 
   setSection(stText:string) {

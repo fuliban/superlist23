@@ -1,4 +1,4 @@
-<div class="card horizontal sectionHeader row | btn-color2">
+<div class="card horizontal sectionHeader row | bgCategory">
   <div class="col s1 l4 rightDiv" (click)="onSectionExpandFav()"><i class="tiny material-icons">add_shopping_cart</i></div>
   <div class="col s9 l3 noPadding" (click)="onSectionExpandFav()">{{sectionModel.name}}</div>
   <div class="col s1 l1 | rightDiv"><i  class="tiny material-icons" (click)="onSectionExpandFav()">{{expandSectionIcon()}}</i></div>
@@ -33,15 +33,15 @@
 @if (isExpandedFav) {
   <div  class="row listRow sectionProductMenu | topBar" (click)="onSectionExpandAll()" >
     <div class="col s1 l4 | sectionProduct" (click)="onSectionExpandAll()"></div>
-    <div class="col s9 l3 | sectionProduct | switch | btn-color1 | leftBorder" (click)="onSectionExpandAll()">
-      <label class="menuText fgAntiColor2">
+    <div class="col s9 l3 | sectionProduct | switch | bgCategory | leftBorder" (click)="onSectionExpandAll()">
+      <label class="menuText fgOnDark">
         {{presenter.translator.getFAVOURITES()}}
         <input type="checkbox" [ngModel]="isExpandedAll" (click)="onSectionExpandAll()">
         <span class="lever"></span>
         {{presenter.translator.getALL()}}
       </label>
     </div>
-    <div class="col s1 l1 | sectionProduct | btn-color1 | rightBorder | rightDiv" (click)="onSectionExpandFav()">
+    <div class="col s1 l1 | sectionProduct | bgCategory | rightBorder | rightDiv" (click)="onSectionExpandFav()">
       <i class="tiny material-icons">clear</i>
     </div>
     <div class="col s1 l4 | sectionProduct">
@@ -109,7 +109,7 @@
     <div class="col s1 l4 | sectionProduct">
     </div>
     <div class="col s10 l4 | sectionProduct | centeredDiv | topBorder" >
-      <a class="ripple2 btn-color2 btn-small" (click)="onCreateProduct()">{{presenter.translator.getNEWPRODUCT()}}</a>
+      <a class="ripple2 btn-accent btn-small" (click)="onCreateProduct()">{{presenter.translator.getNEWPRODUCT()}}</a>
     </div>
     <div class="col s1 l4 | sectionProduct">
     </div>

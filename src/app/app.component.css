@@ -1,6 +1,6 @@
 header {
-    background: var(--color1);
-    color: white;
+    background: var(--header);
+    color: var(--text-on-dark);
     font-size: 24px;    
     font-family: 'Kufam', sans-serif;
     padding: 1px;

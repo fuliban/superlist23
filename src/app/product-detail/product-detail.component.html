@@ -1,7 +1,7 @@
 <div >
 
   @if (productInEdition) {
-    <div class="btn-color2 header">
+    <div class="bgHeader header">
       {{productInEdition.description | uppercase}}
     </div>
   }
@@ -48,7 +48,7 @@
       </div>
 
       <div #sectionPicker class="row col s2 l1 noPadding sectionPicker">
-        <a class='btn btn-color2' (click)="toggleSectionMenu()">+</a>
+        <a class='btn btn-accent' (click)="toggleSectionMenu()">+</a>
         @if (sectionMenuOpen) {
           <ul class='sectionMenu'>
             @for (section of sections; track section) {
@@ -88,10 +88,10 @@
     <div class="row centeredDiv">
       <div class="col s3 l4 noPadding"></div>
       <div class="col s4 l3 button">
-        <a class="ripple2 btn-color2 btn-small" (click)="save()">{{presenter.translator.getSAVE()}}</a>
+        <a class="ripple2 btn-accent btn-small" (click)="save()">{{presenter.translator.getSAVE()}}</a>
       </div>
       <div class="col s4 l2 button">
-        <a class="ripple2 btn-color2 btn-small" (click)="goBack()">{{presenter.translator.getGOBACK()}}</a>
+        <a class="ripple2 btn-accent btn-small" (click)="goBack()">{{presenter.translator.getGOBACK()}}</a>
       </div>
       <div class="col s1 l3 noPadding"></div>
     </div>

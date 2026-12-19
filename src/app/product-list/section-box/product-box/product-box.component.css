@@ -21,8 +21,8 @@
     margin: 5px;
     padding: 4px;
     font-size: 18px; 
-	background: var(--color1);
-	color:white;
+	background: var(--card);
+	color: var(--text-on-dark);
 }
 
 .imgRowBox
@@ -51,8 +51,8 @@
 }
 
 .altImage {
-	background: white;    
-    color: var(--color1);
+	background: var(--surface);    
+    color: var(--card);
     font-size: 28px;        
     padding: 3px;
     font-family: 'Kufam', sans-serif;

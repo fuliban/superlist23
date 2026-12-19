@@ -30,10 +30,10 @@
     </div>
     <div class="col s2 l1 outInnerRow sectionProduct | leftBorder | rightDiv">
       <div class="centeredDiv">
-        <i class="tiny material-icons fgColor2">{{item.product.favourite | changefavourite:item.product.favourite}}</i>
+        <i class="tiny material-icons fgAccent">{{item.product.favourite | changefavourite:item.product.favourite}}</i>
       </div>
     </div>
-    <div class="col s7 l2 outInnerRow sectionProduct | menuText | fgColor2">
+    <div class="col s7 l2 outInnerRow sectionProduct | menuText | fgAccent">
       @if (item.product.favourite) {
         <div>
           {{presenter.translator.getMARKNOFAV()}}

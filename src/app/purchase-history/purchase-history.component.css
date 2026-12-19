@@ -9,7 +9,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 10px 0;
-  border-bottom: 1px solid #80808069;
+  border-bottom: 1px solid var(--border);
 }
 
 .description {
@@ -18,10 +18,10 @@
 
 .date {
   flex-shrink: 0;
-  color: #757575;
+  color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
 }
 
 .empty {
-  color: #757575;
+  color: var(--text-secondary);
 }

@@ -1,17 +1,17 @@
 <div class="row | topBox">
   <div class="col s1 l3"></div>
   <div class="col s5 l4">
-    <a class="ripple1 btn-color1 btn-small" (click)="onCreateSection()"><i class="material-icons left">playlist_add</i>{{presenter.translator.getNEWSECTION()}}</a>
+    <a class="ripple1 btn-accent btn-small" (click)="onCreateSection()"><i class="material-icons left">playlist_add</i>{{presenter.translator.getNEWSECTION()}}</a>
   </div>
   <div class="col s5 l2">
-    <a class="ripple1 btn-color1 btn-small" (click)="save()"><i class="material-icons left">save</i>{{presenter.translator.getSAVE()}}</a>
+    <a class="ripple1 btn-accent btn-small" (click)="save()"><i class="material-icons left">save</i>{{presenter.translator.getSAVE()}}</a>
   </div>
   <div class="col s1 l3"></div>
 </div>
 
 @for (section of sections; track section.name) {
   <div>
-    <div class="card horizontal sectionHeader row | fgColor2">
+    <div class="card horizontal sectionHeader row | bgCategory">
       <div class="col l3"></div>
       <div class="col s7 l3">{{section.name}}</div>
       <div  class="col s1 l1"><i  routerLink="/section/{{section.name}}" class="tiny material-icons">edit</i></div>
