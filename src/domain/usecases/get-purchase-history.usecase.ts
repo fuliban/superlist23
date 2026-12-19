@@ -9,8 +9,9 @@ import { ItemsNotInActiveList } from "../entities/items-not-in-active-list";
 
 // The most recent purchases with the name of each product, newest first.
 // The historical records only keep the product's id and code, so the name comes from the
-// user's products (in the list or not). Keeps emitting while the history or the products change;
-// unsubscribing closes the Firestore listener.
+// user's products (in the list or not). Records written by the old app version have no
+// productId, only productCode, so those are matched by code. Keeps emitting while the
+// history or the products change; unsubscribing closes the Firestore listener.
 export class GetPurchaseHistoryUsecase implements UseCase<{limit:number}, PurchaseHistoryEntry[]> {
     constructor (
         private historicRepo:HistoricRepository,
@@ -28,7 +29,9 @@ export class GetPurchaseHistoryUsecase implements UseCase<{limit:number}, Purcha
             ])),
             map(([records, names])=>records.map(record=>({
                 productid:record.productid,
-                description:names.get(record.productid) ?? record.productcode,
+                description:(record.productid && names.byId.get(record.productid))
+                    || (record.productcode && names.byCode.get(record.productcode))
+                    || record.productcode,
                 date:record.date,
             })))
         );
@@ -42,12 +45,16 @@ export class GetPurchaseHistoryUsecase implements UseCase<{limit:number}, Purcha
     }
 
     // The entities' Subjects do not replay, so start from their getters.
-    private productNames(): Observable<Map<string,string>> {
+    private productNames(): Observable<{byId:Map<string,string>, byCode:Map<string,string>}> {
         return merge(of(null), this.itemsInList.itemsSubject, this.itemsNotInList.itemsSubject).pipe(
-            map(()=>new Map(
-                [...this.itemsInList.getItemsInActiveList(), ...this.itemsNotInList.getItemsNotInActiveList()]
-                    .map(item=>[item.product.uid, item.product.description] as [string,string])
-            ))
+            map(()=>{
+                const products=[...this.itemsInList.getItemsInActiveList(), ...this.itemsNotInList.getItemsNotInActiveList()]
+                    .map(item=>item.product);
+                return {
+                    byId:new Map(products.map(product=>[product.uid, product.description] as [string,string])),
+                    byCode:new Map(products.filter(product=>product.code).map(product=>[product.code, product.description] as [string,string])),
+                };
+            })
         );
     }
 }
