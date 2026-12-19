@@ -42,7 +42,26 @@ describe('FrequentProductsComponent', () => {
     expect(rows().length).toBe(1);
     expect(text(rows()[0].querySelector('.description'))).toBe('Test product');
     expect(text(rows()[0].querySelector('.every'))).toBe('cada 7 días');
-    expect(text(rows()[0].querySelector('.last'))).toBe('Última compra: hace 3 días');
+    expect(text(rows()[0].querySelector('.last span'))).toBe('Última compra: hace 3 días');
+  });
+
+  it('shows the recent purchases of a product when it is tapped, and hides them on a second tap', () => {
+    vi.spyOn(historicRepo, 'getHistoricalSince').mockReturnValue(of([17, 10, 3].map(bought)));
+    fixture = TestBed.createComponent(FrequentProductsComponent);
+    fixture.detectChanges();
+    const purchases = () => Array.from(fixture.nativeElement.querySelectorAll('.purchases li')) as HTMLElement[];
+    const summary = rows()[0].querySelector('.summary') as HTMLElement;
+    expect(purchases().length).toBe(0);
+
+    summary.click();
+    fixture.detectChanges();
+    expect(purchases().length).toBe(3);
+    expect(purchases().map(li => text(li.querySelector('.gap')))).toEqual(['7 días después', '7 días después', undefined]);
+    expect(text(purchases()[0].querySelector('.date'))).toMatch(/^\d{2}\/\d{2}\/\d{4} \d{2}:\d{2}$/);
+
+    summary.click();
+    fixture.detectChanges();
+    expect(purchases().length).toBe(0);
   });
 
   it('says so when no product has enough purchases', () => {

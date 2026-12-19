@@ -103,6 +103,11 @@ export class EnglishTranslator implements Translator {
         if (daysAgo===1) return "Last bought: yesterday";
         return `Last bought: ${daysAgo} days ago`;
     }
+    getDAYSAFTER(days: number): string {
+        if (days===0) return "same day";
+        if (days===1) return "1 day later";
+        return `${days} days later`;
+    }
     getGOBACK(): string {
         return "Go Back";														
     }

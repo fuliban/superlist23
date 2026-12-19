@@ -108,6 +108,10 @@ export abstract class TranslatorFactory {
         const t=this.createTranslator()
         return t.getLASTPURCHASE(daysAgo)
     }
+    getDAYSAFTER(days:number):string{
+        const t=this.createTranslator()
+        return t.getDAYSAFTER(days)
+    }
     getIMAGEURL():string{
         const t=this.createTranslator()
         return t.getIMAGEURL()

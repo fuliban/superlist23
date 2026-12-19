@@ -20,6 +20,8 @@ import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter
 export class FrequentProductsComponent implements OnInit, OnDestroy {
   // undefined until the first load, so the "no products" message does not flash.
   products?:FrequentProduct[];
+  // Code of the product whose recent purchases are shown, if any.
+  expanded?:string;
 
   private subscription?:Subscription;
 
@@ -43,6 +45,15 @@ export class FrequentProductsComponent implements OnInit, OnDestroy {
   // Closes the Firestore listener.
   ngOnDestroy(): void {
     this.subscription?.unsubscribe();
+  }
+
+  // Shows or hides the product's recent purchases; one product at a time.
+  toggle(product:FrequentProduct) {
+    this.expanded=this.isExpanded(product) ? undefined : product.productcode;
+  }
+
+  isExpanded(product:FrequentProduct): boolean {
+    return this.expanded===product.productcode;
   }
 
   // Whole days, at least one: purchases on the same day count once.
