@@ -44,6 +44,7 @@ class InMemoryHistoricRepository extends HistoricRepository {
     return of(true);
   }
   getRecentHistorical(): Observable<never[]> { return of([]); }
+  getHistoricalSince(): Observable<never[]> { return of([]); }
 }
 
 const purchasedItem = (lastBuy:Date | undefined): ItemModel => ({

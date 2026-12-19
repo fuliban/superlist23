@@ -20,6 +20,10 @@ export interface Translator {
     getHOME():string
     getHISTORY():string
     getNOHISTORY():string
+    getFREQUENT():string
+    getNOFREQUENT():string
+    getEVERYDAYS(days:number):string
+    getLASTPURCHASE(daysAgo:number):string
     getIMAGEURL():string
     getLOADINGPROD():string
     getLOGINGOO():string

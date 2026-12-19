@@ -27,6 +27,10 @@ export class SettingsComponent {
     this.router.navigate(['/history']);
   }
 
+  onFrequentProducts() {
+    this.router.navigate(['/frequent']);
+  }
+
   onGoHome() {
     this.router.navigate(['/']);
   }

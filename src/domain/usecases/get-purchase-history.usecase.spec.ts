@@ -18,6 +18,7 @@ class StreamingHistoricRepository extends HistoricRepository {
     this.requests.push(params);
     return this.records;
   }
+  getHistoricalSince(): Observable<HistoricModel[]> { return of([]); }
   createHistorical(): Observable<boolean> { return of(true); }
   deleteHistorical(): Observable<boolean> { return of(true); }
 }

@@ -92,6 +92,22 @@ export abstract class TranslatorFactory {
         const t=this.createTranslator()
         return t.getNOHISTORY()
     }
+    getFREQUENT():string{
+        const t=this.createTranslator()
+        return t.getFREQUENT()
+    }
+    getNOFREQUENT():string{
+        const t=this.createTranslator()
+        return t.getNOFREQUENT()
+    }
+    getEVERYDAYS(days:number):string{
+        const t=this.createTranslator()
+        return t.getEVERYDAYS(days)
+    }
+    getLASTPURCHASE(daysAgo:number):string{
+        const t=this.createTranslator()
+        return t.getLASTPURCHASE(daysAgo)
+    }
     getIMAGEURL():string{
         const t=this.createTranslator()
         return t.getIMAGEURL()

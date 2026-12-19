@@ -1,0 +1,52 @@
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { Subscription } from 'rxjs';
+
+import { FrequentProduct } from 'src/domain/usecases/get-frequent-products.usecase';
+import { ActiveUser } from 'src/domain/entities/active-user';
+import { ItemsInActiveList } from 'src/domain/entities/items-in-active-list';
+import { ItemsNotInActiveList } from 'src/domain/entities/items-not-in-active-list';
+import { HistoricRepository } from 'src/domain/repositories/historic.repository';
+import { DataModuleService } from 'src/data/data.module.service';
+import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
+
+// How often each product is bought, most frequent first.
+@Component({
+    selector: 'app-frequent-products',
+    templateUrl: './frequent-products.component.html',
+    styleUrls: ['./frequent-products.component.css'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
+})
+export class FrequentProductsComponent implements OnInit, OnDestroy {
+  // undefined until the first load, so the "no products" message does not flash.
+  products?:FrequentProduct[];
+
+  private subscription?:Subscription;
+
+  constructor(
+    public presenter:AngularPresenter,
+    private historicRepo:HistoricRepository,
+    private activeUser:ActiveUser,
+    private itemsInList:ItemsInActiveList,
+    private itemsNotInList:ItemsNotInActiveList,
+    private dataService:DataModuleService
+  ) { }
+
+  ngOnInit(): void {
+    const usecase=this.dataService.getFrequentProductsFactory(this.historicRepo, this.activeUser, this.itemsInList, this.itemsNotInList);
+    this.subscription=usecase.execute().subscribe({
+      next: products=>this.products=products,
+      error: ()=>this.products=[],
+    });
+  }
+
+  // Closes the Firestore listener.
+  ngOnDestroy(): void {
+    this.subscription?.unsubscribe();
+  }
+
+  // Whole days, at least one: purchases on the same day count once.
+  everyDays(product:FrequentProduct): number {
+    return Math.max(1, Math.round(product.everyDays));
+  }
+}

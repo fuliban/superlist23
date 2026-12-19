@@ -1,0 +1,43 @@
+import { filter, map, merge, Observable, of, take } from "rxjs";
+import { UserModel } from "../models/user-model";
+import { ActiveUser } from "../entities/active-user";
+import { ItemsInActiveList } from "../entities/items-in-active-list";
+import { ItemsNotInActiveList } from "../entities/items-not-in-active-list";
+
+// Helpers shared by the use cases that read the purchase history.
+
+// The active user, once loaded: after reloading the page it may still be loading.
+export function loadedUser(activeUser:ActiveUser): Observable<UserModel> {
+    const user=activeUser.getUser();
+    if (user?.id) return of(user);
+    return activeUser.userSubject.pipe(filter(user=>!!user?.id), take(1));
+}
+
+export interface ProductNames {
+    byId:Map<string,string>;
+    byCode:Map<string,string>;
+}
+
+// The names of the user's products (in the list or not), updated when they change.
+// The entities' Subjects do not replay, so start from their getters.
+export function productNames(itemsInList:ItemsInActiveList, itemsNotInList:ItemsNotInActiveList): Observable<ProductNames> {
+    return merge(of(null), itemsInList.itemsSubject, itemsNotInList.itemsSubject).pipe(
+        map(()=>{
+            const products=[...itemsInList.getItemsInActiveList(), ...itemsNotInList.getItemsNotInActiveList()]
+                .map(item=>item.product);
+            return {
+                byId:new Map(products.map(product=>[product.uid, product.description] as [string,string])),
+                byCode:new Map(products.filter(product=>product.code).map(product=>[product.code, product.description] as [string,string])),
+            };
+        })
+    );
+}
+
+// The historical records only keep the product's id and code. Records written by the old app
+// version have no productId, only productCode, so those are matched by code. When the product
+// no longer exists, its code is shown.
+export function productDescription(names:ProductNames, productid:string|undefined, productcode:string): string {
+    return (productid && names.byId.get(productid))
+        || (productcode && names.byCode.get(productcode))
+        || productcode;
+}

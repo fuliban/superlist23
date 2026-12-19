@@ -1,0 +1,17 @@
+<div class="frequentPage">
+  <h5>{{presenter.translator.getFREQUENT()}}</h5>
+
+  @if (products) {
+    @for (product of products; track product.productcode) {
+      <div class="frequentEntry">
+        <div class="main">
+          <span class="description">{{product.description}}</span>
+          <span class="every">{{presenter.translator.getEVERYDAYS(everyDays(product))}}</span>
+        </div>
+        <div class="last">{{presenter.translator.getLASTPURCHASE(product.daysSinceLastPurchase)}}</div>
+      </div>
+    } @empty {
+      <p class="empty">{{presenter.translator.getNOFREQUENT()}}</p>
+    }
+  }
+</div>

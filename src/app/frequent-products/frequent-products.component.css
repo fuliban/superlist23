@@ -1,0 +1,34 @@
+.frequentPage {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
+}
+
+.frequentEntry {
+  padding: 10px 0;
+  border-bottom: 1px solid #80808069;
+}
+
+.main {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.description {
+  overflow-wrap: anywhere;
+}
+
+.every {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.last,
+.empty {
+  color: #757575;
+}
+
+.last {
+  font-size: 0.9rem;
+}
