@@ -15,6 +15,7 @@ import { ChangeProductFavouriteUsecase } from 'src/domain/usecases/change-produc
 import { DecreaseQuantityUsecase } from 'src/domain/usecases/decrease-quantity.usecase';
 import { IncreaseQuantityUsecase } from 'src/domain/usecases/increase-quantity.usecase';
 import { PurchaseProductUsecase } from 'src/domain/usecases/purchase-product.usecase';
+import { UndoPurchaseUsecase } from 'src/domain/usecases/undo-purchase.usecase';
 import { RemoveProductFromListUsecase } from 'src/domain/usecases/remove-product-from-list.usecase';
 import { UserLogin } from 'src/domain/usecases/user-login';
 import { UserLogoutUsecase } from 'src/domain/usecases/user-logout.usecase';
@@ -62,6 +63,8 @@ export class DataModuleService {
   changeProductFavouriteFactory=(productRepo:ProductRepository)=> new ChangeProductFavouriteUsecase(productRepo)
   
   purchaseProductFactory=(listRepo:ListRepository, historicRepo:HistoricRepository)=> new PurchaseProductUsecase(listRepo,historicRepo)
+
+  undoPurchaseFactory=(listRepo:ListRepository, historicRepo:HistoricRepository)=> new UndoPurchaseUsecase(listRepo,historicRepo)
   
   constructor() { }
 }

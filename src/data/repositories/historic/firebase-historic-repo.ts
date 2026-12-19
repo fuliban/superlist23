@@ -1,6 +1,6 @@
 import { Injectable } from "@angular/core";
 import { FirebaseApp, initializeApp } from "firebase/app";
-import { Firestore, collection, doc, getFirestore, setDoc } from "firebase/firestore";
+import { Firestore, collection, doc, getDocs, getFirestore, query, setDoc, where, writeBatch } from "firebase/firestore";
 import { Observable } from "rxjs";
 import { HistoricRepository } from "src/domain/repositories/historic.repository";
 import { HistoricRepoMapper } from "./mapper/historic-repo-mapper";
@@ -37,6 +37,21 @@ export class FirebaseHistoricRepo implements HistoricRepository {
             setDoc(fbCollection,historic).then (()=>{
                 observer.next(true)
             })
+        })
+    }
+
+    // purchaseItem writes the same date to the product's lastBuy and to this record, so it identifies the purchase.
+    deleteHistorical(params: { productid: string, userid: string, date: Date }): Observable<boolean> {
+        return new Observable(observer=> {
+            const q = query(collection(this.db, `users/${params.userid}/historical`),
+                where('productId', '==', params.productid), where('date', '==', params.date));
+            getDocs(q).then(snapshot=>{
+                const batch = writeBatch(this.db);
+                snapshot.docs.forEach(record=>batch.delete(record.ref));
+                return batch.commit();
+            }).then(()=>{
+                observer.next(true)
+            }).catch(()=>observer.next(false))
         })
     }
 }
