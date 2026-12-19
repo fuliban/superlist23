@@ -23,9 +23,17 @@
 i {
     vertical-align: middle;
 }
-/* Slot before every product name, holding the heart of the favourites, so that
-   all the names start at the same place. */
-.favSlot {
-    display: inline-block;
-    width: 20px;
+/* Heart of the favourites, in the quantity column so that the names stay aligned. */
+.favHeart {
+    margin-right: 2px;
+}
+
+/* The product whose menu is open: slate background and white text. */
+.listRow.expanded {
+    background-color: var(--card);
+}
+
+.expanded .inList,
+.expanded i {
+    color: var(--text-on-dark);
 }
