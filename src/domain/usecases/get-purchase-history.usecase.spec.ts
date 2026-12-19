@@ -25,10 +25,14 @@ class StreamingHistoricRepository extends HistoricRepository {
 const record = (productid:string, productcode:string, date:string): HistoricModel =>
   ({productid, productcode, userid:'user-1', date:new Date(date)});
 
-const item = (uid:string, description:string): ItemModel => ({
+const item = (uid:string, description:string, code=''): ItemModel => ({
   useruid:'user-1', listName:'main', quantity:1, order:0,
-  product:{uid, code:'', description, photo:'', useruid:'user-1', sectionName:'', lastBuy:undefined, favourite:false},
+  product:{uid, code, description, photo:'', useruid:'user-1', sectionName:'', lastBuy:undefined, favourite:false},
 });
+
+// Records written by the old app version (HistoricalService) have no productId.
+const oldRecord = (productcode:string, date:string) =>
+  <HistoricModel>{productid:undefined as unknown as string, productcode, userid:'user-1', date:new Date(date)};
 
 function setup({userLoaded=true} = {}) {
   const repo = new StreamingHistoricRepository();
@@ -56,6 +60,19 @@ describe('GetPurchaseHistoryUsecase', () => {
       {productid:'bread', description:'Pan', date:new Date('2026-12-19T10:00:00Z')},
       {productid:'milk', description:'Leche entera', date:new Date('2026-12-18T09:00:00Z')},
     ]);
+  });
+
+  it('names the records of the old app version, which have no productId, by the product code', () => {
+    const {repo, itemsNotInList, usecase, emitted, last} = setup();
+    itemsNotInList.setItemsNotInActiveList([item('banana', 'Plátanos', 'PLATAN01')]);
+    repo.records.next([
+      record('banana', 'PLATAN01', '2026-12-19T10:00:00Z'),
+      oldRecord('PLATAN01', '2025-03-01T10:00:00Z'),
+    ]);
+
+    usecase.execute({limit:100}).subscribe(entries => emitted.push(entries));
+
+    expect(last().map(e => e.description)).toEqual(['Plátanos', 'Plátanos']);
   });
 
   it('shows the product code when the product no longer exists', () => {
