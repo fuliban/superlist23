@@ -8,7 +8,25 @@
   <!-- Materialize: only its CSS (grid, buttons, cards...). Toasts, the section menu and the product search are Angular components. -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
 
+  <!-- Each icon is text (e.g. "add_shopping_cart") that this font draws as an icon. Until the font
+       arrives the browser may paint the text itself, so icons stay hidden (keeping their space)
+       until it has loaded. If it fails to load they are shown anyway, so no button is left empty. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <style>
+    html:not(.icons-ready) .material-icons { visibility: hidden; }
+  </style>
+  <script>
+    // Runs after the stylesheet above, so the font's @font-face is already known.
+    (function () {
+      function showIcons() { document.documentElement.classList.add('icons-ready'); }
+      if (document.fonts && document.fonts.load) {
+        document.fonts.load('24px "Material Icons"').then(showIcons, showIcons);
+      } else {
+        showIcons();
+      }
+    })();
+  </script>
   
   <link href="https://fonts.googleapis.com/css2?family=Kufam:wght@400;700&display=swap" rel="stylesheet"/>
 
