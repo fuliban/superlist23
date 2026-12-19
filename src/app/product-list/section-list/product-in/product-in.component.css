@@ -1,13 +1,13 @@
 .inList {    
-    color:var(--color2);
+    color: var(--text);
 }
 
 .inList a {    
-    color:var(--color2);
+    color: var(--text);
 }
 
 .inList a:visited {    
-    color:var(--color2);
+    color: var(--text);
 }
 
 .btn-small {

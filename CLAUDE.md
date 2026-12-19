@@ -69,6 +69,7 @@ Firestore's `status != 'P'` query skips documents that have no `status` field, s
 - Each Firebase repository/service calls `initializeApp(environment.firebaseConfig)` itself.
 - In `@for`, track by a stable key (`track item.product.uid`, `track section.name`), never by the object itself: every snapshot replaces the entity arrays with new objects, so tracking by identity rebuilds the whole list's DOM. A list of plain strings (the section names in `ProductDetailComponent`) can track the value itself.
 - Only Materialize's **CSS** is loaded (from a CDN in `src/index.html`, with Material Icons and fonts); there is no Materialize JS or jQuery, so do not use `M.*`. Notifications go through `ToastService.show(text)` (`src/app/toast/`, rendered once by `<app-toasts>` in `AppComponent`). The product search (`ProductSearchComponent`, pure `findSuggestions()`) and the section menu in `ProductDetailComponent` are plain Angular.
+- Colours come from the role-based variables in `src/styles.css` `:root` (`--bg`, `--surface`, `--header`, `--category`, `--card`, `--accent`/`--accent-pressed`, `--text`, `--text-secondary`, `--text-on-dark`, `--border`) and their classes (`bgHeader`, `bgCategory`, `btn-accent`, `fgAccent`, `fgSecondary`, `fgOnDark`). Do not add literal colours. `styles.css` also recolours Materialize widgets that keep their own teal (inputs, checkboxes, switches, spinner, `nav`).
 
 ## Tests
 

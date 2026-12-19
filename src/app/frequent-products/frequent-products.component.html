@@ -3,7 +3,7 @@
 
   @if (products?.length) {
     <div class="searchBox">
-      <i class="material-icons fgColor1 searchIcon">search</i>
+      <i class="material-icons fgSecondary searchIcon">search</i>
       <input type="text" class="searchInput" autocomplete="off"
              [placeholder]="presenter.translator.getFINDPROD()"
              [attr.aria-label]="presenter.translator.getFINDPROD()"
@@ -48,7 +48,7 @@
     } @empty {
       @if (products.length) {
         <p class="empty">{{presenter.translator.getNOMATCH()}}</p>
-        <a class="ripple1 btn-color1 btn-small" (click)="clearSearch()">{{presenter.translator.getSHOWALL()}}</a>
+        <a class="ripple1 btn-accent btn-small" (click)="clearSearch()">{{presenter.translator.getSHOWALL()}}</a>
       } @else {
         <p class="empty">{{presenter.translator.getNOFREQUENT()}}</p>
       }

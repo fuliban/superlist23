@@ -4,7 +4,7 @@
 }
 
 .username {
-    color: var(--color1);    
+    color: var(--text);    
     font-weight: bold;
     font-style: normal;
     text-transform: uppercase;
@@ -17,6 +17,6 @@ img
     height: 60px;
     border-radius: 30px;
     margin: 0px;
-    border: 2px solid #ffffff;  
+    border: 2px solid var(--surface);  
     box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 2px 8px 0 rgba(0, 0, 0, 0.09);
 }

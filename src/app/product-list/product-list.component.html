@@ -19,11 +19,11 @@
   <div>
     @if (userLogged()) {
       <nav>
-        <div class="btn-color2 nav-wrapper">
+        <div class="bgHeader nav-wrapper">
           <div class="spaceAroundDiv">
             <ul id="nav-mobile" >
-              <a class="ripple1 btn-color1 btn-small" (click)="onListMode()"><i class="material-icons left">format_list_bulleted</i>{{presenter.translator.getLIST()}} {{(numberOfItemsInList()>0)?'('+numberOfItemsInList()+')':''}}</a>
-              <a class="ripple1 btn-color1 btn-small" (click)="onBuyMode()"><i class="material-icons left">shopping_cart</i>{{presenter.translator.getBUY()}}</a>
+              <a class="btn-small tab" [class.tabActive]="presenter.getIsListViewMode()" (click)="onListMode()"><i class="material-icons left">format_list_bulleted</i>{{presenter.translator.getLIST()}} {{(numberOfItemsInList()>0)?'('+numberOfItemsInList()+')':''}}</a>
+              <a class="btn-small tab" [class.tabActive]="!presenter.getIsListViewMode()" (click)="onBuyMode()"><i class="material-icons left">shopping_cart</i>{{presenter.translator.getBUY()}}</a>
             </ul>
           </div>
         </div>
