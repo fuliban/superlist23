@@ -1,0 +1,27 @@
+.historyPage {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 16px 24px;
+}
+
+.historyEntry {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid #80808069;
+}
+
+.description {
+  overflow-wrap: anywhere;
+}
+
+.date {
+  flex-shrink: 0;
+  color: #757575;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  color: #757575;
+}

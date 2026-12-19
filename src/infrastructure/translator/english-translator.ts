@@ -81,7 +81,13 @@ export class EnglishTranslator implements Translator {
         return "Section Updated";														
     }
     getHOME(): string {
-        return "Home";														
+        return "Home";
+    }
+    getHISTORY(): string {
+        return "Purchase history";
+    }
+    getNOHISTORY(): string {
+        return "No purchases in the history yet";
     }
     getGOBACK(): string {
         return "Go Back";														

@@ -1,0 +1,14 @@
+<div class="historyPage">
+  <h5>{{presenter.translator.getHISTORY()}}</h5>
+
+  @if (entries) {
+    @for (entry of entries; track $index) {
+      <div class="historyEntry">
+        <span class="description">{{entry.description}}</span>
+        <span class="date">{{entry.date | date:'dd/MM/yyyy HH:mm'}}</span>
+      </div>
+    } @empty {
+      <p class="empty">{{presenter.translator.getNOHISTORY()}}</p>
+    }
+  }
+</div>

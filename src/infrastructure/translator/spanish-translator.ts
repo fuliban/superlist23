@@ -84,7 +84,13 @@ export class SpanishTranslator implements Translator {
         return "Sección actualizada";											
     }
     getHOME(): string {
-        return "Menú principal";											
+        return "Menú principal";
+    }
+    getHISTORY(): string {
+        return "Historial de compras";
+    }
+    getNOHISTORY(): string {
+        return "Todavía no hay compras en el historial";
     }
     getGOBACK(): string {
         return "Volver";											 

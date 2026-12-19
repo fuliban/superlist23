@@ -18,6 +18,8 @@ export interface Translator {
     getFINDPROD():string
     getGOBACK():string
     getHOME():string
+    getHISTORY():string
+    getNOHISTORY():string
     getIMAGEURL():string
     getLOADINGPROD():string
     getLOGINGOO():string

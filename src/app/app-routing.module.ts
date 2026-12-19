@@ -7,6 +7,7 @@ import { ProductListComponent } from './product-list/product-list.component';
 import { SectionDetailComponent } from './section-detail/section-detail.component';
 import { AuthGuard } from 'src/infrastructure/auth.guard';
 import { SettingsComponent } from './settings/settings.component';
+import { PurchaseHistoryComponent } from './purchase-history/purchase-history.component';
 
 const routes: Routes = [
   //todo
@@ -17,6 +18,7 @@ const routes: Routes = [
   { path: 'createSection', component: SectionDetailComponent, canActivate:[AuthGuard]},
   { path: 'adminSections', component: AdminSectionsComponent, canActivate:[AuthGuard]},
   { path:'settings',component:SettingsComponent, canActivate:[AuthGuard]},
+  { path:'history',component:PurchaseHistoryComponent, canActivate:[AuthGuard]},
 
 //{ path: 'test', component: SectionListComponent, canActivate:[AuthGuard]},
 { path: 'testlogin', component: LoginComponent, canActivate:[AuthGuard]},
