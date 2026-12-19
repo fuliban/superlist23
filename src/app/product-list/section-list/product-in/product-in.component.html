@@ -1,18 +1,17 @@
 <!-- PRODUCT -->
 
 <div>
-  <div class="row sectionRow listRow" (click)="onExpandItem()">
+  <div class="row sectionRow listRow" [class.expanded]="bExpanded" (click)="onExpandItem()">
     <div class="col s1 l4 inList sectionProduct | menuText | rightDiv | noPadding">
+      @if (item.product.favourite) {
+        <i class="tiny material-icons fgAccent favHeart">favorite</i>
+      }
       {{(item.quantity==undefined || item.quantity >1)?item.quantity:''}}
     </div>
 
     <div class="col s9 l3 inList sectionProduct">
       <div>
-        <span class="favSlot">
-          @if (item.product.favourite) {
-            <i class="tiny material-icons fgAccent">favorite</i>
-          }
-        </span>{{item.product.description}}
+        {{item.product.description}}
       </div>
     </div>
 
