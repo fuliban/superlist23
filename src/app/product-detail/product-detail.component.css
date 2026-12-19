@@ -17,7 +17,7 @@
     color: var(--color1);
     font-size: 28px;        
     padding: 3px;
-    font-family: 'Kufam';
+    font-family: 'Kufam', sans-serif;
 	align-content: center;
 }
 
@@ -26,11 +26,11 @@
     color: white;
 	font-size: 12px;
     padding: 5px;	
-	font-family: 'Kufam'
+	font-family: 'Kufam', sans-serif
 }
 
 .row {
-	font-family: 'Kufam';
+	font-family: 'Kufam', sans-serif;
 	margin: 8px;
 }
 
@@ -55,7 +55,7 @@
 }
 
 input {
-	font-family: 'Kufam';
+	font-family: 'Kufam', sans-serif;
 }
 
 /* Section menu of the "+" button (formerly a Materialize dropdown). */

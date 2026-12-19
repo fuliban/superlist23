@@ -55,7 +55,7 @@
     color: var(--color1);
     font-size: 28px;        
     padding: 3px;
-    font-family: 'Kufam';
+    font-family: 'Kufam', sans-serif;
 	align-content: center;
 }
 
@@ -63,7 +63,7 @@
 {
     height: 34px;
     font-size: 12px;
-    font-family: 'Kufam', cursive;
+    font-family: 'Kufam', sans-serif;
     margin: 0px;
     line-height: 1.2;
     display:flex;
