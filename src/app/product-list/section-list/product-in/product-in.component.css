@@ -23,7 +23,9 @@
 i {
     vertical-align: middle;
 }
-/* Heart before the name of a favourite product. */
-.favHeart {
-    margin-right: 4px;
+/* Slot before every product name, holding the heart of the favourites, so that
+   all the names start at the same place. */
+.favSlot {
+    display: inline-block;
+    width: 20px;
 }

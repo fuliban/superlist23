@@ -19,7 +19,7 @@
   <div>
     @if (userLogged()) {
       <nav>
-        <div class="bgHeader nav-wrapper">
+        <div class="toolbar nav-wrapper">
           <div class="spaceAroundDiv">
             <ul id="nav-mobile" >
               <a class="btn-small tab" [class.tabActive]="presenter.getIsListViewMode()" (click)="onListMode()"><i class="material-icons left">format_list_bulleted</i>{{presenter.translator.getLIST()}} {{(numberOfItemsInList()>0)?'('+numberOfItemsInList()+')':''}}</a>

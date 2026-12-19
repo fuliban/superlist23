@@ -32,6 +32,11 @@ table {
 	text-decoration: line-through;
 }
 
+/* Bar of the List / Buy tabs, a step lighter than the app header above it. */
+.toolbar {
+	background-color: var(--toolbar);
+}
+
 /* List / Buy tabs on the header bar: white with dark text; the active one has
    the accent background. */
 .tab,

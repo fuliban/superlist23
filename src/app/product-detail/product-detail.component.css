@@ -85,3 +85,8 @@ input {
 .sectionMenu li:hover {
 	background-color: var(--bg);
 }
+
+/* Text fields with the page background, not the white of the other inputs (styles.css). */
+.row input:not(.browser-default) {
+	background-color: transparent;
+}

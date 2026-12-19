@@ -8,10 +8,11 @@
 
     <div class="col s9 l3 inList sectionProduct">
       <div>
-        @if (item.product.favourite) {
-          <i class="tiny material-icons fgAccent favHeart">favorite</i>
-        }
-        {{item.product.description}}
+        <span class="favSlot">
+          @if (item.product.favourite) {
+            <i class="tiny material-icons fgAccent">favorite</i>
+          }
+        </span>{{item.product.description}}
       </div>
     </div>
 
