@@ -35,6 +35,7 @@ describe('PurchaseHistoryComponent', () => {
     fixture.detectChanges();
 
     expect(spy).toHaveBeenCalledWith({userid: 'user-1', limit: 100});
+    expect(text(fixture.nativeElement.querySelector('h5'))).toBe('HISTORIAL DE COMPRAS');
     expect(rows().length).toBe(1);
     expect(text(rows()[0].querySelector('.description'))).toBe('Test product');
     expect(text(rows()[0].querySelector('.date'))).toBe('19/12/2026 09:05');

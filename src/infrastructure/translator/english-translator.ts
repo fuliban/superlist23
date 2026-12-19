@@ -108,6 +108,12 @@ export class EnglishTranslator implements Translator {
         if (days===1) return "1 day later";
         return `${days} days later`;
     }
+    getNOMATCH(): string {
+        return "No product matches the search";
+    }
+    getSHOWALL(): string {
+        return "Show all products";
+    }
     getGOBACK(): string {
         return "Go Back";														
     }

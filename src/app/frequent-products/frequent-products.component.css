@@ -4,6 +4,32 @@
   padding: 0 16px 24px;
 }
 
+/* Same look as the product search of the list mode. */
+.searchBox {
+  display: flex;
+  align-items: center;
+  margin: 0 0 0.5rem;
+}
+
+.searchIcon {
+  font-size: 2rem;
+  margin-right: 0.5rem;
+}
+
+.searchInput {
+  flex: 1;
+  margin: 0;
+}
+
+.clearButton {
+  display: flex;
+  padding: 4px;
+  border: none;
+  background: none;
+  color: #757575;
+  cursor: pointer;
+}
+
 .frequentEntry {
   border-bottom: 1px solid #80808069;
 }

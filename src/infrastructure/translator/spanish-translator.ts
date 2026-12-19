@@ -111,6 +111,12 @@ export class SpanishTranslator implements Translator {
         if (days===1) return "1 día después";
         return `${days} días después`;
     }
+    getNOMATCH(): string {
+        return "Ningún producto coincide con la búsqueda";
+    }
+    getSHOWALL(): string {
+        return "Ver todos los productos";
+    }
     getGOBACK(): string {
         return "Volver";											 
     }
