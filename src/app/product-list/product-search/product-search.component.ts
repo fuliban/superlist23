@@ -1,10 +1,11 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import { take } from 'rxjs';
+import { Component, ChangeDetectionStrategy, Input } from '@angular/core';
+import { of, switchMap, take } from 'rxjs';
 
 import { ItemModel } from 'src/domain/models/item-model';
 import { ActiveUser } from 'src/domain/entities/active-user';
 import { ActiveList } from 'src/domain/entities/active-list';
 import { ListRepository } from 'src/domain/repositories/list.repository';
+import { HistoricRepository } from 'src/domain/repositories/historic.repository';
 import { DataModuleService } from 'src/data/data.module.service';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
 import { ToastService } from 'src/app/toast/toast.service';
@@ -44,7 +45,10 @@ export function findSuggestions(items:ItemModel[], query:string, minLength:numbe
 	return suggestions.sort((a,b)=>a.item.product.description.localeCompare(b.item.product.description));
 }
 
-// Search box over the products that are not in the list yet; picking one adds it to the list.
+// What picking a product does: 'list' adds it to the list; 'buy' adds it and then purchases it.
+export type ProductSearchMode = 'list' | 'buy';
+
+// Search box over the products that are not in the list yet.
 @Component({
     selector: 'app-product-search',
     templateUrl: './product-search.component.html',
@@ -54,6 +58,8 @@ export function findSuggestions(items:ItemModel[], query:string, minLength:numbe
 })
 export class ProductSearchComponent {
 	static readonly MIN_LENGTH=3;
+
+	@Input() mode:ProductSearchMode='list';
 
 	query:string='';
 	// Suggestion selected with the arrow keys; -1 when none.
@@ -66,6 +72,7 @@ export class ProductSearchComponent {
 		private activeUser:ActiveUser,
 		private activeList:ActiveList,
 		private listRepo:ListRepository,
+		private historicRepo:HistoricRepository,
 		private dataService:DataModuleService
 	) {
 	}
@@ -113,18 +120,36 @@ export class ProductSearchComponent {
 
 	select(suggestion:Suggestion) {
 		this.close();
-		this.addToList(suggestion.item);
+		if (this.mode==='buy') {
+			this.addToListAndPurchase(suggestion.item);
+		} else {
+			this.addToList(suggestion.item);
+		}
 	}
 
 	private addToList(item:ItemModel) {
+		this.addProductToList(item).subscribe(added=>this.done(added, this.presenter.translator.getADDPROD()));
+	}
+
+	// Adds the product to the list and then marks it as purchased (which also writes the historical record).
+	private addToListAndPurchase(item:ItemModel) {
+		const purchase=this.dataService.purchaseProductFactory(this.listRepo,this.historicRepo);
+		this.addProductToList(item).pipe(
+			switchMap(added=>added ? purchase.execute({item}).pipe(take(1)) : of(false))
+		).subscribe(purchased=>this.done(purchased, this.presenter.translator.getPURCHASED()));
+	}
+
+	private addProductToList(item:ItemModel) {
 		const usecase=this.dataService.addProductToListFactory(this.listRepo,this.activeUser);
-		usecase.execute({productid:item.product.uid, listname:this.activeList.getList().name}).pipe(take(1)).subscribe(added=>{
-			if (added) {
-				this.toast.show(this.presenter.translator.getADDPROD());
-				this.query='';
-			} else {
-				this.toast.show(this.presenter.translator.getERROR());
-			}
-		});
+		return usecase.execute({productid:item.product.uid, listname:this.activeList.getList().name}).pipe(take(1));
+	}
+
+	private done(ok:boolean, message:string) {
+		if (ok) {
+			this.toast.show(message);
+			this.query='';
+		} else {
+			this.toast.show(this.presenter.translator.getERROR());
+		}
 	}
 }
