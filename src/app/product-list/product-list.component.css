@@ -32,8 +32,8 @@ table {
 	text-decoration: line-through;
 }
 
-/* List / Buy tabs on the header bar: white with dark text; the active one is
-   underlined in the accent colour. */
+/* List / Buy tabs on the header bar: white with dark text; the active one has
+   the accent background. */
 .tab,
 .tab:focus {
 	background-color: var(--surface);
@@ -46,10 +46,17 @@ table {
 	color: var(--header);
 }
 
-.tab.tabActive {
-	box-shadow: inset 0 -3px 0 var(--accent);
-}
-
 .tab:active {
 	background-color: var(--border);
+}
+
+.tab.tabActive,
+.tab.tabActive:hover,
+.tab.tabActive:focus {
+	background-color: var(--accent);
+	color: var(--text-on-dark);
+}
+
+.tab.tabActive:active {
+	background-color: var(--accent-pressed);
 }

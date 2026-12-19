@@ -116,9 +116,4 @@ export class ProductInComponent {
       return this.bExpanded ? 'expand_less' : 'expand_more';
   }
 
-  favIcon(): string {
-    //todo if (this.product && this.product.favourite) return 'favorite'
-    return '';
-  }        
-
 }
