@@ -123,7 +123,10 @@ export class EnglishTranslator implements Translator {
         return "Section added";														
     }
     getADDPROD(): string {
-        return "Added to the list";														
+        return "Added to the list";
+    }
+    getPURCHASED(): string {
+        return "Purchased";
     }
     getADDMOREFAV(): string {
 		return "(add more favourite products to this section)";														

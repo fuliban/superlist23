@@ -20,6 +20,10 @@ export abstract class TranslatorFactory {
         const t=this.createTranslator()
         return t.getADDPROD()
     }
+    getPURCHASED():string{
+        const t=this.createTranslator()
+        return t.getPURCHASED()
+    }
     getADDSEC():string{
         const t=this.createTranslator()
         return t.getADDSEC()

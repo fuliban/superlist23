@@ -36,6 +36,7 @@
           </div>
         }
       } @else {
+        <app-product-search mode="buy"></app-product-search>
         @for (section of presenter.sections; track section.name) {
           <div>
             <app-section-box  [sectionModel]=section></app-section-box>

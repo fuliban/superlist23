@@ -34,6 +34,7 @@ export interface Translator {
     getONLYFAV():string
     getORDERSEC():string
     getPROWOUTC():string
+    getPURCHASED():string
     getRECENPURC():string
     getREMOVLIST():string
     getSAVE():string

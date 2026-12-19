@@ -125,8 +125,11 @@ export class SpanishTranslator implements Translator {
     getADDSEC(): string {
         return "Sección creada";											
     }
-    getADDPROD(): string {        
-        return "Producto añadido a la lista";											
+    getADDPROD(): string {
+        return "Producto añadido a la lista";
+    }
+    getPURCHASED(): string {
+        return "Producto comprado";
     }
     getADDMOREFAV(): string {
         return "(añadir más productos favoritos a la sección)";											
