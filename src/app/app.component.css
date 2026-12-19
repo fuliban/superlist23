@@ -2,7 +2,7 @@ header {
     background: var(--color1);
     color: white;
     font-size: 24px;    
-    font-family: 'Kufam', cursive;
+    font-family: 'Kufam', sans-serif;
     padding: 1px;
     text-align: center;
     vertical-align: middle;
