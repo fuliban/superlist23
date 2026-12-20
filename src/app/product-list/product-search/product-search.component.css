@@ -48,6 +48,11 @@
   background-color: var(--bg);
 }
 
+/* Section of the product, after its name. */
+.sectionName {
+  color: var(--text-secondary);
+}
+
 .match {
   color: var(--accent);
   font-weight: bold;
