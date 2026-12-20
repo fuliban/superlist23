@@ -67,7 +67,7 @@ describe('ProductSearchComponent', () => {
     component.onQueryChange('lech');
     fixture.detectChanges();
 
-    expect(options().map(li => li.textContent?.trim())).toEqual(['Leche desnatada (Section)', 'Leche entera (Section)']);
+    expect(options().map(li => li.textContent?.trim())).toEqual(['Leche desnatada (section)', 'Leche entera (section)']);
     expect(options()[0].querySelector('.match')?.textContent).toBe('Lech');
   });
 
@@ -78,7 +78,7 @@ describe('ProductSearchComponent', () => {
     component.onQueryChange('lech');
     fixture.detectChanges();
 
-    expect(options().map(li => li.textContent?.trim())).toEqual(['Leche entera (Section)', 'Lechuga']);
+    expect(options().map(li => li.textContent?.trim())).toEqual(['Leche entera (section)', 'Lechuga']);
     expect(options()[1].querySelector('.sectionName')).toBeNull();
   });
 

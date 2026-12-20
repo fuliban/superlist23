@@ -13,7 +13,7 @@
           @for (suggestion of suggestions(); track suggestion.item.product.uid; let i = $index) {
             <li role="option" [class.highlighted]="i === highlighted" [attr.aria-selected]="i === highlighted"
                 (mousedown)="$event.preventDefault()" (click)="select(suggestion)">
-              {{suggestion.before}}<span class="match">{{suggestion.match}}</span>{{suggestion.after}}@if (suggestion.item.product.sectionName) {<span class="sectionName"> ({{suggestion.item.product.sectionName}})</span>}
+              {{suggestion.before}}<span class="match">{{suggestion.match}}</span>{{suggestion.after}}@if (suggestion.item.product.sectionName) {<span class="sectionName"> ({{suggestion.item.product.sectionName | lowercase}})</span>}
             </li>
           }
         </ul>
