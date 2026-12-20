@@ -76,11 +76,20 @@
 
       </div>
       <div class="col s10 l5">
-        <label>{{presenter.translator.getIMAGEURL()}}
-          @if (productInEdition) {
-            <input [(ngModel)]="productInEdition.photo" placeholder={{productInEdition.photo}} />
+        <div class="photoButtons">
+          <label class="ripple2 btn-accent btn-small photoUpload">
+            <i class="material-icons left">photo_camera</i>{{presenter.translator.getUPLOADPHOTO()}}
+            <input type="file" accept="image/*" class="hiddenInput" (change)="onPhotoSelected($event)">
+          </label>
+          @if (imgProduct(productInEdition)!='') {
+            <a class="btn-small btn-flat fgAccent" (click)="removePhoto()">{{presenter.translator.getREMOVEPHOTO()}}</a>
           }
-        </label>
+        </div>
+        @if (productInEdition && !isUploadedPhoto(productInEdition)) {
+          <label>{{presenter.translator.getIMAGEURL()}}
+            <input [(ngModel)]="productInEdition.photo" placeholder={{productInEdition.photo}} />
+          </label>
+        }
       </div>
       <div class="col l3 noPadding"></div>
     </div>

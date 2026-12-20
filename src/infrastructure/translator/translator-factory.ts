@@ -124,6 +124,14 @@ export abstract class TranslatorFactory {
         const t=this.createTranslator()
         return t.getIMAGEURL()
     }
+    getUPLOADPHOTO():string{
+        const t=this.createTranslator()
+        return t.getUPLOADPHOTO()
+    }
+    getREMOVEPHOTO():string{
+        const t=this.createTranslator()
+        return t.getREMOVEPHOTO()
+    }
     getLOADINGPROD():string{
         const t=this.createTranslator()
         return t.getLOADINGPROD()

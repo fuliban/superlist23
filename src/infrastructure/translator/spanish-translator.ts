@@ -11,6 +11,12 @@ export class SpanishTranslator implements Translator {
     getIMAGEURL(): string {
         return "URL Imagen";	
     }
+    getUPLOADPHOTO(): string {
+        return "Subir foto";
+    }
+    getREMOVEPHOTO(): string {
+        return "Quitar foto";
+    }
     getLOADINGPROD(): string {
         return "Cargando lista de productos";    
     }

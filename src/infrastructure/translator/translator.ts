@@ -28,6 +28,8 @@ export interface Translator {
     getNOMATCH():string
     getSHOWALL():string
     getIMAGEURL():string
+    getUPLOADPHOTO():string
+    getREMOVEPHOTO():string
     getLOADINGPROD():string
     getLOGINGOO():string
     getLANGUA():string

@@ -8,6 +8,12 @@ export class EnglishTranslator implements Translator {
     getIMAGEURL(): string {
         return "Image URL";														
     }
+    getUPLOADPHOTO(): string {
+        return "Upload photo";
+    }
+    getREMOVEPHOTO(): string {
+        return "Remove photo";
+    }
     getLOADINGPROD(): string {
         return "Loading Products";
     }

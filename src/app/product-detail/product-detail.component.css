@@ -90,3 +90,21 @@ input {
 .row input:not(.browser-default) {
 	background-color: transparent;
 }
+
+/* Photo buttons: the file input is hidden and opened by its label, styled as a button. */
+.photoButtons {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.photoUpload {
+	color: var(--text-on-dark);
+	font-size: 13px;
+	cursor: pointer;
+}
+
+.hiddenInput {
+	display: none;
+}
