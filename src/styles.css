@@ -1,6 +1,6 @@
 /* You can add global styles to this file, and also import other style files */
 
-/* Body text in Fredoka (loaded in index.html), instead of Materialize's system font stack,
+/* Body text in Fredoka (its @font-face is in index.html), instead of Materialize's system font stack,
    which is Roboto on Android. Titles and buttons use Kufam. Form fields do not inherit the
    font by default. */
 html,
