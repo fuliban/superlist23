@@ -8,6 +8,7 @@ import { UserModel } from 'src/domain/models/user-model';
 import { TEST_ITEM } from 'src/testing/test-providers';
 
 import { PurchaseHistoryComponent } from './purchase-history.component';
+import { ProductThumbComponent } from '../product-thumb/product-thumb.component';
 
 describe('PurchaseHistoryComponent', () => {
   let fixture: ComponentFixture<PurchaseHistoryComponent>;
@@ -17,7 +18,7 @@ describe('PurchaseHistoryComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ PurchaseHistoryComponent ],
+      declarations: [ PurchaseHistoryComponent, ProductThumbComponent ],
       providers: TEST_PROVIDERS
     })
     .compileComponents();

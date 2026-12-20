@@ -9,6 +9,7 @@ import { HistoricModel } from 'src/domain/models/historic-model';
 import { UserModel } from 'src/domain/models/user-model';
 
 import { FrequentProductsComponent } from './frequent-products.component';
+import { ProductThumbComponent } from '../product-thumb/product-thumb.component';
 
 // A purchase `daysAgo` days ago, of TEST_ITEM unless another product is given.
 const bought = (daysAgo: number, productid = 'product-1', productcode = 'P1'): HistoricModel => {
@@ -27,7 +28,7 @@ describe('FrequentProductsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ FrequentProductsComponent ],
+      declarations: [ FrequentProductsComponent, ProductThumbComponent ],
       imports: [ FormsModule ],
       providers: TEST_PROVIDERS
     })

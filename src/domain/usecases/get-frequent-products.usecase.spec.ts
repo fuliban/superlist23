@@ -66,6 +66,17 @@ describe('GetFrequentProductsUsecase', () => {
     expect(emitted[emitted.length-1]).toEqual([]);
   });
 
+  it('carries the photo of each product', () => {
+    const milk = item('milk', 'LECHE01', 'Leche entera');
+    milk.product.photo = 'https://example.com/milk.jpg';
+    itemsNotInList.setItemsNotInActiveList([milk]);
+    repo.records.next([14, 7, 0].map(d => bought('milk', 'LECHE01', d)));
+
+    usecase.execute().subscribe(products => emitted.push(products));
+
+    expect(emitted[emitted.length-1][0].photo).toBe('https://example.com/milk.jpg');
+  });
+
   it('closes the history stream when unsubscribed', () => {
     usecase.execute().subscribe().unsubscribe();
 

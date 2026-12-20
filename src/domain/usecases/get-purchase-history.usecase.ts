@@ -5,7 +5,7 @@ import { HistoricRepository } from "../repositories/historic.repository";
 import { ActiveUser } from "../entities/active-user";
 import { ItemsInActiveList } from "../entities/items-in-active-list";
 import { ItemsNotInActiveList } from "../entities/items-not-in-active-list";
-import { loadedUser, productDescription, productNames } from "./historic-helpers";
+import { loadedUser, productLookup, productSummary } from "./historic-helpers";
 
 // The most recent purchases with the name of each product, newest first.
 // Keeps emitting while the history or the products change; unsubscribing closes the Firestore listener.
@@ -22,11 +22,12 @@ export class GetPurchaseHistoryUsecase implements UseCase<{limit:number}, Purcha
         return loadedUser(this.activeUser).pipe(
             switchMap(user=>combineLatest([
                 this.historicRepo.getRecentHistorical({userid:user.id, limit:params.limit}),
-                productNames(this.itemsInList, this.itemsNotInList),
+                productLookup(this.itemsInList, this.itemsNotInList),
             ])),
-            map(([records, names])=>records.map(record=>({
+            map(([records, products])=>records.map(record=>({
                 productid:record.productid,
-                description:productDescription(names, record.productid, record.productcode),
+                productcode:record.productcode,
+                ...productSummary(products, record.productid, record.productcode),
                 date:record.date,
             })))
         );
