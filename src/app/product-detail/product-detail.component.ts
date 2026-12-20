@@ -11,6 +11,7 @@ import { ActiveUser } from 'src/domain/entities/active-user';
 import { ActiveSections } from 'src/domain/entities/active-sections';
 import { UserModel } from 'src/domain/models/user-model';
 import { AngularPresenter } from 'src/infrastructure/presenter/angular-presenter';
+import { createThumbnail, isUploadedPhoto } from 'src/infrastructure/image/create-thumbnail';
 
 
 @Component({
@@ -124,6 +125,30 @@ export class ProductDetailComponent implements OnInit, OnDestroy {
 
   goBack(): void {
     this.location.back();
+  }
+
+  // A photo chosen on the device (camera or gallery) becomes a small thumbnail stored
+  // in the product itself; it is saved with the Save button, like the other fields.
+  async onPhotoSelected(event: Event) {
+    const input=event.target as HTMLInputElement;
+    const file=input.files?.[0];
+    input.value='';  // choosing the same file again must fire change again
+    if (!file) return;
+
+    try {
+      this.productInEdition.photo=await createThumbnail(file);
+    } catch {
+      this.toast.show(this.presenter.translator.getERROR());
+    }
+  }
+
+  removePhoto() {
+    this.productInEdition.photo='';
+  }
+
+  // An uploaded photo is a long data URL: it is not shown in the image URL field.
+  isUploadedPhoto(prod: ProductModel): boolean {
+    return isUploadedPhoto(prod?.photo);
   }
 
   imgProduct(prod: ProductModel): string {
