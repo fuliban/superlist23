@@ -39,9 +39,18 @@
   border-bottom: 1px solid var(--border);
 }
 
+/* Thumbnail on the left, name and frequency on the right. */
 .summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   padding: 10px 0;
   cursor: pointer;
+}
+
+.summaryText {
+  flex: 1;
+  min-width: 0;
 }
 
 .main,
@@ -74,9 +83,10 @@
   font-size: 0.9rem;
 }
 
+/* Indented under the name, past the 40px thumbnail and its 12px gap. */
 .purchases {
   margin: 0 0 10px;
-  padding-left: 16px;
+  padding-left: 52px;
   font-size: 0.9rem;
 }
 

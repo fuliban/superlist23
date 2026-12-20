@@ -5,10 +5,12 @@ import { HistoricRepository } from "../repositories/historic.repository";
 import { ActiveUser } from "../entities/active-user";
 import { ItemsInActiveList } from "../entities/items-in-active-list";
 import { ItemsNotInActiveList } from "../entities/items-not-in-active-list";
-import { loadedUser, productDescription, productNames } from "./historic-helpers";
+import { loadedUser, productLookup, productSummary } from "./historic-helpers";
 
 export interface FrequentProduct extends PurchaseFrequency {
     description:string;
+    // The product's photo, '' when it has none.
+    photo:string;
 }
 
 // How often each product is bought, from the last FREQUENCY_WINDOW_DAYS of history,
@@ -31,11 +33,11 @@ export class GetFrequentProductsUsecase implements UseCase<void, FrequentProduct
                 this.historicRepo.getHistoricalSince({userid:user.id, since}).pipe(
                     map(records=>estimatePurchaseFrequencies(records, this.now()))
                 ),
-                productNames(this.itemsInList, this.itemsNotInList),
+                productLookup(this.itemsInList, this.itemsNotInList),
             ])),
-            map(([frequencies, names])=>frequencies.map(frequency=>({
+            map(([frequencies, products])=>frequencies.map(frequency=>({
                 ...frequency,
-                description:productDescription(names, frequency.productid, frequency.productcode),
+                ...productSummary(products, frequency.productid, frequency.productcode),
             })))
         );
     }

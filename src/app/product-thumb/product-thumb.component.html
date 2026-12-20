@@ -1,0 +1,5 @@
+@if (photo) {
+  <img class="thumb" [src]="photo" alt="">
+} @else {
+  <div class="thumb initials">{{code | slice:0:2}}</div>
+}

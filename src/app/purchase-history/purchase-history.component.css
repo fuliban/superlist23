@@ -6,13 +6,15 @@
 
 .historyEntry {
   display: flex;
-  justify-content: space-between;
-  gap: 16px;
+  align-items: center;
+  gap: 12px;
   padding: 10px 0;
   border-bottom: 1px solid var(--border);
 }
 
+/* The name takes the free space, pushing the date to the right. */
 .description {
+  flex: 1;
   overflow-wrap: anywhere;
 }
 

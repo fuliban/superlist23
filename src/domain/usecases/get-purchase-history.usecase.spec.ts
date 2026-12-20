@@ -58,8 +58,8 @@ describe('GetPurchaseHistoryUsecase', () => {
 
     expect(repo.requests).toEqual([{userid:'user-1', limit:100}]);
     expect(last()).toEqual([
-      {productid:'bread', description:'Pan', date:new Date('2026-12-19T10:00:00Z')},
-      {productid:'milk', description:'Leche entera', date:new Date('2026-12-18T09:00:00Z')},
+      {productid:'bread', productcode:'PAN01', description:'Pan', photo:'', date:new Date('2026-12-19T10:00:00Z')},
+      {productid:'milk', productcode:'LECENT01', description:'Leche entera', photo:'', date:new Date('2026-12-18T09:00:00Z')},
     ]);
   });
 
@@ -74,6 +74,22 @@ describe('GetPurchaseHistoryUsecase', () => {
     usecase.execute({limit:100}).subscribe(entries => emitted.push(entries));
 
     expect(last().map(e => e.description)).toEqual(['Plátanos', 'Plátanos']);
+  });
+
+  it('carries the photo of the product, also for the old records matched by code', () => {
+    const {repo, itemsNotInList, usecase, emitted, last} = setup();
+    const banana = item('banana', 'Plátanos', 'PLATAN01');
+    banana.product.photo = 'data:image/jpeg;base64,AAAA';
+    itemsNotInList.setItemsNotInActiveList([banana]);
+    repo.records.next([
+      record('banana', 'PLATAN01', '2026-12-19T10:00:00Z'),
+      oldRecord('PLATAN01', '2025-03-01T10:00:00Z'),
+      record('gone', 'BORRA01', '2025-02-01T10:00:00Z'),
+    ]);
+
+    usecase.execute({limit:100}).subscribe(entries => emitted.push(entries));
+
+    expect(last().map(e => e.photo)).toEqual(['data:image/jpeg;base64,AAAA', 'data:image/jpeg;base64,AAAA', '']);
   });
 
   it('shows the product code when the product no longer exists', () => {

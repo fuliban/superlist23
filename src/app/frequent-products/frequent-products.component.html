@@ -22,13 +22,16 @@
       <div class="frequentEntry">
         <div class="summary" role="button" tabindex="0" [attr.aria-expanded]="isExpanded(product)"
              (click)="toggle(product)" (keydown.enter)="toggle(product)">
-          <div class="main">
-            <span class="description">{{product.description}}</span>
-            <span class="every">{{presenter.translator.getEVERYDAYS(everyDays(product))}}</span>
-          </div>
-          <div class="last">
-            <span>{{presenter.translator.getLASTPURCHASE(product.daysSinceLastPurchase)}}</span>
-            <i class="material-icons">{{isExpanded(product) ? 'expand_less' : 'expand_more'}}</i>
+          <app-product-thumb [photo]="product.photo" [code]="product.productcode"></app-product-thumb>
+          <div class="summaryText">
+            <div class="main">
+              <span class="description">{{product.description}}</span>
+              <span class="every">{{presenter.translator.getEVERYDAYS(everyDays(product))}}</span>
+            </div>
+            <div class="last">
+              <span>{{presenter.translator.getLASTPURCHASE(product.daysSinceLastPurchase)}}</span>
+              <i class="material-icons">{{isExpanded(product) ? 'expand_less' : 'expand_more'}}</i>
+            </div>
           </div>
         </div>
 

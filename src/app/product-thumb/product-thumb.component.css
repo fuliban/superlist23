@@ -1,0 +1,26 @@
+:host {
+  display: block;
+  flex-shrink: 0;
+}
+
+.thumb {
+  display: block;
+  box-sizing: border-box;
+  width: 40px;
+  height: 40px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+/* White square with a thin border, so it stands out on the page background. */
+.initials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--header);
+  font-family: 'Kufam', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
