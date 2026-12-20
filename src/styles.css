@@ -1,7 +1,17 @@
 /* You can add global styles to this file, and also import other style files */
 
+/* Body text in Fredoka (loaded in index.html), instead of Materialize's system font stack,
+   which is Roboto on Android. Titles and buttons use Kufam. Form fields do not inherit the
+   font by default. */
+html,
 .button {
-    font-family: -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;
+    font-family: 'Fredoka', sans-serif;
+}
+
+input,
+textarea,
+select {
+    font-family: inherit;
 }
 
 /* Colour palette, by role. Use these variables (or the classes below) instead of literal colours. */
