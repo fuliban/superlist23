@@ -67,6 +67,14 @@ button {
 }
 
 /* Primary buttons. */
+/* A button's text must stay on one line: it has a fixed height, so a second line falls below
+   its background and, white on the light page, disappears. */
+.btn,
+.btn-small,
+.btn-large {
+    white-space: nowrap;
+}
+
 .btn-accent,
 .btn-accent:hover,
 .btn-accent:focus {

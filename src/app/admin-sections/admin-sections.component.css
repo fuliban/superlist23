@@ -2,6 +2,12 @@
     color: var(--text-on-dark);
 }
 
+/* The two buttons side by side and centred, whatever the screen width (a grid column was too
+   narrow on phones for the Save button's text). */
 .topBox {
-    margin:15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin: 15px;
 }

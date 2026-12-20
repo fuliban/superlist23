@@ -67,8 +67,19 @@ describe('ProductSearchComponent', () => {
     component.onQueryChange('lech');
     fixture.detectChanges();
 
-    expect(options().map(li => li.textContent?.trim())).toEqual(['Leche desnatada', 'Leche entera']);
+    expect(options().map(li => li.textContent?.trim())).toEqual(['Leche desnatada (Section)', 'Leche entera (Section)']);
     expect(options()[0].querySelector('.match')?.textContent).toBe('Lech');
+  });
+
+  it('shows the section of each product in brackets, and nothing when it has none', () => {
+    const lettuce = itemWith('6', 'Lechuga');
+    lettuce.product.sectionName = '';
+    TestBed.inject(AngularPresenter).itemsNotInList = [ITEMS[1], lettuce];
+    component.onQueryChange('lech');
+    fixture.detectChanges();
+
+    expect(options().map(li => li.textContent?.trim())).toEqual(['Leche entera (Section)', 'Lechuga']);
+    expect(options()[1].querySelector('.sectionName')).toBeNull();
   });
 
   it('moves through the suggestions with the arrow keys and closes with Escape', () => {
