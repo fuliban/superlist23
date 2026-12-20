@@ -1,22 +1,24 @@
-.imgProduct{
-    width: 100%;
-    height: 100%;
-    max-width: 70px;
-	max-height: 70px;
+/* Product photo: a square that fills the left column (up to 72px), with no inner margin. */
+.imgBox {
+	width: 100%;
+	max-width: 72px;
+	aspect-ratio: 1 / 1;
+	border-radius: 4px;
+	overflow: hidden;
 }
 
-.imgBox{
-	padding: 4px;
-	margin: 4px;
-	border: 1px solid var(--border); 
-	max-height: 55px;
-	max-width: 55px;
+.imgProduct {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
 }
+
 .altImage {
 	background: var(--surface);    
     color: var(--text);
     font-size: 28px;        
-    padding: 3px;
     font-family: 'Kufam', sans-serif;
 	align-content: center;
 }
